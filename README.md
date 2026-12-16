@@ -23,7 +23,13 @@ Platform jual-beli online berbahasa Indonesia untuk produk UMKM desa (makanan ol
 - MySQL 8.0+ / MariaDB
 - Node.js 20+ (opsional jika ingin kompilasi aset Vite lokal)
 
-### Langkah Instalasi
+### Cara Cepat di Windows + Laragon (1-Klik)
+1. Download ZIP dari GitHub lalu ekstrak ke `C:\laragon\www\umkm-desa`.
+2. Buka **Laragon** dan klik **Start All** (pastikan MySQL aktif).
+3. Klik 2x file **`setup-laragon.bat`** di dalam folder proyek (otomatis menjalankan `composer install`, membuat `.env`, `key:generate`, `storage:link`, membuat database `umkm_desa`, dan `migrate --seed`).
+4. Buka `http://umkm-desa.test` (atau jalankan `php artisan serve` untuk `http://127.0.0.1:8000`).
+
+### Langkah Instalasi Manual
 1. Masuk ke folder proyek dan salin `.env`:
    ```bash
    cd umkm-desa
