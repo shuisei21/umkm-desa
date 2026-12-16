@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-15T09:30:00.000Z" agent="Antigravity Systems Analyst" version="24.7.17" type="device">
+  <diagram id="usecase-umkm-desa" name="Use Case Diagram — Marketplace UMKM Desa">
+    <mxGraphModel dx="1560" dy="1060" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="uc_title" value="Sistem Marketplace Produk UMKM Desa (KOPDES Merah Putih)" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=16;fontStyle=1;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="540" y="18" width="520" height="32" as="geometry" />
+        </mxCell>
+
+        <!-- System Boundary -->
+        <mxCell id="sys_box" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1F2937;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="270" y="58" width="1080" height="1020" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== ACTORS (3 AKTOR MANUSIA) ==================== -->
+        <!-- Left: Pembeli -->
+        <mxCell id="act_pembeli" value="Pembeli" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;strokeColor=#1F2937;fillColor=#FFFFFF;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="105" y="420" width="44" height="84" as="geometry" />
+        </mxCell>
+
+        <!-- Right Top: Penjual (UMKM) -->
+        <mxCell id="act_penjual" value="Penjual (UMKM)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;strokeColor=#1F2937;fillColor=#FFFFFF;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1475" y="330" width="44" height="84" as="geometry" />
+        </mxCell>
+
+        <!-- Right Bottom: Admin Desa -->
+        <mxCell id="act_admin" value="Admin Desa" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;strokeColor=#1F2937;fillColor=#FFFFFF;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1475" y="790" width="44" height="84" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== USE CASES: PEMBELI (KIRI) ==================== -->
+        <mxCell id="uc1" value="Registrasi dan Login Pengguna" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="330" y="88" width="225" height="54" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc2" value="Penguncian Akun&#xa;(3x Gagal Login)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="685" y="88" width="205" height="54" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc3" value="Pencarian dan Filter Katalog Produk" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="330" y="170" width="225" height="54" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc4" value="Pesan via WhatsApp" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="685" y="170" width="205" height="54" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc5" value="Melihat Etalase Produk Musiman" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="330" y="252" width="225" height="54" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc6" value="Pengelolaan Keranjang per Toko" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="330" y="334" width="225" height="54" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc7" value="Checkout dan Pengurangan&#xa;Stok Atomik" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="330" y="420" width="225" height="58" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc8" value="Pembayaran QRIS (Statis/Dinamis)&#xa;dan Tunai" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="330" y="530" width="235" height="58" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc9" value="Verifikasi Webhook QRIS&#xa;Dinamis (Otomatis)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="675" y="476" width="220" height="56" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc10" value="Pembatalan Otomatis&#xa;Pembayaran Kedaluwarsa" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="675" y="566" width="220" height="56" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc11" value="Pelacakan Pesanan dan&#xa;Timeline Produksi" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="330" y="654" width="225" height="56" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc12" value="Pemberian Ulasan dan Rating" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="330" y="746" width="225" height="54" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== USE CASES: PENJUAL (KANAN ATAS) ==================== -->
+        <mxCell id="uc13" value="Pengelolaan Profil Toko,&#xa;Pengantaran &amp; Pembayaran" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="150" width="255" height="58" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc14" value="Pengelolaan Produk &amp; Foto Wajib" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="236" width="255" height="54" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc15" value="Kompresi Foto Otomatis (WebP)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="680" y="252" width="215" height="54" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc16" value="Pengajuan Produk ke Etalase Musiman" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="316" width="255" height="54" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc17" value="Konfirmasi Pembayaran &amp;&#xa;Pengelolaan Pesanan" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="396" width="255" height="58" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc18" value="Pembaruan Tahap Produksi (1-Klik)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="482" width="255" height="54" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc19" value="Pengiriman Notifikasi Progres&#xa;(Database, Email, WA Stub)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="675" y="654" width="225" height="58" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc20" value="Verifikasi Kode Pengambilan&#xa;di Tempat" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="564" width="255" height="58" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== USE CASES: ADMIN DESA (KANAN BAWAH) ==================== -->
+        <mxCell id="uc21" value="Verifikasi Toko UMKM &amp;&#xa;Pengelolaan Kategori" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="694" width="255" height="58" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc22" value="Pengelolaan Etalase Musiman Global&#xa;&amp; Persetujuan Produk" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="776" width="255" height="58" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc23" value="Pembukaan Kunci Akun &amp;&#xa;Pemantauan Audit Log" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="858" width="255" height="58" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc24" value="Monitoring Transaksi &amp;&#xa;Statistik Omzet Desa" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="940" width="255" height="58" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== ASSOCIATIONS: PEMBELI ==================== -->
+        <mxCell id="a_b1" style="endArrow=none;html=1;strokeColor=#374151;" edge="1" parent="1" source="act_pembeli" target="uc1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a_b2" style="endArrow=none;html=1;strokeColor=#374151;" edge="1" parent="1" source="act_pembeli" target="uc3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a_b3" style="endArrow=none;html=1;strokeColor=#374151;" edge="1" parent="1" source="act_pembeli" target="uc5"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a_b4" style="endArrow=none;html=1;strokeColor=#374151;" edge="1" parent="1" source="act_pembeli" target="uc6"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a_b5" style="endArrow=none;html=1;strokeColor=#374151;" edge="1" parent="1" source="act_pembeli" target="uc7"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a_b6" style="endArrow=none;html=1;strokeColor=#374151;" edge="1" parent="1" source="act_pembeli" target="uc8"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a_b7" style="endArrow=none;html=1;strokeColor=#374151;" edge="1" parent="1" source="act_pembeli" target="uc11"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a_b8" style="endArrow=none;html=1;strokeColor=#374151;" edge="1" parent="1" source="act_pembeli" target="uc12"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- ==================== ASSOCIATIONS: PENJUAL (UMKM) ==================== -->
+        <mxCell id="a_p0" style="endArrow=none;html=1;strokeColor=#374151;" edge="1" parent="1" source="act_penjual" target="uc13"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a_p1" style="endArrow=none;html=1;strokeColor=#374151;" edge="1" parent="1" source="act_penjual" target="uc14"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a_p2" style="endArrow=none;html=1;strokeColor=#374151;" edge="1" parent="1" source="act_penjual" target="uc16"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a_p3" style="endArrow=none;html=1;strokeColor=#374151;" edge="1" parent="1" source="act_penjual" target="uc17"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a_p4" style="endArrow=none;html=1;strokeColor=#374151;" edge="1" parent="1" source="act_penjual" target="uc18"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a_p5" style="endArrow=none;html=1;strokeColor=#374151;" edge="1" parent="1" source="act_penjual" target="uc20"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- ==================== ASSOCIATIONS: ADMIN DESA ==================== -->
+        <mxCell id="a_ad0" style="endArrow=none;html=1;strokeColor=#374151;" edge="1" parent="1" source="act_admin" target="uc14"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a_ad1" style="endArrow=none;html=1;strokeColor=#374151;" edge="1" parent="1" source="act_admin" target="uc21"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a_ad2" style="endArrow=none;html=1;strokeColor=#374151;" edge="1" parent="1" source="act_admin" target="uc22"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a_ad3" style="endArrow=none;html=1;strokeColor=#374151;" edge="1" parent="1" source="act_admin" target="uc23"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a_ad4" style="endArrow=none;html=1;strokeColor=#374151;" edge="1" parent="1" source="act_admin" target="uc24"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- ==================== INCLUDE & EXTEND RELATIONS ==================== -->
+        <mxCell id="rel_lock" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#4B5563;fontSize=10;" edge="1" parent="1" source="uc2" target="uc1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_wa" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#4B5563;fontSize=10;" edge="1" parent="1" source="uc4" target="uc3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_pay" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#4B5563;fontSize=10;" edge="1" parent="1" source="uc7" target="uc8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_wh" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#4B5563;fontSize=10;" edge="1" parent="1" source="uc9" target="uc8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_exp" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#4B5563;fontSize=10;" edge="1" parent="1" source="uc10" target="uc8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_img" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#4B5563;fontSize=10;" edge="1" parent="1" source="uc14" target="uc15">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_notif" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#4B5563;fontSize=10;" edge="1" parent="1" source="uc18" target="uc19">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
