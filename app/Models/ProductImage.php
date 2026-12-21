@@ -29,7 +29,13 @@ class ProductImage extends Model
     protected static function booted(): void
     {
         static::saving(function (ProductImage $image) {
-            if ($image->isDirty('path') && is_string($image->path) && $image->path !== '' && ! str_starts_with($image->path, 'http')) {
+            if (
+                $image->isDirty('path')
+                && is_string($image->path)
+                && $image->path !== ''
+                && ! str_starts_with($image->path, 'http')
+                && ! str_starts_with($image->path, 'images/')
+            ) {
                 if (! str_ends_with(strtolower($image->path), '.webp')) {
                     $image->path = app(ImageCompressionService::class)
                         ->compressStoredPath($image->path, maxWidth: 1200, quality: 78);
@@ -53,6 +59,10 @@ class ProductImage extends Model
     {
         if (str_starts_with($this->path, 'http')) {
             return $this->path;
+        }
+
+        if (str_starts_with($this->path, 'images/')) {
+            return asset($this->path);
         }
 
         return asset('storage/'.$this->path);

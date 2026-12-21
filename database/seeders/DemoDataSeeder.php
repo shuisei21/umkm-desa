@@ -233,5 +233,7 @@ class DemoDataSeeder extends Seeder
                 ]
             );
         }
+
+        $this->call(ProductDemoImageSeeder::class);
     }
 }

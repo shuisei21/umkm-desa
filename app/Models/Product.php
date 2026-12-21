@@ -104,6 +104,10 @@ class Product extends Model
             return $image->path;
         }
 
+        if (str_starts_with($image->path, 'images/')) {
+            return asset($image->path);
+        }
+
         return asset('storage/'.$image->path);
     }
 

@@ -17,6 +17,8 @@ if php artisan migrate --force; then
     if [ "$USER_COUNT" = "0" ]; then
         php artisan db:seed --force || true
     fi
+    # Ensure 12 demo products have photos attached (idempotent)
+    php artisan db:seed --class=ProductDemoImageSeeder --force || true
 fi
 
 php artisan optimize:clear || true
