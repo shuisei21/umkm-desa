@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Contracts\PaymentGateway;
 use App\Contracts\ShippingRateProvider;
 use App\Events\ProductionStageUpdated;
+use App\Http\Responses\LogoutResponse;
 use App\Listeners\HandleFailedLogin;
 use App\Listeners\HandleSuccessfulLogin;
 use App\Listeners\SendProductionStageNotification;
@@ -20,6 +21,7 @@ use App\Policies\SeasonalCollectionPolicy;
 use App\Policies\ShopPolicy;
 use App\Services\Payment\MidtransQrisGateway;
 use App\Services\Shipping\ShippingRateService;
+use Filament\Auth\Http\Responses\Contracts\LogoutResponse as LogoutResponseContract;
 use Illuminate\Auth\Events\Failed;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Support\Facades\Event;
@@ -33,6 +35,7 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->app->bind(PaymentGateway::class, MidtransQrisGateway::class);
         $this->app->bind(ShippingRateProvider::class, ShippingRateService::class);
+        $this->app->bind(LogoutResponseContract::class, LogoutResponse::class);
     }
 
     public function boot(): void

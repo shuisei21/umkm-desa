@@ -43,17 +43,7 @@ class SellerPanelProvider extends PanelProvider
             ])
             ->renderHook(
                 PanelsRenderHook::HEAD_END,
-                fn (): HtmlString => new HtmlString(<<<'HTML'
-                    <style>
-                        .kopdes-brand { display: inline-flex; align-items: center; gap: 10px; line-height: 1.15; text-decoration: none; }
-                        .kopdes-brand-mark { display: inline-flex; align-items: center; justify-content: center; background: #ffffff; padding: 4px 7px; border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.14); flex-shrink: 0; }
-                        .kopdes-brand-text { display: flex; flex-direction: column; text-align: left; }
-                        .kopdes-brand-title { font-size: 14px; font-weight: 800; color: #14532d; }
-                        .dark .kopdes-brand-title { color: #ecfdf5; }
-                        .kopdes-brand-sub { font-size: 11px; font-weight: 600; color: #71717a; }
-                        .dark .kopdes-brand-sub { color: #a1a1aa; }
-                    </style>
-                HTML)
+                fn (): HtmlString => new HtmlString(view('filament.custom-styles')->render())
             )
             ->discoverResources(in: app_path('Filament/Seller/Resources'), for: 'App\Filament\Seller\Resources')
             ->discoverPages(in: app_path('Filament/Seller/Pages'), for: 'App\Filament\Seller\Pages')
