@@ -5,6 +5,50 @@ gsap.registerPlugin(ScrollTrigger);
 
 let ctx = null;
 let countdownTimer = null;
+let cleanupHero3D = null;
+let hero3DToken = 0;
+
+function shouldEnableHero3D() {
+    if (window.innerWidth < 768) return false;
+    if (prefersReducedMotion()) return false;
+    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    if (conn && (conn.saveData || /2g/.test(conn.effectiveType || ''))) return false;
+    return true;
+}
+
+function initHero3D() {
+    const myToken = ++hero3DToken;
+    if (cleanupHero3D) {
+        cleanupHero3D();
+        cleanupHero3D = null;
+    }
+
+    const slot = document.querySelector('[data-hero-3d-slot]');
+    if (!slot || !shouldEnableHero3D()) return;
+
+    // Lazy-load Three.js hanya setelah idle/paint pertama agar LCP & TTI tetap ringan
+    const boot = () => {
+        if (myToken !== hero3DToken) return;
+        import('./hero-basket-3d.js')
+            .then(({ mountHeroBasket3D }) => {
+                if (myToken !== hero3DToken || !document.body.contains(slot)) return;
+                if (cleanupHero3D) {
+                    cleanupHero3D();
+                    cleanupHero3D = null;
+                }
+                cleanupHero3D = mountHeroBasket3D(slot);
+            })
+            .catch(() => {
+                // Biarkan poster statis tetap tampil jika chunk gagal dimuat
+            });
+    };
+
+    if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(boot, { timeout: 1200 });
+    } else {
+        setTimeout(boot, 250);
+    }
+}
 
 function prefersReducedMotion() {
     return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -81,6 +125,7 @@ function initCountdowns() {
 function initHeritageMotion() {
     initNavbar();
     initCountdowns();
+    initHero3D();
 
     if (ctx) {
         ctx.revert();
@@ -281,5 +326,6 @@ if (document.readyState === 'loading') {
 document.addEventListener('livewire:navigated', initHeritageMotion);
 window.addEventListener('beforeunload', () => {
     ctx?.revert();
+    cleanupHero3D?.();
     if (countdownTimer) clearInterval(countdownTimer);
 });
