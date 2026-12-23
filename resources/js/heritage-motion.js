@@ -29,14 +29,14 @@ function initHero3D() {
     // Lazy-load Three.js hanya setelah idle/paint pertama agar LCP & TTI tetap ringan
     const boot = () => {
         if (myToken !== hero3DToken) return;
-        import('./hero-basket-3d.js')
-            .then(({ mountHeroBasket3D }) => {
+        import('./hero-village-3d.js')
+            .then(({ mountHeroVillage3D }) => {
                 if (myToken !== hero3DToken || !document.body.contains(slot)) return;
                 if (cleanupHero3D) {
                     cleanupHero3D();
                     cleanupHero3D = null;
                 }
-                cleanupHero3D = mountHeroBasket3D(slot);
+                cleanupHero3D = mountHeroVillage3D(slot);
             })
             .catch(() => {
                 // Biarkan poster statis tetap tampil jika chunk gagal dimuat

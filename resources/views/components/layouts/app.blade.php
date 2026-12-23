@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ isset($title) ? $title.' — ' : '' }}KOPDES Pasar UMKM Desa</title>
-    <link rel="icon" type="image/png" href="{{ asset('images/logo-kopdes.png') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('images/logo-kopdes.svg') }}">
 
     {{-- Preload & load Heritage Editorial fonts (Fraunces display serif + Instrument Sans body) --}}
     <link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
@@ -111,13 +111,8 @@
         class="he-nav fixed inset-x-0 top-0 z-50 {{ $isHome ? '' : 'he-nav-scrolled' }}"
     >
         <div class="max-w-7xl mx-auto px-5 sm:px-8 h-18 sm:h-20 flex items-center justify-between gap-4">
-            <a href="{{ route('home') }}" class="flex items-center gap-3 min-h-[44px] shrink-0">
-                <span class="inline-flex items-center justify-center rounded-[10px] bg-[#FBF7EE] px-2 py-1 shadow-xs ring-1 ring-black/5">
-                    <img src="{{ asset('images/logo-kopdes.png') }}" alt="Logo KOPDES" class="h-7 w-auto object-contain">
-                </span>
-                <span class="font-display text-base sm:text-xl font-medium leading-none tracking-normal whitespace-nowrap">
-                    Pasar UMKM Desa
-                </span>
+            <a href="{{ route('home') }}" class="flex items-center min-h-[44px] shrink-0">
+                <x-ui.kopdes-logo size="md" sub="Pasar UMKM Desa" />
             </a>
 
             <nav class="hidden md:flex items-center gap-8 text-sm font-medium" aria-label="Navigasi utama">
@@ -252,10 +247,7 @@
     <footer class="mt-20 bg-[#0E1F16] text-[#F5EEDF] he-grain he-tenun-dark overflow-hidden">
         <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-14 sm:py-16 grid grid-cols-1 md:grid-cols-12 gap-10 text-sm">
             <div class="md:col-span-5 space-y-4">
-                <div class="inline-flex items-center gap-3 rounded-[12px] bg-[#FBF7EE] px-3 py-1.5">
-                    <img src="{{ asset('images/logo-kopdes.png') }}" alt="Logo KOPDES" class="h-8 w-auto object-contain">
-                    <span class="font-display text-base font-medium text-[#0E1F16]">Pasar UMKM Desa</span>
-                </div>
+                <x-ui.kopdes-logo size="lg" sub="Merah Putih · UMKM Desa" class="text-[#F5EEDF]" />
                 <p class="text-[#F5EEDF]/75 leading-relaxed max-w-sm">
                     Platform jual-beli produk lokal unggulan karya warga desa — mulai dari kuliner tradisional, kerajinan tangan, hingga hasil pertanian segar.
                 </p>
