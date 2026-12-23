@@ -3,7 +3,7 @@
     'quickAdd' => false,
 ])
 
-<article class="he-card group overflow-hidden flex flex-col">
+<article data-product-card class="he-card group overflow-hidden flex flex-col">
     <div class="relative aspect-[4/5] bg-[#EAE0CC] overflow-hidden">
         <a href="{{ route('products.show', $product->slug) }}" class="block w-full h-full">
             <img
@@ -33,14 +33,14 @@
                 <button
                     type="button"
                     wire:click="addToCart({{ $product->id }})"
-                    class="w-full min-h-[44px] rounded-[10px] bg-[#0E1F16] hover:bg-[#2F5D3A] text-[#F5EEDF] text-xs font-semibold tracking-[0.06em] uppercase transition cursor-pointer shadow-lg"
+                    class="w-full min-h-[44px] rounded-[10px] bg-[#0E1F16] hover:bg-[#2F5D3A] text-[#F5EEDF] text-xs font-semibold tracking-[0.06em] uppercase transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.03] active:scale-[0.98] cursor-pointer shadow-lg"
                 >
                     Tambah
                 </button>
             @else
                 <a
                     href="{{ route('products.show', $product->slug) }}"
-                    class="w-full min-h-[44px] rounded-[10px] bg-[#0E1F16] hover:bg-[#2F5D3A] text-[#F5EEDF] text-xs font-semibold tracking-[0.06em] uppercase transition shadow-lg inline-flex items-center justify-center"
+                    class="w-full min-h-[44px] rounded-[10px] bg-[#0E1F16] hover:bg-[#2F5D3A] text-[#F5EEDF] text-xs font-semibold tracking-[0.06em] uppercase transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.03] active:scale-[0.98] shadow-lg inline-flex items-center justify-center"
                 >
                     {{ $product->stock > 0 ? 'Lihat Produk' : 'Stok Habis' }}
                 </a>
