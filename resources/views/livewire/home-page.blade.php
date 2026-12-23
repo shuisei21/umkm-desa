@@ -1,192 +1,315 @@
 <div>
-    {{-- Hero Section --}}
-    <section class="bg-gradient-to-br from-[#2E6F40] via-[#235732] to-[#3A2518] text-white">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div class="lg:col-span-7 space-y-4">
-                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-bold tracking-wide">
-                    Asli Karya Warga Desa &middot; Langsung dari Produsen
-                </span>
-                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">
-                    Belanja Produk UMKM Desa Lebih Mudah &amp; Hangat
+    {{-- =====================================================================
+         HERO: Asimetris 7/5 di atas Hutan Tua (#0E1F16) + Grain + Tenun Tipis
+         ===================================================================== --}}
+    <section class="relative bg-[#0E1F16] text-[#F5EEDF] he-grain he-tenun-dark overflow-hidden pt-24 sm:pt-28">
+        <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 pt-8 sm:pt-12 pb-12 sm:pb-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {{-- Kolom Kiri (7/12): Eyebrow, Headline Serif 2 baris + aksen italik kunyit, Paragraf, 2 CTA --}}
+            <div class="lg:col-span-7 space-y-6">
+                <p data-hero-anim class="he-eyebrow text-[#D9A441]">
+                    Asli karya warga desa &middot; Langsung dari produsen
+                </p>
+
+                <h1 data-hero-anim class="font-display text-4xl sm:text-5xl lg:text-[3.75rem] font-normal leading-[1.08] tracking-normal text-[#F5EEDF]">
+                    Belanja Produk UMKM Desa<br>
+                    Lebih Mudah &amp; <em class="italic text-[#D9A441] font-normal">Hangat</em>
                 </h1>
-                <p class="text-[#F2E9DC]/90 text-sm sm:text-base max-w-xl leading-relaxed">
+
+                <p data-hero-anim class="text-[#F5EEDF]/78 text-base sm:text-lg leading-relaxed max-w-xl">
                     Temukan makanan olahan rumahan, kerajinan tangan, hingga hasil pertanian segar. Bisa ambil di tempat, antar kurir desa, atau kirim ekspedisi ke seluruh Indonesia.
                 </p>
-                <div class="flex flex-wrap gap-3 pt-2">
-                    <a href="{{ route('catalog') }}" class="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-[#3A2518] font-extrabold text-sm transition shadow-sm">
+
+                <div data-hero-anim class="flex flex-wrap items-center gap-3.5 pt-2">
+                    <x-ui.button variant="primary" href="{{ route('catalog') }}" data-magnetic>
                         Jelajahi Katalog
-                    </a>
-                    <a href="{{ route('register') }}" class="px-6 py-3 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-sm border border-white/25 transition">
+                    </x-ui.button>
+                    <x-ui.button variant="outline-light" href="{{ route('register') }}">
                         Buka Toko UMKM
-                    </a>
+                    </x-ui.button>
                 </div>
             </div>
 
-            <div class="lg:col-span-5 grid grid-cols-2 gap-3 text-sm">
-                <div class="rounded-2xl bg-white/10 backdrop-blur p-4 border border-white/15">
-                    <p class="font-extrabold text-lg">Ambil di Tempat</p>
-                    <p class="text-xs text-[#F2E9DC]/85 mt-1">Tanpa ongkir dengan jadwal &amp; kode ambil aman.</p>
+            {{-- Kolom Kanan (5/12): Foto bermask lengkung gapura + 1 kartu kecil melayang --}}
+            <div class="lg:col-span-5 relative flex justify-center lg:justify-end">
+                <div data-hero-parallax class="relative w-full max-w-[380px] sm:max-w-[420px]">
+                    <div class="he-arch aspect-[4/5] w-full overflow-hidden bg-[#162B20] border border-[rgba(245,238,223,0.18)] shadow-2xl">
+                        <img
+                            src="{{ $heroImage }}"
+                            alt="Produk kriya dan olahan unggulan warga desa"
+                            fetchpriority="high"
+                            decoding="async"
+                            class="w-full h-full object-cover"
+                        >
+                    </div>
+
+                    {{-- Satu kartu kecil melayang (bukan 4 kartu glass identik) --}}
+                    <div data-hero-anim class="absolute -bottom-5 -left-4 sm:-left-8 max-w-[235px] rounded-[14px] bg-[#FBF7EE] text-[#1B1A17] px-4 py-3.5 border border-[rgba(27,26,23,0.12)] shadow-[0_18px_40px_-16px_rgba(0,0,0,0.45)]">
+                        <p class="he-eyebrow text-[10px] text-[#B5532F] mb-1">Ambil di Tempat</p>
+                        <p class="font-display text-base font-medium leading-snug text-[#0E1F16]">
+                            Diambil di balai desa
+                        </p>
+                        <p class="text-[11px] text-[#1B1A17]/65 mt-0.5">
+                            Tanpa ongkir &middot; kode pengambilan aman
+                        </p>
+                    </div>
                 </div>
-                <div class="rounded-2xl bg-white/10 backdrop-blur p-4 border border-white/15">
-                    <p class="font-extrabold text-lg">Lacak Produksi</p>
-                    <p class="text-xs text-[#F2E9DC]/85 mt-1">Pantau progres produk buatan pesanan tahap demi tahap.</p>
+            </div>
+        </div>
+
+        {{-- Strip 4 Layanan Horizontal di dasar hero (dipisah garis tipis, bukan kartu glass) --}}
+        <div class="relative z-10 border-t border-[rgba(245,238,223,0.16)] bg-[#0B1912]/60">
+            <div class="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[rgba(245,238,223,0.14)]">
+                <div class="py-5 pr-4 lg:pr-6 flex items-start gap-3">
+                    <svg class="w-5 h-5 text-[#D9A441] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"/>
+                    </svg>
+                    <div>
+                        <p class="text-sm font-semibold text-[#F5EEDF]">Ambil di Tempat</p>
+                        <p class="text-xs text-[#F5EEDF]/68 mt-0.5">Tanpa ongkir, jadwal &amp; kode ambil aman.</p>
+                    </div>
                 </div>
-                <div class="rounded-2xl bg-white/10 backdrop-blur p-4 border border-white/15">
-                    <p class="font-extrabold text-lg">QRIS &amp; Tunai</p>
-                    <p class="text-xs text-[#F2E9DC]/85 mt-1">Bayar praktis lewat QRIS atau tunai saat serah terima.</p>
+
+                <div class="py-5 pl-4 lg:px-6 flex items-start gap-3">
+                    <svg class="w-5 h-5 text-[#D9A441] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2.25M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
+                    </svg>
+                    <div>
+                        <p class="text-sm font-semibold text-[#F5EEDF]">Lacak Produksi</p>
+                        <p class="text-xs text-[#F5EEDF]/68 mt-0.5">Pantau progres tahap demi tahap.</p>
+                    </div>
                 </div>
-                <div class="rounded-2xl bg-white/10 backdrop-blur p-4 border border-white/15">
-                    <p class="font-extrabold text-lg">Pesan via WA</p>
-                    <p class="text-xs text-[#F2E9DC]/85 mt-1">Tanya langsung ke pelaku UMKM dengan satu klik.</p>
+
+                <div class="py-5 pr-4 lg:px-6 flex items-start gap-3">
+                    <svg class="w-5 h-5 text-[#D9A441] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0 1 3.75 9.375v-4.5ZM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 0 1-1.125-1.125v-4.5ZM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0 1 13.5 9.375v-4.5Z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 14.625h2.25v2.25H13.5v-2.25Zm3.375 3.375h2.25v2.25h-2.25v-2.25Zm0-3.375h2.25v2.25h-2.25v-2.25Zm-3.375 3.375h2.25v2.25H13.5v-2.25Z"/>
+                    </svg>
+                    <div>
+                        <p class="text-sm font-semibold text-[#F5EEDF]">QRIS &amp; Tunai</p>
+                        <p class="text-xs text-[#F5EEDF]/68 mt-0.5">Bayar praktis saat serah terima.</p>
+                    </div>
+                </div>
+
+                <div class="py-5 pl-4 lg:pl-6 flex items-start gap-3">
+                    <svg class="w-5 h-5 text-[#D9A441] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 0 1-2.555-.337A5.972 5.972 0 0 1 5.41 20.97a5.969 5.969 0 0 1-.474-.065 4.48 4.48 0 0 0 .978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25Z"/>
+                    </svg>
+                    <div>
+                        <p class="text-sm font-semibold text-[#F5EEDF]">Pesan via WA</p>
+                        <p class="text-xs text-[#F5EEDF]/68 mt-0.5">Tanya langsung ke pelaku UMKM.</p>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-12 mt-10">
-        {{-- Etalase Musiman Aktif --}}
+    {{-- =====================================================================
+         MARQUEE TIPIS antara Hero & Etalase
+         ===================================================================== --}}
+    <div class="he-marquee overflow-hidden bg-[#FBF7EE] border-b border-[rgba(27,26,23,0.12)] py-3.5 select-none" aria-hidden="true">
+        <div class="he-marquee-track text-xs font-semibold uppercase tracking-[0.18em] text-[#1B1A17]/75">
+            @for($m = 0; $m < 2; $m++)
+                <div class="flex items-center gap-8 pr-8 shrink-0">
+                    <span>Asli Karya Warga Desa</span>
+                    <span class="text-[#B5532F]">&bull;</span>
+                    <span>Langsung dari Produsen</span>
+                    <span class="text-[#B5532F]">&bull;</span>
+                    <span>Ambil di Tempat</span>
+                    <span class="text-[#B5532F]">&bull;</span>
+                    <span>Lacak Produksi</span>
+                    <span class="text-[#B5532F]">&bull;</span>
+                    <span>Bayar QRIS &amp; Tunai</span>
+                    <span class="text-[#B5532F]">&bull;</span>
+                    <span>Pesan via WhatsApp</span>
+                    <span class="text-[#B5532F]">&bull;</span>
+                </div>
+            @endfor
+        </div>
+    </div>
+
+    {{-- =====================================================================
+         KONTEN UTAMA (Latar Krem Kertas #F5EEDF — kontras dengan hero gelap)
+         ===================================================================== --}}
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 space-y-20 sm:space-y-24 mt-16 sm:mt-20">
+        {{-- ETALASE MUSIMAN AKTIF (Countdown 4 digit elegan + 4 kartu produk 4:5) --}}
         @if($activeCollections->isNotEmpty())
-            <section class="space-y-4">
-                <div class="flex items-end justify-between gap-4">
-                    <div>
-                        <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700">Etalase Musiman Aktif</span>
-                        <h2 class="text-xl sm:text-2xl font-extrabold text-[#3A2518] mt-0.5">Spesial Periode Ini</h2>
+            @php $featuredCollection = $activeCollections->first(); @endphp
+            <section
+                data-reveal
+                class="space-y-8"
+                x-data="{
+                    endTime: new Date('{{ $featuredCollection->ends_at->toIso8601String() }}').getTime(),
+                    days: '00', hours: '00', minutes: '00', seconds: '00', ended: false,
+                    pad(n) { return String(Math.max(0, n)).padStart(2, '0'); },
+                    tick() {
+                        const diff = this.endTime - Date.now();
+                        if (diff <= 0) { this.ended = true; return; }
+                        this.days = this.pad(Math.floor(diff / 86400000));
+                        this.hours = this.pad(Math.floor((diff / 3600000) % 24));
+                        this.minutes = this.pad(Math.floor((diff / 60000) % 60));
+                        this.seconds = this.pad(Math.floor((diff / 1000) % 60));
+                    }
+                }"
+                x-init="tick(); setInterval(() => tick(), 1000)"
+            >
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-[rgba(27,26,23,0.12)]">
+                    <div class="space-y-2 max-w-2xl">
+                        <p class="he-eyebrow text-[#B5532F]">
+                            Etalase Musiman Aktif &middot; Berakhir {{ $featuredCollection->ends_at->translatedFormat('d M Y') }}
+                        </p>
+                        <h2 class="font-display text-3xl sm:text-5xl font-normal leading-[1.08] text-[#1B1A17]">
+                            {{ $featuredCollection->name }}
+                        </h2>
+                        @if($featuredCollection->description)
+                            <p class="text-sm sm:text-base text-[#1B1A17]/72 leading-relaxed pt-1">
+                                {{ $featuredCollection->description }}
+                            </p>
+                        @endif
+                    </div>
+
+                    {{-- 4 Digit Countdown Elegan --}}
+                    <div class="flex flex-col sm:items-end gap-3 shrink-0">
+                        <div x-show="!ended" class="inline-flex items-center gap-3 sm:gap-4" aria-label="Hitung mundur etalase">
+                            <div class="text-center min-w-[52px]">
+                                <p data-countdown-digit class="he-tabular font-display text-3xl sm:text-4xl font-medium text-[#0E1F16] leading-none" x-text="days">00</p>
+                                <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#1B1A17]/55 mt-1.5">Hari</p>
+                            </div>
+                            <span class="font-display text-2xl text-[#B5532F]/60 -mt-4">:</span>
+                            <div class="text-center min-w-[52px]">
+                                <p data-countdown-digit class="he-tabular font-display text-3xl sm:text-4xl font-medium text-[#0E1F16] leading-none" x-text="hours">00</p>
+                                <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#1B1A17]/55 mt-1.5">Jam</p>
+                            </div>
+                            <span class="font-display text-2xl text-[#B5532F]/60 -mt-4">:</span>
+                            <div class="text-center min-w-[52px]">
+                                <p data-countdown-digit class="he-tabular font-display text-3xl sm:text-4xl font-medium text-[#0E1F16] leading-none" x-text="minutes">00</p>
+                                <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#1B1A17]/55 mt-1.5">Menit</p>
+                            </div>
+                            <span class="font-display text-2xl text-[#B5532F]/60 -mt-4">:</span>
+                            <div class="text-center min-w-[52px]">
+                                <p data-countdown-digit class="he-tabular font-display text-3xl sm:text-4xl font-medium text-[#0E1F16] leading-none" x-text="seconds">00</p>
+                                <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#1B1A17]/55 mt-1.5">Detik</p>
+                            </div>
+                        </div>
+
+                        <a href="{{ route('seasonal.show', $featuredCollection->slug) }}"
+                           class="he-underline-link text-sm font-semibold text-[#0E1F16]">
+                            Lihat Produk Etalase &rarr;
+                        </a>
                     </div>
                 </div>
 
-                @if($activeCollections->count() === 1)
-                    @php $collection = $activeCollections->first(); @endphp
-                    <div class="relative rounded-3xl overflow-hidden border border-[#D3B68D] bg-gradient-to-br from-[#4A3222] via-[#5A3B27] to-[#264D31] text-white shadow-sm">
-                        @if($collection->banner_url)
-                            <img src="{{ $collection->banner_url }}" alt="{{ $collection->name }}" loading="lazy"
-                                 class="absolute inset-0 w-full h-full object-cover opacity-35">
-                            <div class="absolute inset-0 bg-gradient-to-r from-[#2E1C12]/90 via-[#2E1C12]/70 to-[#1F3F28]/60"></div>
-                        @else
-                            <div class="pointer-events-none absolute -right-20 -top-20 w-72 h-72 rounded-full bg-amber-400/10 blur-2xl"></div>
-                            <div class="pointer-events-none absolute -left-16 -bottom-24 w-72 h-72 rounded-full bg-emerald-400/10 blur-2xl"></div>
-                        @endif
-
-                        <div class="relative z-10 p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-                            <div class="lg:col-span-7 space-y-3.5">
-                                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400 text-[#3A2518] text-xs font-extrabold shadow-xs">
-                                    <span>Berakhir {{ $collection->ends_at->translatedFormat('d M Y, H:i') }} WIB</span>
-                                </div>
-                                <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug text-white">
-                                    {{ $collection->name }}
-                                </h3>
-                                @if($collection->description)
-                                    <p class="text-sm sm:text-base text-[#F2E9DC]/95 leading-relaxed max-w-xl">
-                                        {{ $collection->description }}
-                                    </p>
-                                @endif
-                                <div class="pt-1">
-                                    <a href="{{ route('seasonal.show', $collection->slug) }}"
-                                       class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#3A2518] font-extrabold text-sm transition shadow-sm">
-                                        <span>Lihat Produk Etalase</span>
-                                        <span aria-hidden="true">&rarr;</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            @if($collection->approvedProducts->isNotEmpty())
-                                <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                                    @foreach($collection->approvedProducts->take(4) as $item)
-                                        <a href="{{ route('products.show', $item->slug) }}"
-                                           class="group rounded-2xl bg-white/10 hover:bg-white/18 backdrop-blur-xs border border-white/15 p-3.5 transition flex flex-col justify-between gap-1.5">
-                                            <p class="font-bold text-sm text-white line-clamp-2 group-hover:text-amber-200 transition">
-                                                {{ $item->name }}
-                                            </p>
-                                            <p class="text-xs font-extrabold text-amber-300">
-                                                Rp {{ number_format($item->price, 0, ',', '.') }}
-                                            </p>
-                                        </a>
-                                    @endforeach
-                                </div>
-                            @endif
-                        </div>
-                    </div>
-                @else
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                        @foreach($activeCollections as $collection)
-                            <a href="{{ route('seasonal.show', $collection->slug) }}"
-                               class="group relative rounded-2xl overflow-hidden border border-[#D3B68D] bg-gradient-to-br from-[#4A3222] via-[#5A3B27] to-[#264D31] text-white min-h-[220px] flex flex-col justify-end p-6 shadow-sm">
-                                @if($collection->banner_url)
-                                    <img src="{{ $collection->banner_url }}" alt="{{ $collection->name }}" loading="lazy"
-                                         class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:scale-105 transition duration-500">
-                                    <div class="absolute inset-0 bg-gradient-to-t from-[#2E1C12]/90 via-[#2E1C12]/55 to-transparent"></div>
-                                @else
-                                    <div class="pointer-events-none absolute -right-12 -top-12 w-48 h-48 rounded-full bg-amber-400/10 blur-xl"></div>
-                                @endif
-                                <div class="relative z-10 space-y-2.5">
-                                    <span class="inline-flex px-3 py-1 rounded-full bg-amber-400 text-[#3A2518] text-xs font-extrabold">
-                                        Berakhir {{ $collection->ends_at->translatedFormat('d M Y, H:i') }} WIB
-                                    </span>
-                                    <h3 class="text-xl sm:text-2xl font-extrabold leading-snug text-white">
-                                        {{ $collection->name }}
-                                    </h3>
-                                    @if($collection->description)
-                                        <p class="text-sm text-[#F2E9DC]/90 line-clamp-2 leading-relaxed">
-                                            {{ $collection->description }}
-                                        </p>
-                                    @endif
-                                    <span class="inline-flex items-center gap-1 text-xs font-extrabold text-amber-300 group-hover:text-amber-200 pt-1">
-                                        Lihat Produk Etalase &rarr;
-                                    </span>
-                                </div>
-                            </a>
+                @if($featuredCollection->approvedProducts->isNotEmpty())
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                        @foreach($featuredCollection->approvedProducts->take(4) as $product)
+                            <x-product-card :product="$product" :quickAdd="true" />
                         @endforeach
                     </div>
                 @endif
             </section>
         @endif
 
-        {{-- Kategori Produk --}}
-        <section class="space-y-4">
-            <h2 class="text-xl sm:text-2xl font-extrabold text-[#3A2518]">Kategori Produk Desa</h2>
-            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
-                @foreach($categories as $category)
-                    <a href="{{ route('catalog', ['kategori' => $category->slug]) }}"
-                       class="rounded-2xl bg-white border border-[#E5D3B8] p-4 hover:border-[#2E6F40] hover:bg-[#EFF7F1]/50 transition">
-                        <p class="font-bold text-sm text-[#3A2518]">{{ $category->name }}</p>
-                        <p class="text-xs text-[#6F4E37] mt-1">{{ $category->products_count }} produk</p>
-                    </a>
-                @endforeach
-            </div>
-        </section>
+        {{-- KATEGORI PRODUK DESA: Bento Editorial Asimetris (mobile: horizontal scroll-snap) --}}
+        @if($categories->isNotEmpty())
+            <section data-reveal class="space-y-8">
+                <x-ui.section-heading
+                    eyebrow="Koleksi Kriya &amp; Pangan"
+                    title="Kategori Produk Desa"
+                    :linkHref="route('catalog')"
+                    linkLabel="Jelajahi Semua"
+                />
 
-        {{-- Produk Unggulan --}}
-        <section class="space-y-4">
-            <div class="flex items-center justify-between gap-4">
-                <h2 class="text-xl sm:text-2xl font-extrabold text-[#3A2518]">Produk Unggulan Desa</h2>
-                <a href="{{ route('catalog') }}" class="text-sm font-bold text-[#2E6F40] hover:underline">Lihat Semua &rarr;</a>
-            </div>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="flex md:grid md:grid-cols-12 gap-4 sm:gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory he-no-scrollbar -mx-5 px-5 md:mx-0 md:px-0">
+                    @foreach($categories->take(5) as $idx => $category)
+                        @php
+                            $num = str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT);
+                            $spanClass = match ($idx) {
+                                0 => 'md:col-span-5 md:row-span-2 aspect-[4/5] md:aspect-auto md:min-h-[420px]',
+                                1 => 'md:col-span-4 aspect-[4/3]',
+                                2 => 'md:col-span-3 aspect-[4/3]',
+                                3 => 'md:col-span-3 aspect-[4/3]',
+                                default => 'md:col-span-4 aspect-[4/3]',
+                            };
+                            $catImg = $category->products->first()?->primary_image_url;
+                        @endphp
+                        <a href="{{ route('catalog', ['kategori' => $category->slug]) }}"
+                           class="group relative shrink-0 w-[76vw] sm:w-[46vw] md:w-auto snap-start rounded-[14px] overflow-hidden border border-[rgba(27,26,23,0.12)] bg-[#EAE0CC] {{ $spanClass }} flex flex-col justify-end">
+                            @if($catImg)
+                                <img
+                                    src="{{ $catImg }}"
+                                    alt="{{ $category->name }}"
+                                    loading="lazy"
+                                    decoding="async"
+                                    class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+                                >
+                                <div class="absolute inset-0 bg-gradient-to-t from-[#0E1F16]/85 via-[#0E1F16]/25 to-transparent"></div>
+                            @else
+                                <div class="absolute inset-0 bg-[#162B20]"></div>
+                            @endif
+
+                            <div class="relative z-10 p-5 sm:p-6 flex items-end justify-between gap-3 text-[#F5EEDF]">
+                                <div>
+                                    <p class="he-tabular font-display italic text-sm text-[#D9A441]">{{ $num }}</p>
+                                    <h3 class="font-display text-xl sm:text-2xl font-medium leading-tight mt-0.5">
+                                        {{ $category->name }}
+                                    </h3>
+                                </div>
+                                <span class="text-xs font-medium text-[#F5EEDF]/80 shrink-0">
+                                    {{ $category->products_count }} produk
+                                </span>
+                            </div>
+                        </a>
+                    @endforeach
+                </div>
+            </section>
+        @endif
+
+        {{-- PRODUK UNGGULAN DESA --}}
+        <section data-reveal class="space-y-8">
+            <x-ui.section-heading
+                eyebrow="Pilihan Kurasi"
+                title="Produk Unggulan Desa"
+                :linkHref="route('catalog')"
+                linkLabel="Lihat Semua"
+            />
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
                 @forelse($featuredProducts as $product)
-                    <x-product-card :product="$product" />
+                    <x-product-card :product="$product" :quickAdd="true" />
                 @empty
-                    <div class="col-span-full rounded-2xl bg-white border border-[#E5D3B8] p-8 text-center text-sm text-[#6F4E37]">
+                    <div class="col-span-full he-card p-10 text-center text-sm text-[#1B1A17]/65">
                         Belum ada produk yang ditampilkan.
                     </div>
                 @endforelse
             </div>
         </section>
 
-        {{-- Toko UMKM Terbaru --}}
-        <section class="space-y-4">
-            <h2 class="text-xl sm:text-2xl font-extrabold text-[#3A2518]">Toko UMKM Desa Terverifikasi</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+        {{-- TOKO UMKM DESA TERVERIFIKASI --}}
+        <section data-reveal class="space-y-8">
+            <x-ui.section-heading
+                eyebrow="Mitra Pengrajin &amp; Dapur Desa"
+                title="Toko UMKM Desa Terverifikasi"
+            />
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
                 @foreach($latestShops as $shop)
                     <a href="{{ route('shops.show', $shop->slug) }}"
-                       class="rounded-2xl bg-white border border-[#E5D3B8] p-5 hover:border-[#2E6F40] transition flex flex-col justify-between gap-3">
-                        <div>
-                            <div class="flex items-center justify-between gap-2">
-                                <h3 class="font-extrabold text-base text-[#3A2518]">{{ $shop->name }}</h3>
-                                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#EFF7F1] text-[#1B4326]">Terverifikasi</span>
+                       class="he-card group p-6 flex flex-col justify-between gap-5">
+                        <div class="space-y-2.5">
+                            <div class="flex items-start justify-between gap-3">
+                                <h3 class="font-display text-xl font-medium text-[#1B1A17] group-hover:text-[#2F5D3A] transition">
+                                    {{ $shop->name }}
+                                </h3>
+                                <x-ui.badge tone="leaf" class="shrink-0">Terverifikasi</x-ui.badge>
                             </div>
-                            <p class="text-xs font-semibold text-[#6F4E37] mt-1">{{ $shop->village_name }}</p>
-                            <p class="text-sm text-[#533825] mt-2 line-clamp-2">{{ $shop->story }}</p>
+                            <p class="he-eyebrow text-[11px] text-[#B5532F]">{{ $shop->village_name }}</p>
+                            <p class="text-sm text-[#1B1A17]/72 leading-relaxed line-clamp-3">{{ $shop->story }}</p>
                         </div>
-                        <p class="text-xs font-bold text-[#2E6F40]">{{ $shop->products_count }} produk tersedia &rarr;</p>
+
+                        <p class="text-xs font-semibold text-[#0E1F16] pt-3 border-t border-[rgba(27,26,23,0.1)] flex items-center justify-between">
+                            <span>{{ $shop->products_count }} produk tersedia</span>
+                            <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
+                        </p>
                     </a>
                 @endforeach
             </div>
