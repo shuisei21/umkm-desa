@@ -1,1 +1,1 @@
-//
+import './heritage-motion';

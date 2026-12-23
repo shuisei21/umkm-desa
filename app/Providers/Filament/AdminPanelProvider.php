@@ -33,7 +33,7 @@ class AdminPanelProvider extends PanelProvider
             ->brandName('KOPDES UMKM — Admin Desa')
             ->brandLogo(fn () => view('filament.brand-logo', ['subtitle' => 'Admin Desa']))
             ->brandLogoHeight('2.5rem')
-            ->favicon(asset('images/logo-kopdes.png'))
+            ->favicon(asset('images/logo-kopdes.svg'))
             ->font('Plus Jakarta Sans')
             ->login(Login::class)
             ->sidebarCollapsibleOnDesktop()
