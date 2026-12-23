@@ -10,7 +10,7 @@
                     Asli karya warga desa &middot; Langsung dari produsen
                 </p>
 
-                <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.75rem] font-normal leading-[1.08] tracking-normal text-[#F5EEDF]">
+                <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-normal leading-[1.09] tracking-normal text-[#F5EEDF]">
                     <span class="block overflow-hidden"><span data-hero-line class="block">Belanja Produk UMKM Desa</span></span>
                     <span class="block overflow-hidden"><span data-hero-line class="block">Lebih Mudah &amp; <em class="italic text-[#D9A441] font-normal">Hangat</em></span></span>
                 </h1>
@@ -32,20 +32,18 @@
             {{-- Kolom Kanan (5/12): Foto bermask lengkung gapura + 1 kartu kecil melayang --}}
             <div class="lg:col-span-5 relative flex justify-center lg:justify-end">
                 <div data-hero-parallax class="relative w-full max-w-[380px] sm:max-w-[420px]">
-                    <div data-hero-arch class="he-arch relative aspect-[4/5] w-full overflow-hidden bg-[#162B20] border border-[rgba(245,238,223,0.18)] shadow-2xl">
+                    <div data-hero-arch class="he-arch relative aspect-[4/5] w-full overflow-hidden bg-[#162B20] border border-[rgba(245,238,223,0.22)] shadow-[0_32px_70px_-24px_rgba(0,0,0,0.65)] ring-1 ring-[#D9A441]/15">
                         <img
-                            data-hero-poster
+                            data-hero-photo
                             src="{{ $heroImage }}"
-                            alt="Produk kriya dan olahan unggulan warga desa"
+                            alt="Pemandangan pagi persawahan berundak dan rumah joglo desa Indonesia"
                             fetchpriority="high"
                             decoding="async"
-                            class="w-full h-full object-cover transition-opacity duration-700"
+                            class="w-full h-full object-cover scale-[1.03] will-change-transform"
                         >
-                        <div
-                            data-hero-3d-slot
-                            class="absolute inset-0 opacity-0 transition-opacity duration-700 pointer-events-none"
-                            aria-hidden="true"
-                        ></div>
+                        {{-- Soft editorial warm vignette so photo melts seamlessly into Hutan Tua hero --}}
+                        <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0E1F16]/55 via-transparent to-[#0E1F16]/12"></div>
+                        <div class="pointer-events-none absolute inset-0 ring-1 ring-inset ring-[rgba(245,238,223,0.14)] he-arch"></div>
                     </div>
 
                     {{-- Satu kartu kecil melayang (bukan 4 kartu glass identik) --}}

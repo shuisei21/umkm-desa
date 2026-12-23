@@ -5,50 +5,6 @@ gsap.registerPlugin(ScrollTrigger);
 
 let ctx = null;
 let countdownTimer = null;
-let cleanupHero3D = null;
-let hero3DToken = 0;
-
-function shouldEnableHero3D() {
-    if (window.innerWidth < 768) return false;
-    if (prefersReducedMotion()) return false;
-    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-    if (conn && (conn.saveData || /2g/.test(conn.effectiveType || ''))) return false;
-    return true;
-}
-
-function initHero3D() {
-    const myToken = ++hero3DToken;
-    if (cleanupHero3D) {
-        cleanupHero3D();
-        cleanupHero3D = null;
-    }
-
-    const slot = document.querySelector('[data-hero-3d-slot]');
-    if (!slot || !shouldEnableHero3D()) return;
-
-    // Lazy-load Three.js hanya setelah idle/paint pertama agar LCP & TTI tetap ringan
-    const boot = () => {
-        if (myToken !== hero3DToken) return;
-        import('./hero-village-3d.js')
-            .then(({ mountHeroVillage3D }) => {
-                if (myToken !== hero3DToken || !document.body.contains(slot)) return;
-                if (cleanupHero3D) {
-                    cleanupHero3D();
-                    cleanupHero3D = null;
-                }
-                cleanupHero3D = mountHeroVillage3D(slot);
-            })
-            .catch(() => {
-                // Biarkan poster statis tetap tampil jika chunk gagal dimuat
-            });
-    };
-
-    if ('requestIdleCallback' in window) {
-        window.requestIdleCallback(boot, { timeout: 1200 });
-    } else {
-        setTimeout(boot, 250);
-    }
-}
 
 function prefersReducedMotion() {
     return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -125,7 +81,6 @@ function initCountdowns() {
 function initHeritageMotion() {
     initNavbar();
     initCountdowns();
-    initHero3D();
 
     if (ctx) {
         ctx.revert();
@@ -159,6 +114,7 @@ function initHeritageMotion() {
                     .from('[data-hero-copy]', { y: 14, opacity: 0, duration: 0.52 }, 0.42)
                     .from('[data-hero-cta]', { y: 14, opacity: 0, duration: 0.5 }, 0.54)
                     .from('[data-hero-arch]', { y: 28, opacity: 0.88, duration: 0.72, ease: 'expo.out' }, 0.58)
+                    .fromTo('[data-hero-photo]', { scale: 1.09 }, { scale: 1.03, duration: 1.15, ease: 'expo.out' }, 0.45)
                     .from('[data-hero-float]', { y: 18, opacity: 0, duration: 0.56, ease: 'power3.out' }, 0.86);
             }
 
@@ -274,6 +230,31 @@ function initHeritageMotion() {
                 });
             });
 
+            // Subtle editorial cursor depth on hero photograph (desktop only, quickTo 60fps)
+            const heroArch = document.querySelector('[data-hero-arch]');
+            const heroPhoto = document.querySelector('[data-hero-photo]');
+            if (heroArch && heroPhoto && heroSection) {
+                const hx = gsap.quickTo(heroPhoto, 'x', { duration: 0.65, ease: 'power3.out' });
+                const hy = gsap.quickTo(heroPhoto, 'y', { duration: 0.65, ease: 'power3.out' });
+                const onHeroMove = (e) => {
+                    const rect = heroSection.getBoundingClientRect();
+                    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+                    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+                    hx(-nx * 14);
+                    hy(-ny * 10);
+                };
+                const onHeroLeave = () => {
+                    hx(0);
+                    hy(0);
+                };
+                heroSection.addEventListener('pointermove', onHeroMove, { passive: true });
+                heroSection.addEventListener('pointerleave', onHeroLeave, { passive: true });
+                cleanups.push(() => {
+                    heroSection.removeEventListener('pointermove', onHeroMove);
+                    heroSection.removeEventListener('pointerleave', onHeroLeave);
+                });
+            }
+
             return () => cleanups.forEach((fn) => fn());
         });
 
@@ -326,6 +307,5 @@ if (document.readyState === 'loading') {
 document.addEventListener('livewire:navigated', initHeritageMotion);
 window.addEventListener('beforeunload', () => {
     ctx?.revert();
-    cleanupHero3D?.();
     if (countdownTimer) clearInterval(countdownTimer);
 });

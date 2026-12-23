@@ -54,7 +54,11 @@ class HomePage extends Component
             ->get();
 
         $heroProduct = $featuredProducts->firstWhere('slug', '!=', '') ?? null;
-        $heroImage = $heroProduct?->primary_image_url ?? asset('images/products/keranjang-bambu.webp');
+        $heroImage = file_exists(public_path('images/hero-desa.webp'))
+            ? asset('images/hero-desa.webp')
+            : (file_exists(public_path('images/hero-desa.jpg'))
+                ? asset('images/hero-desa.jpg')
+                : ($heroProduct?->primary_image_url ?? asset('images/products/keranjang-bambu.webp')));
 
         return view('livewire.home-page', [
             'activeCollections' => $activeCollections,
