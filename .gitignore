@@ -14,7 +14,7 @@
 /.zed
 /auth.json
 /node_modules
-/public/build
+# /public/build tracked so Railway Docker & Laragon ZIP run without Node.js build step
 /public/fonts-manifest.dev.json
 /public/hot
 /public/storage
