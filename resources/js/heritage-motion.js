@@ -4,8 +4,67 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 let ctx = null;
+let countdownTimer = null;
+
+function initNavbar() {
+    const nav = document.getElementById('he-navbar');
+    if (nav && nav.dataset.isHome === '1') {
+        const update = () => {
+            nav.classList.toggle('he-nav-scrolled', window.scrollY > 36);
+        };
+        update();
+        window.removeEventListener('scroll', window.__heNavScroll);
+        window.__heNavScroll = update;
+        window.addEventListener('scroll', update, { passive: true });
+    }
+
+    const toggle = document.getElementById('he-menu-toggle');
+    const drawer = document.getElementById('he-mobile-drawer');
+    const iconMenu = document.getElementById('he-icon-menu');
+    const iconClose = document.getElementById('he-icon-close');
+    if (toggle && drawer && !toggle.dataset.bound) {
+        toggle.dataset.bound = '1';
+        toggle.addEventListener('click', () => {
+            const isHidden = drawer.classList.toggle('hidden');
+            toggle.setAttribute('aria-expanded', String(!isHidden));
+            iconMenu?.classList.toggle('hidden', !isHidden);
+            iconClose?.classList.toggle('hidden', isHidden);
+        });
+    }
+}
+
+function initCountdowns() {
+    if (countdownTimer) {
+        clearInterval(countdownTimer);
+        countdownTimer = null;
+    }
+
+    const nodes = document.querySelectorAll('[data-countdown-end]');
+    if (!nodes.length) return;
+
+    const pad = (n) => String(Math.max(0, n)).padStart(2, '0');
+    const tick = () => {
+        nodes.forEach((el) => {
+            const target = new Date(el.dataset.countdownEnd).getTime();
+            const diff = Math.max(0, target - Date.now());
+            const dEl = el.querySelector('[data-cd-days]');
+            const hEl = el.querySelector('[data-cd-hours]');
+            const mEl = el.querySelector('[data-cd-minutes]');
+            const sEl = el.querySelector('[data-cd-seconds]');
+            if (dEl) dEl.textContent = pad(Math.floor(diff / 86400000));
+            if (hEl) hEl.textContent = pad(Math.floor((diff / 3600000) % 24));
+            if (mEl) mEl.textContent = pad(Math.floor((diff / 60000) % 60));
+            if (sEl) sEl.textContent = pad(Math.floor((diff / 1000) % 60));
+        });
+    };
+    tick();
+    countdownTimer = setInterval(tick, 1000);
+}
 
 function initHeritageMotion() {
+    initNavbar();
+    initCountdowns();
+
     if (ctx) {
         ctx.revert();
         ctx = null;
@@ -14,14 +73,11 @@ function initHeritageMotion() {
     const mm = gsap.matchMedia();
 
     ctx = gsap.context(() => {
-        // Respect reduced motion
         mm.add('(prefers-reduced-motion: reduce)', () => {
             gsap.set('[data-hero-anim], [data-reveal]', { clearProps: 'transform,opacity' });
         });
 
-        // Desktop & non-reduced motion
         mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
-            // Hero load sequence — opacity-safe & fast so LCP is never delayed
             gsap.from('[data-hero-anim]', {
                 y: 18,
                 opacity: 0.01,
@@ -31,7 +87,6 @@ function initHeritageMotion() {
                 clearProps: 'transform,opacity',
             });
 
-            // Hero arch photo gentle parallax (max 40px)
             const parallaxEl = document.querySelector('[data-hero-parallax]');
             if (parallaxEl) {
                 gsap.to(parallaxEl, {
@@ -46,23 +101,21 @@ function initHeritageMotion() {
                 });
             }
 
-            // Section reveals on scroll
             gsap.utils.toArray('[data-reveal]').forEach((section) => {
                 gsap.from(section, {
-                    y: 24,
+                    y: 22,
                     opacity: 0,
-                    duration: 0.75,
+                    duration: 0.72,
                     ease: 'expo.out',
                     clearProps: 'transform,opacity',
                     scrollTrigger: {
                         trigger: section,
-                        start: 'top 86%',
+                        start: 'top 88%',
                         once: true,
                     },
                 });
             });
 
-            // Subtle magnetic hover on primary turmeric CTA
             document.querySelectorAll('[data-magnetic]').forEach((btn) => {
                 const move = (e) => {
                     const rect = btn.getBoundingClientRect();
@@ -78,18 +131,17 @@ function initHeritageMotion() {
             });
         });
 
-        // Mobile (lighter, no parallax/magnetic)
         mm.add('(max-width: 767px) and (prefers-reduced-motion: no-preference)', () => {
             gsap.utils.toArray('[data-reveal]').forEach((section) => {
                 gsap.from(section, {
-                    y: 16,
+                    y: 14,
                     opacity: 0,
                     duration: 0.55,
                     ease: 'power3.out',
                     clearProps: 'transform,opacity',
                     scrollTrigger: {
                         trigger: section,
-                        start: 'top 90%',
+                        start: 'top 92%',
                         once: true,
                     },
                 });
@@ -105,4 +157,7 @@ if (document.readyState === 'loading') {
 }
 
 document.addEventListener('livewire:navigated', initHeritageMotion);
-window.addEventListener('beforeunload', () => ctx?.revert());
+window.addEventListener('beforeunload', () => {
+    ctx?.revert();
+    if (countdownTimer) clearInterval(countdownTimer);
+});

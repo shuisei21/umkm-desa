@@ -243,6 +243,37 @@
 .he-no-scrollbar::-webkit-scrollbar { display: none; }
 .he-no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
+[x-cloak] { display: none !important; }
+
+/* ===== Navbar scroll states (works with or without Alpine) ===== */
+.he-nav {
+    background-color: transparent;
+    border-bottom: 1px solid transparent;
+    color: #F5EEDF;
+    transition: background-color 0.28s ease, color 0.28s ease, border-color 0.28s ease, backdrop-filter 0.28s ease;
+}
+.he-nav .he-nav-cta {
+    background-color: #D9A441;
+    color: #0E1F16;
+}
+.he-nav .he-nav-cta:hover {
+    background-color: #C38F2C;
+}
+.he-nav.he-nav-scrolled {
+    background-color: rgba(245, 238, 223, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(27, 26, 23, 0.12);
+    color: #1B1A17;
+}
+.he-nav.he-nav-scrolled .he-nav-cta {
+    background-color: #0E1F16;
+    color: #F5EEDF;
+}
+.he-nav.he-nav-scrolled .he-nav-cta:hover {
+    background-color: #2F5D3A;
+}
+
 @media (prefers-reduced-motion: reduce) {
     .he-marquee-track {
         animation: none !important;

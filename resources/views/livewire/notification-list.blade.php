@@ -1,28 +1,31 @@
-<div class="max-w-3xl mx-auto px-4 sm:px-6 py-8 space-y-5">
-    <div class="flex items-center justify-between">
-        <h1 class="text-2xl font-extrabold text-[#3A2518]">Notifikasi</h1>
-        <button type="button" wire:click="markAllAsRead" class="text-xs font-bold text-[#2E6F40] hover:underline">
+<div class="max-w-3xl mx-auto px-4 sm:px-6 pt-28 pb-16 space-y-6">
+    <div class="flex items-end justify-between border-b border-[rgba(27,26,23,.12)] pb-5">
+        <div>
+            <p class="he-eyebrow text-[#2F5D3A] mb-1.5">Pemberitahuan</p>
+            <h1 class="font-display text-3xl font-medium text-[#1B1A17]">Notifikasi</h1>
+        </div>
+        <button type="button" wire:click="markAllAsRead" class="he-underline-link text-xs font-semibold text-[#2F5D3A] min-h-[44px]">
             Tandai semua sudah dibaca
         </button>
     </div>
 
     <div class="space-y-3">
         @forelse($notifications as $notification)
-            <div class="rounded-2xl border p-4 {{ $notification->read_at ? 'bg-white border-[#E5D3B8]' : 'bg-[#EFF7F1] border-[#2E6F40]/40' }}">
+            <div class="rounded-[14px] border p-5 {{ $notification->read_at ? 'bg-[#FBF7EE] border-[rgba(27,26,23,.12)]' : 'bg-[#2F5D3A]/8 border-[#2F5D3A]/35' }}">
                 <div class="flex items-center justify-between gap-2">
-                    <p class="font-bold text-sm text-[#3A2518]">{{ $notification->data['title'] ?? 'Pembaruan Pesanan' }}</p>
-                    <span class="text-[11px] text-[#6F4E37]">{{ $notification->created_at->diffForHumans() }}</span>
+                    <p class="font-semibold text-sm text-[#1B1A17]">{{ $notification->data['title'] ?? 'Pembaruan Pesanan' }}</p>
+                    <span class="text-[11px] text-[#1B1A17]/55">{{ $notification->created_at->diffForHumans() }}</span>
                 </div>
-                <p class="text-sm text-[#533825] mt-1">{{ $notification->data['message'] ?? '' }}</p>
+                <p class="text-sm text-[#1B1A17]/75 mt-1.5 leading-relaxed">{{ $notification->data['message'] ?? '' }}</p>
                 @if(! empty($notification->data['order_number']))
                     <a href="{{ route('orders.show', $notification->data['order_number']) }}"
-                       class="inline-block mt-2 text-xs font-bold text-[#2E6F40] hover:underline">
+                       class="he-underline-link mt-2.5 text-xs font-semibold text-[#2F5D3A]">
                         Lihat Pesanan &rarr;
                     </a>
                 @endif
             </div>
         @empty
-            <div class="bg-white rounded-2xl border border-[#E5D3B8] p-8 text-center text-sm text-[#6F4E37]">
+            <div class="bg-[#FBF7EE] rounded-[14px] border border-[rgba(27,26,23,.12)] p-10 text-center text-sm text-[#1B1A17]/65">
                 Belum ada notifikasi.
             </div>
         @endforelse

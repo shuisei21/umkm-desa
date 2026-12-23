@@ -58,10 +58,10 @@
         </a>
 
         <div class="mt-auto pt-2 flex items-baseline justify-between gap-2 border-t border-[rgba(27,26,23,0.1)]">
-            <p class="he-tabular text-base font-semibold text-[#0E1F16]">
+            <p class="he-tabular text-sm sm:text-base font-semibold text-[#0E1F16] whitespace-nowrap">
                 Rp {{ number_format($product->price, 0, ',', '.') }}
             </p>
-            <p class="text-[11px] text-[#1B1A17]/55 shrink-0">
+            <p class="text-[11px] text-[#1B1A17]/55 shrink-0 whitespace-nowrap">
                 / {{ $product->unit }}
             </p>
         </div>

@@ -135,24 +135,7 @@
         {{-- ETALASE MUSIMAN AKTIF (Countdown 4 digit elegan + 4 kartu produk 4:5) --}}
         @if($activeCollections->isNotEmpty())
             @php $featuredCollection = $activeCollections->first(); @endphp
-            <section
-                data-reveal
-                class="space-y-8"
-                x-data="{
-                    endTime: new Date('{{ $featuredCollection->ends_at->toIso8601String() }}').getTime(),
-                    days: '00', hours: '00', minutes: '00', seconds: '00', ended: false,
-                    pad(n) { return String(Math.max(0, n)).padStart(2, '0'); },
-                    tick() {
-                        const diff = this.endTime - Date.now();
-                        if (diff <= 0) { this.ended = true; return; }
-                        this.days = this.pad(Math.floor(diff / 86400000));
-                        this.hours = this.pad(Math.floor((diff / 3600000) % 24));
-                        this.minutes = this.pad(Math.floor((diff / 60000) % 60));
-                        this.seconds = this.pad(Math.floor((diff / 1000) % 60));
-                    }
-                }"
-                x-init="tick(); setInterval(() => tick(), 1000)"
-            >
+            <section data-reveal class="space-y-8">
                 <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-[rgba(27,26,23,0.12)]">
                     <div class="space-y-2 max-w-2xl">
                         <p class="he-eyebrow text-[#B5532F]">
@@ -168,26 +151,26 @@
                         @endif
                     </div>
 
-                    {{-- 4 Digit Countdown Elegan --}}
+                    {{-- 4 Digit Countdown Elegan (progressive vanilla JS) --}}
                     <div class="flex flex-col sm:items-end gap-3 shrink-0">
-                        <div x-show="!ended" class="inline-flex items-center gap-3 sm:gap-4" aria-label="Hitung mundur etalase">
+                        <div data-countdown-end="{{ $featuredCollection->ends_at->toIso8601String() }}" class="inline-flex items-center gap-3 sm:gap-4" aria-label="Hitung mundur etalase">
                             <div class="text-center min-w-[52px]">
-                                <p data-countdown-digit class="he-tabular font-display text-3xl sm:text-4xl font-medium text-[#0E1F16] leading-none" x-text="days">00</p>
+                                <p data-cd-days class="he-tabular font-display text-3xl sm:text-4xl font-medium text-[#0E1F16] leading-none">00</p>
                                 <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#1B1A17]/55 mt-1.5">Hari</p>
                             </div>
                             <span class="font-display text-2xl text-[#B5532F]/60 -mt-4">:</span>
                             <div class="text-center min-w-[52px]">
-                                <p data-countdown-digit class="he-tabular font-display text-3xl sm:text-4xl font-medium text-[#0E1F16] leading-none" x-text="hours">00</p>
+                                <p data-cd-hours class="he-tabular font-display text-3xl sm:text-4xl font-medium text-[#0E1F16] leading-none">00</p>
                                 <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#1B1A17]/55 mt-1.5">Jam</p>
                             </div>
                             <span class="font-display text-2xl text-[#B5532F]/60 -mt-4">:</span>
                             <div class="text-center min-w-[52px]">
-                                <p data-countdown-digit class="he-tabular font-display text-3xl sm:text-4xl font-medium text-[#0E1F16] leading-none" x-text="minutes">00</p>
+                                <p data-cd-minutes class="he-tabular font-display text-3xl sm:text-4xl font-medium text-[#0E1F16] leading-none">00</p>
                                 <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#1B1A17]/55 mt-1.5">Menit</p>
                             </div>
                             <span class="font-display text-2xl text-[#B5532F]/60 -mt-4">:</span>
                             <div class="text-center min-w-[52px]">
-                                <p data-countdown-digit class="he-tabular font-display text-3xl sm:text-4xl font-medium text-[#0E1F16] leading-none" x-text="seconds">00</p>
+                                <p data-cd-seconds class="he-tabular font-display text-3xl sm:text-4xl font-medium text-[#0E1F16] leading-none">00</p>
                                 <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#1B1A17]/55 mt-1.5">Detik</p>
                             </div>
                         </div>
@@ -213,22 +196,22 @@
         @if($categories->isNotEmpty())
             <section data-reveal class="space-y-8">
                 <x-ui.section-heading
-                    eyebrow="Koleksi Kriya &amp; Pangan"
+                    eyebrow="Koleksi Kriya & Pangan"
                     title="Kategori Produk Desa"
                     :linkHref="route('catalog')"
                     linkLabel="Jelajahi Semua"
                 />
 
-                <div class="flex md:grid md:grid-cols-12 gap-4 sm:gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory he-no-scrollbar -mx-5 px-5 md:mx-0 md:px-0">
+                <div class="flex md:grid md:grid-cols-12 md:auto-rows-[240px] gap-4 sm:gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory he-no-scrollbar -mx-5 px-5 md:mx-0 md:px-0">
                     @foreach($categories->take(5) as $idx => $category)
                         @php
                             $num = str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT);
                             $spanClass = match ($idx) {
-                                0 => 'md:col-span-5 md:row-span-2 aspect-[4/5] md:aspect-auto md:min-h-[420px]',
-                                1 => 'md:col-span-4 aspect-[4/3]',
-                                2 => 'md:col-span-3 aspect-[4/3]',
-                                3 => 'md:col-span-3 aspect-[4/3]',
-                                default => 'md:col-span-4 aspect-[4/3]',
+                                0 => 'md:col-span-5 md:row-span-2 aspect-[4/5] md:aspect-auto',
+                                1 => 'md:col-span-4 aspect-[4/3] md:aspect-auto',
+                                2 => 'md:col-span-3 aspect-[4/3] md:aspect-auto',
+                                3 => 'md:col-span-3 aspect-[4/3] md:aspect-auto',
+                                default => 'md:col-span-4 aspect-[4/3] md:aspect-auto',
                             };
                             $catImg = $category->products->first()?->primary_image_url;
                         @endphp
@@ -287,7 +270,7 @@
         {{-- TOKO UMKM DESA TERVERIFIKASI --}}
         <section data-reveal class="space-y-8">
             <x-ui.section-heading
-                eyebrow="Mitra Pengrajin &amp; Dapur Desa"
+                eyebrow="Mitra Pengrajin & Dapur Desa"
                 title="Toko UMKM Desa Terverifikasi"
             />
 

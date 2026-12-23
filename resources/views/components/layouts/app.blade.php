@@ -106,19 +106,16 @@
 <body class="bg-[#F5EEDF] text-[#1B1A17] font-sans antialiased min-h-screen flex flex-col overflow-x-hidden">
     {{-- Navbar: transparent over home hero, cream + subtle blur on scroll --}}
     <header
-        x-data="{ scrolled: {{ $isHome ? 'false' : 'true' }}, open: false }"
-        x-init="if ({{ $isHome ? 'true' : 'false' }}) { const check = () => scrolled = window.scrollY > 36; check(); window.addEventListener('scroll', check, { passive: true }); }"
-        :class="scrolled
-            ? 'bg-[#F5EEDF]/92 backdrop-blur-md border-b border-[rgba(27,26,23,0.12)] text-[#1B1A17]'
-            : 'bg-transparent border-b border-transparent text-[#F5EEDF]'"
-        class="fixed inset-x-0 top-0 z-50 transition-colors duration-300"
+        id="he-navbar"
+        data-is-home="{{ $isHome ? '1' : '0' }}"
+        class="he-nav fixed inset-x-0 top-0 z-50 {{ $isHome ? '' : 'he-nav-scrolled' }}"
     >
         <div class="max-w-7xl mx-auto px-5 sm:px-8 h-18 sm:h-20 flex items-center justify-between gap-4">
             <a href="{{ route('home') }}" class="flex items-center gap-3 min-h-[44px] shrink-0">
                 <span class="inline-flex items-center justify-center rounded-[10px] bg-[#FBF7EE] px-2 py-1 shadow-xs ring-1 ring-black/5">
                     <img src="{{ asset('images/logo-kopdes.png') }}" alt="Logo KOPDES" class="h-7 w-auto object-contain">
                 </span>
-                <span class="font-display text-lg sm:text-xl font-medium leading-none tracking-normal">
+                <span class="font-display text-base sm:text-xl font-medium leading-none tracking-normal whitespace-nowrap">
                     Pasar UMKM Desa
                 </span>
             </a>
@@ -131,12 +128,11 @@
                 @endauth
             </nav>
 
-            <div class="flex items-center gap-2 sm:gap-4">
+            <div class="flex items-center gap-1.5 sm:gap-4 shrink-0">
                 {{-- Keranjang = ikon + badge --}}
                 <a href="{{ route('cart') }}"
                    aria-label="Keranjang Belanja ({{ $cartCount }} item)"
-                   class="relative inline-flex items-center justify-center w-11 h-11 rounded-full transition"
-                   :class="scrolled ? 'hover:bg-[#1B1A17]/8' : 'hover:bg-[#F5EEDF]/12'">
+                   class="relative inline-flex items-center justify-center w-11 h-11 rounded-full transition hover:bg-current/10">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"/>
                     </svg>
@@ -150,22 +146,19 @@
                 @auth
                     @if(auth()->user()->hasRole('admin'))
                         <a href="/admin"
-                           class="hidden sm:inline-flex items-center min-h-[44px] px-4 rounded-[10px] text-sm font-semibold transition"
-                           :class="scrolled ? 'bg-[#0E1F16] text-[#F5EEDF] hover:bg-[#2F5D3A]' : 'bg-[#D9A441] text-[#0E1F16] hover:bg-[#C38F2C]'">
+                           class="he-nav-cta hidden sm:inline-flex items-center min-h-[44px] px-4 rounded-[10px] text-sm font-semibold transition">
                             Admin
                         </a>
                     @elseif(auth()->user()->hasRole('penjual'))
                         <a href="/penjual"
-                           class="hidden sm:inline-flex items-center min-h-[44px] px-4 rounded-[10px] text-sm font-semibold transition"
-                           :class="scrolled ? 'bg-[#0E1F16] text-[#F5EEDF] hover:bg-[#2F5D3A]' : 'bg-[#D9A441] text-[#0E1F16] hover:bg-[#C38F2C]'">
+                           class="he-nav-cta hidden sm:inline-flex items-center min-h-[44px] px-4 rounded-[10px] text-sm font-semibold transition">
                             Toko Saya
                         </a>
                     @endif
 
                     <a href="{{ route('notifications.index') }}"
                        aria-label="Notifikasi"
-                       class="relative inline-flex items-center justify-center w-11 h-11 rounded-full transition"
-                       :class="scrolled ? 'hover:bg-[#1B1A17]/8' : 'hover:bg-[#F5EEDF]/12'">
+                       class="relative inline-flex items-center justify-center w-11 h-11 rounded-full transition hover:bg-current/10">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0"/>
                         </svg>
@@ -184,30 +177,30 @@
                     </form>
                 @else
                     {{-- "Masuk" teks, "Daftar" tombol solid --}}
-                    <a href="{{ route('login') }}" class="he-underline-link min-h-[44px] px-1 text-sm font-medium">
+                    <a href="{{ route('login') }}" class="hidden sm:inline-flex he-underline-link min-h-[44px] px-1 text-sm font-medium">
                         Masuk
                     </a>
                     <a href="{{ route('register') }}"
-                       class="hidden sm:inline-flex items-center justify-center min-h-[44px] px-5 rounded-[10px] text-sm font-semibold transition"
-                       :class="scrolled ? 'bg-[#0E1F16] text-[#F5EEDF] hover:bg-[#2F5D3A]' : 'bg-[#D9A441] text-[#0E1F16] hover:bg-[#C38F2C]'">
+                       class="he-nav-cta hidden sm:inline-flex items-center justify-center min-h-[44px] px-5 rounded-[10px] text-sm font-semibold transition">
                         Daftar
                     </a>
                 @endauth
 
                 {{-- Mobile Menu Toggle --}}
-                <button type="button" @click="open = !open" aria-label="Buka Menu"
-                        class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full transition"
-                        :class="scrolled ? 'hover:bg-[#1B1A17]/8' : 'hover:bg-[#F5EEDF]/12'">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                        <path x-show="!open" stroke-linecap="round" stroke-linejoin="round" d="M3.75 7.5h16.5M3.75 16.5h16.5"/>
-                        <path x-show="open" stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/>
+                <button type="button" id="he-menu-toggle" aria-label="Buka Menu" aria-expanded="false"
+                        class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full transition hover:bg-current/10">
+                    <svg id="he-icon-menu" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 7.5h16.5M3.75 16.5h16.5"/>
+                    </svg>
+                    <svg id="he-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/>
                     </svg>
                 </button>
             </div>
         </div>
 
-        {{-- Mobile Drawer --}}
-        <div x-show="open" x-transition.opacity class="md:hidden bg-[#F5EEDF] text-[#1B1A17] border-b border-[rgba(27,26,23,0.12)] px-5 py-4 space-y-1">
+        {{-- Mobile Drawer (closed by default) --}}
+        <div id="he-mobile-drawer" class="hidden md:hidden bg-[#F5EEDF] text-[#1B1A17] border-b border-[rgba(27,26,23,0.12)] px-5 py-4 space-y-1">
             <a href="{{ route('home') }}" class="block py-3 text-sm font-medium border-b border-[rgba(27,26,23,0.08)]">Beranda</a>
             <a href="{{ route('catalog') }}" class="block py-3 text-sm font-medium border-b border-[rgba(27,26,23,0.08)]">Katalog Produk</a>
             @auth
