@@ -24,4 +24,8 @@ fi
 php artisan optimize:clear || true
 php artisan config:cache || true
 
+# Ensure only mpm_prefork is enabled (fixes Apache AH00534 on newer php:8.3-apache images)
+a2dismod mpm_event mpm_worker >/dev/null 2>&1 || true
+a2enmod mpm_prefork >/dev/null 2>&1 || true
+
 exec apache2-foreground
