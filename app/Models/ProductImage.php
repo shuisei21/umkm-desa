@@ -6,6 +6,7 @@ use App\Services\ImageCompressionService;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Facades\Storage;
 
 class ProductImage extends Model
 {
@@ -57,14 +58,22 @@ class ProductImage extends Model
 
     public function getUrlAttribute(): string
     {
+        if (blank($this->path)) {
+            return asset('images/default-product.svg');
+        }
+
         if (str_starts_with($this->path, 'http')) {
             return $this->path;
         }
 
         if (str_starts_with($this->path, 'images/')) {
-            return asset($this->path);
+            return file_exists(public_path($this->path))
+                ? asset($this->path)
+                : asset('images/default-product.svg');
         }
 
-        return asset('storage/'.$this->path);
+        return Storage::disk('public')->exists($this->path)
+            ? asset('storage/'.$this->path)
+            : asset('images/default-product.svg');
     }
 }

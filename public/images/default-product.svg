@@ -1,14 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#F5EFE6"/>
-      <stop offset="100%" stop-color="#E5D8C5"/>
-    </linearGradient>
-  </defs>
-  <rect width="800" height="600" fill="url(#bg)"/>
-  <circle cx="400" cy="255" r="76" fill="#2E6F40" fill-opacity="0.12"/>
-  <path d="M362 272l26-34 22 26 16-20 26 28z" fill="#2E6F40" fill-opacity="0.55"/>
-  <circle cx="382" cy="230" r="10" fill="#B45309" fill-opacity="0.65"/>
-  <text x="400" y="378" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#533825">Produk UMKM Desa</text>
-  <text x="400" y="410" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#7C5E48">KOPDES Merah Putih</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000">
+  <rect width="800" height="1000" fill="#F5EEDF"/>
+  <rect x="48" y="48" width="704" height="904" rx="24" fill="#FBF7EF" stroke="#1C1A15" stroke-opacity="0.12" stroke-width="2"/>
+  <path d="M270 490 V390 A130 130 0 0 1 530 390 V490 Z" fill="#132219" fill-opacity="0.06" stroke="#D9A441" stroke-width="2"/>
+  <path d="M335 450 L382 394 L420 436 L448 406 L486 450 Z" fill="#132219" fill-opacity="0.35"/>
+  <circle cx="366" cy="368" r="14" fill="#D9A441"/>
+  <text x="400" y="575" text-anchor="middle" font-family="Georgia, serif" font-size="30" font-weight="600" fill="#1C1A15">Produk UMKM Desa</text>
+  <text x="400" y="615" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#66614F">Foto produk belum tersedia</text>
 </svg>

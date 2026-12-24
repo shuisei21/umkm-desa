@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class Product extends Model
@@ -96,7 +97,7 @@ class Product extends Model
     public function getPrimaryImageUrlAttribute(): string
     {
         $image = $this->images->first();
-        if (! $image) {
+        if (! $image || blank($image->path)) {
             return asset('images/default-product.svg');
         }
 
@@ -105,10 +106,14 @@ class Product extends Model
         }
 
         if (str_starts_with($image->path, 'images/')) {
-            return asset($image->path);
+            return file_exists(public_path($image->path))
+                ? asset($image->path)
+                : asset('images/default-product.svg');
         }
 
-        return asset('storage/'.$image->path);
+        return Storage::disk('public')->exists($image->path)
+            ? asset('storage/'.$image->path)
+            : asset('images/default-product.svg');
     }
 
     public function getWhatsappOrderUrlAttribute(): string
