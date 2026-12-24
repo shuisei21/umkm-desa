@@ -3,8 +3,10 @@
 namespace App\Providers\Filament;
 
 use App\Filament\Auth\Login;
+use App\Filament\Pages\ProfilePage;
 use App\Filament\Seller\Pages\SellerDashboard;
 use App\Http\Middleware\EnsureUserNotLocked;
+use Filament\Actions\Action;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -50,8 +52,15 @@ class SellerPanelProvider extends PanelProvider
             )
             ->discoverResources(in: app_path('Filament/Seller/Resources'), for: 'App\Filament\Seller\Resources')
             ->discoverPages(in: app_path('Filament/Seller/Pages'), for: 'App\Filament\Seller\Pages')
+            ->userMenuItems([
+                'profile' => Action::make('profile')
+                    ->label('Profil & Foto')
+                    ->url(fn (): string => ProfilePage::getUrl())
+                    ->icon('heroicon-o-user-circle'),
+            ])
             ->pages([
                 SellerDashboard::class,
+                ProfilePage::class,
             ])
             ->discoverWidgets(in: app_path('Filament/Seller/Widgets'), for: 'App\Filament\Seller\Widgets')
             ->widgets([])

@@ -1025,4 +1025,80 @@
         font-variant-numeric: tabular-nums;
         white-space: nowrap;
     }
+
+    /* Circular User Avatars (Profile, Dashboards, Admin Users Table) */
+    .kopdes-hero-user {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+    .kopdes-avatar-editor {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 20px;
+    }
+    .kopdes-avatar-preview-wrap {
+        position: relative;
+        flex-shrink: 0;
+    }
+    .kopdes-avatar-controls {
+        flex: 1 1 240px;
+    }
+    .kopdes-avatar-cell {
+        display: inline-flex;
+        align-items: center;
+        padding: 4px 0;
+    }
+    .kopdes-avatar-sm,
+    .kopdes-avatar-md,
+    .kopdes-avatar-lg {
+        border-radius: 9999px;
+        object-fit: cover;
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1.5px solid var(--garis-kuat);
+        background: var(--krem);
+    }
+    .kopdes-avatar-sm {
+        width: 36px;
+        height: 36px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+    .kopdes-avatar-md {
+        width: 54px;
+        height: 54px;
+        font-size: 18px;
+        font-weight: 700;
+    }
+    .kopdes-avatar-lg {
+        width: 104px;
+        height: 104px;
+        font-size: 32px;
+        font-weight: 700;
+    }
+    .kopdes-avatar-initials {
+        background: var(--hijau);
+        color: var(--emas);
+        user-select: none;
+    }
+    .kopdes-avatar-ring-gold {
+        border: 2px solid var(--emas);
+    }
+    .kopdes-avatar-tag {
+        position: absolute;
+        left: 50%;
+        bottom: -6px;
+        transform: translateX(-50%);
+        background: var(--emas);
+        color: var(--hijau);
+        font-size: 11px;
+        font-weight: 800;
+        padding: 2px 10px;
+        border-radius: 9999px;
+        white-space: nowrap;
+    }
 </style>

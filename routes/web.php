@@ -11,6 +11,7 @@ use App\Livewire\OrderDetail;
 use App\Livewire\OrderList;
 use App\Livewire\ProductCatalog;
 use App\Livewire\ProductDetail;
+use App\Livewire\ProfilePage;
 use App\Livewire\SeasonalCollectionDetail;
 use App\Livewire\ShopProfile;
 use Illuminate\Support\Facades\Route;
@@ -26,6 +27,7 @@ Route::middleware(['auth', 'not_locked'])->group(function () {
     Route::get('/pesanan-saya', OrderList::class)->name('orders.index');
     Route::get('/pesanan/{orderNumber}', OrderDetail::class)->name('orders.show');
     Route::get('/notifikasi', NotificationList::class)->name('notifications.index');
+    Route::get('/profil', ProfilePage::class)->name('profile');
 });
 
 Route::get('/etalase/{slug}', SeasonalCollectionDetail::class)->name('seasonal.show');

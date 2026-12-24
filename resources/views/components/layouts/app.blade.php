@@ -86,6 +86,21 @@
                         @endif
                     </a>
 
+                    <a href="{{ route('profile') }}"
+                       aria-label="Profil {{ auth()->user()->name }}"
+                       title="Profil Saya"
+                       class="inline-flex items-center gap-2 min-h-[44px] px-1.5 rounded-full transition-colors hover:bg-hijau-lunak {{ request()->routeIs('profile') ? 'ring-2 ring-emas' : '' }}">
+                        @if(auth()->user()->avatar_url)
+                            <img src="{{ auth()->user()->avatar_url }}"
+                                 alt="{{ auth()->user()->name }}"
+                                 class="w-9 h-9 rounded-full object-cover border border-[var(--garis-emas)]">
+                        @else
+                            <span class="w-9 h-9 rounded-full bg-hijau-lunak border border-[var(--garis-emas)] text-emas text-xs font-bold inline-flex items-center justify-center">
+                                {{ auth()->user()->initials }}
+                            </span>
+                        @endif
+                    </a>
+
                     <form method="POST" action="{{ route('logout') }}" class="hidden sm:block">
                         @csrf
                         <button type="submit" class="he-underline-link min-h-[44px] text-sm font-medium text-teks-terang cursor-pointer">
@@ -119,6 +134,16 @@
             <a href="{{ route('home') }}" class="block py-3 text-sm font-medium border-b border-[var(--garis-terang)] {{ request()->routeIs('home') ? 'text-emas' : '' }}">Beranda</a>
             <a href="{{ route('catalog') }}" class="block py-3 text-sm font-medium border-b border-[var(--garis-terang)] {{ request()->routeIs('catalog') ? 'text-emas' : '' }}">Katalog produk</a>
             @auth
+                <a href="{{ route('profile') }}" class="flex items-center gap-3 py-3 text-sm font-medium border-b border-[var(--garis-terang)] {{ request()->routeIs('profile') ? 'text-emas' : '' }}">
+                    @if(auth()->user()->avatar_url)
+                        <img src="{{ auth()->user()->avatar_url }}" alt="{{ auth()->user()->name }}" class="w-8 h-8 rounded-full object-cover border border-[var(--garis-emas)]">
+                    @else
+                        <span class="w-8 h-8 rounded-full bg-hijau-lunak border border-[var(--garis-emas)] text-emas text-xs font-bold inline-flex items-center justify-center">
+                            {{ auth()->user()->initials }}
+                        </span>
+                    @endif
+                    <span>Profil saya ({{ auth()->user()->name }})</span>
+                </a>
                 <a href="{{ route('orders.index') }}" class="block py-3 text-sm font-medium border-b border-[var(--garis-terang)] {{ request()->routeIs('orders.*') ? 'text-emas' : '' }}">Pesanan saya</a>
                 @if(auth()->user()->hasRole('admin'))
                     <a href="/admin" class="block py-3 text-sm font-semibold text-emas border-b border-[var(--garis-terang)]">Panel admin</a>
