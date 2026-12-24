@@ -18,6 +18,7 @@ use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Auth;
@@ -74,6 +75,12 @@ class OrderResource extends Resource
                     ->label('Status Pesanan')
                     ->formatStateUsing(fn (OrderStatus $state) => $state->label())
                     ->badge(),
+            ])
+            ->filters([
+                SelectFilter::make('status')
+                    ->label('Status Pesanan')
+                    ->multiple()
+                    ->options(OrderStatus::options()),
             ])
             ->recordActions([
                 // 1. Konfirmasi QRIS Statis

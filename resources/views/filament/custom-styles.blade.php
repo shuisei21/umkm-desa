@@ -244,6 +244,25 @@
     .fi-section-header {
         border-color: var(--garis) !important;
     }
+    /* Remove outer box/double border around StatsOverviewWidget cards */
+    .fi-wi-stats-overview,
+    .fi-wi-stats-overview .fi-section,
+    .fi-wi-stats-overview .fi-section-content-ctn,
+    .fi-wi-stats-overview .fi-section-content,
+    .fi-section.fi-section-not-contained {
+        background-color: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        --tw-ring-color: transparent !important;
+        padding: 0 !important;
+    }
+    .fi-wi-stats-overview-stat {
+        border-radius: 14px !important;
+        transition: border-color 0.15s ease;
+    }
+    a.fi-wi-stats-overview-stat:hover {
+        border-color: var(--emas) !important;
+    }
     .fi-header-heading,
     .fi-section-header-heading,
     .fi-wi-stats-overview-stat-value,
@@ -866,5 +885,144 @@
     .kopdes-queue-link {
         font-weight: 700;
         color: var(--hijau);
+    }
+
+    /* Seller Dashboard Extensions (3-col Action Grid, Checklist, Ranked Lists, Empty Card) */
+    .kopdes-queue-grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 14px;
+    }
+    @media (max-width: 768px) {
+        .kopdes-queue-grid-3 {
+            grid-template-columns: 1fr;
+        }
+    }
+    .kopdes-checklist {
+        margin-top: 16px;
+        padding: 18px 20px;
+        border-radius: 14px;
+        background: var(--permukaan);
+        border: 1px solid var(--garis);
+    }
+    .kopdes-checklist-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 12px;
+    }
+    .kopdes-checklist-items {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+    }
+    @media (max-width: 768px) {
+        .kopdes-checklist-items {
+            grid-template-columns: 1fr;
+        }
+    }
+    .kopdes-check-item {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 12px 14px;
+        border-radius: 10px;
+        background: var(--krem);
+        border: 1px solid var(--garis);
+        text-decoration: none;
+        color: var(--teks);
+        transition: border-color 0.15s ease;
+    }
+    .kopdes-check-item:hover {
+        border-color: var(--emas);
+    }
+    .kopdes-check-dot {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 22px;
+        height: 22px;
+        border-radius: 9999px;
+        font-size: 12px;
+        font-weight: 800;
+        flex-shrink: 0;
+        margin-top: 1px;
+    }
+    .kopdes-check-dot-done {
+        background: var(--sukses-latar);
+        color: var(--sukses);
+    }
+    .kopdes-check-dot-todo {
+        background: var(--peringatan-latar);
+        color: var(--peringatan);
+    }
+    .kopdes-empty-card {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 14px;
+        height: 100%;
+    }
+    .kopdes-panel-head-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 14px;
+    }
+    .kopdes-panel-link {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--hijau);
+        text-decoration: none;
+    }
+    .kopdes-panel-link:hover {
+        text-decoration: underline;
+    }
+    .kopdes-rank-num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+        border-radius: 8px;
+        background: var(--krem);
+        border: 1px solid var(--garis);
+        color: var(--redup);
+        font-size: 12px;
+        font-weight: 700;
+        flex-shrink: 0;
+        font-variant-numeric: tabular-nums;
+    }
+    .kopdes-list-item-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 11px 6px;
+        border-top: 1px solid var(--garis);
+        text-decoration: none;
+        color: var(--teks);
+        border-radius: 8px;
+        transition: background-color 0.15s ease;
+    }
+    .kopdes-list-item-link:first-child {
+        border-top: none;
+    }
+    .kopdes-list-item-link:hover {
+        background: rgba(217, 164, 65, 0.08);
+    }
+    .kopdes-price-tabular {
+        font-size: 13.5px;
+        font-weight: 700;
+        color: var(--teks);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
     }
 </style>
