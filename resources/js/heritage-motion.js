@@ -6,7 +6,102 @@ gsap.registerPlugin(ScrollTrigger);
 let ctx = null;
 let countdownTimer = null;
 let cleanupHeroBg = null;
+let cleanupSpotlight = null;
 let heroBgToken = 0;
+
+function initHeroSpotlight() {
+    if (cleanupSpotlight) {
+        cleanupSpotlight();
+        cleanupSpotlight = null;
+    }
+
+    const root = document.querySelector('[data-hero-spotlight]');
+    if (!root) return;
+
+    const slides = Array.from(root.querySelectorAll('[data-spotlight-slide]'));
+    const dots = Array.from(root.querySelectorAll('[data-spotlight-dot]'));
+    if (slides.length <= 1) return;
+
+    let current = 0;
+    let paused = false;
+    let intervalId = null;
+
+    const show = (nextIndex) => {
+        current = (nextIndex + slides.length) % slides.length;
+        slides.forEach((slide, i) => {
+            const active = i === current;
+            slide.classList.toggle('opacity-100', active);
+            slide.classList.toggle('z-10', active);
+            slide.classList.toggle('opacity-0', !active);
+            slide.classList.toggle('z-0', !active);
+            slide.classList.toggle('pointer-events-none', !active);
+            slide.setAttribute('aria-hidden', active ? 'false' : 'true');
+            slide.setAttribute('tabindex', active ? '0' : '-1');
+        });
+        dots.forEach((dot, i) => {
+            const active = i === current;
+            dot.setAttribute('aria-pressed', active ? 'true' : 'false');
+            const pill = dot.querySelector('[data-dot-pill]');
+            if (pill) {
+                pill.classList.toggle('bg-aksen', active);
+                pill.classList.toggle('opacity-100', active);
+                pill.classList.toggle('bg-teks', !active);
+                pill.classList.toggle('opacity-35', !active);
+            }
+        });
+    };
+
+    const startTimer = () => {
+        if (prefersReducedMotion() || intervalId) return;
+        intervalId = setInterval(() => {
+            if (!paused && !document.hidden) {
+                show(current + 1);
+            }
+        }, 6000);
+    };
+
+    const stopTimer = () => {
+        if (intervalId) {
+            clearInterval(intervalId);
+            intervalId = null;
+        }
+    };
+
+    const onEnter = () => { paused = true; };
+    const onLeave = () => { paused = false; };
+    const onFocusIn = () => { paused = true; };
+    const onFocusOut = (e) => {
+        if (!root.contains(e.relatedTarget)) {
+            paused = false;
+        }
+    };
+
+    const dotHandlers = dots.map((dot, idx) => {
+        const handler = () => {
+            show(idx);
+            stopTimer();
+            startTimer();
+        };
+        dot.addEventListener('click', handler);
+        return () => dot.removeEventListener('click', handler);
+    });
+
+    root.addEventListener('mouseenter', onEnter);
+    root.addEventListener('mouseleave', onLeave);
+    root.addEventListener('focusin', onFocusIn);
+    root.addEventListener('focusout', onFocusOut);
+
+    startTimer();
+
+    cleanupSpotlight = () => {
+        stopTimer();
+        root.removeEventListener('mouseenter', onEnter);
+        root.removeEventListener('mouseleave', onLeave);
+        root.removeEventListener('focusin', onFocusIn);
+        root.removeEventListener('focusout', onFocusOut);
+        dotHandlers.forEach((off) => off());
+    };
+}
 
 function initHeroTerraceBg() {
     const myToken = ++heroBgToken;
@@ -117,6 +212,7 @@ function initHeritageMotion() {
     initNavbar();
     initCountdowns();
     initHeroTerraceBg();
+    initHeroSpotlight();
 
     if (ctx) {
         ctx.revert();
@@ -341,5 +437,6 @@ document.addEventListener('livewire:navigated', initHeritageMotion);
 window.addEventListener('beforeunload', () => {
     ctx?.revert();
     cleanupHeroBg?.();
+    cleanupSpotlight?.();
     if (countdownTimer) clearInterval(countdownTimer);
 });

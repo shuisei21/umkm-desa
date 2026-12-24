@@ -6,9 +6,8 @@
 
 @php
     $variantClass = match ($variant) {
-        'forest' => 'he-btn-forest',
-        'outline-light' => 'he-btn-outline-light',
-        'outline-dark' => 'he-btn-outline-dark',
+        'secondary' => 'he-btn-secondary',
+        'outline', 'outline-light', 'outline-dark' => 'he-btn-outline',
         default => 'he-btn-primary',
     };
 @endphp

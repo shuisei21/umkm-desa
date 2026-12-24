@@ -1,17 +1,17 @@
 @props([
-    'tone' => 'cream',
+    'tone' => 'netral',
 ])
 
 @php
     $classes = match ($tone) {
-        'forest' => 'bg-[#0E1F16] text-[#F5EEDF]',
-        'leaf' => 'bg-[#2F5D3A]/12 text-[#1E3F26]',
-        'turmeric' => 'bg-[#D9A441] text-[#0E1F16]',
-        'terracotta' => 'bg-[#B5532F]/12 text-[#8E3C1E]',
-        default => 'bg-[#FBF7EE] text-[#1B1A17] border border-[rgba(27,26,23,0.14)]',
+        'sukses', 'leaf', 'success' => 'he-badge-sukses',
+        'tunggu', 'warning', 'terracotta' => 'he-badge-tunggu',
+        'gagal', 'danger' => 'he-badge-gagal',
+        'aksen', 'turmeric', 'forest' => 'he-badge-aksen',
+        default => 'he-badge-netral',
     };
 @endphp
 
-<span {{ $attributes->merge(['class' => "inline-flex items-center rounded-md px-2.5 py-1 text-xs font-medium leading-none {$classes}"]) }}>
+<span {{ $attributes->merge(['class' => "he-badge {$classes}"]) }}>
     {{ $slot }}
 </span>

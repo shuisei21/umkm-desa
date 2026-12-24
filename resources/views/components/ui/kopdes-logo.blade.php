@@ -21,14 +21,14 @@
     <img
         src="{{ asset('images/logo-kopdes.svg') }}"
         alt="Logo KOPDES"
-        class="{{ $emblemSize }} shrink-0 rounded-[8px] shadow-[0_6px_18px_-8px_rgba(0,0,0,0.55)]"
+        class="{{ $emblemSize }} shrink-0 rounded-[8px]"
     >
-    <span class="flex flex-col leading-none">
-        <span class="font-display {{ $titleSize }} font-medium tracking-[0.02em] whitespace-nowrap">
+    <span class="flex flex-col leading-tight">
+        <span class="font-display {{ $titleSize }} font-medium text-teks whitespace-nowrap">
             KOPDES
         </span>
         @if($showSub)
-            <span class="text-[10px] font-semibold uppercase tracking-[0.14em] opacity-75 mt-1 whitespace-nowrap">
+            <span class="text-xs text-redup whitespace-nowrap">
                 {{ $sub }}
             </span>
         @endif

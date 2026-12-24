@@ -1,30 +1,84 @@
 import * as THREE from 'three';
 
 /**
- * Subtle Heritage Editorial 3D Hero Background — Garis Kontur Sawah Terasering & Kabut Emas.
- * - Dim & atmospheric behind hero text (preserves AA+ text legibility)
- * - Reduced particle count on mobile (36 vs 110 desktop)
- * - pixelRatio capped at 1.5
- * - IntersectionObserver pauses rendering when hero leaves viewport
- * - Full GPU disposal on unmount
+ * Heritage Editorial 3D Hero Background — Garis Kontur Sawah Terasering & Kabut Emas.
+ * Reads all colors directly from CSS custom properties (--aksen, --redup, --teks)
+ * so the canvas stays 100% synced to the central palette without hardcoded hex values.
  */
 
-function createMistTexture() {
+function readCssToken(name, fallback) {
+    const val = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    return val || fallback;
+}
+
+function hexToRgba(hex, alpha) {
+    const clean = hex.replace('#', '');
+    const full = clean.length === 3 ? clean.split('').map((c) => c + c).join('') : clean;
+    const num = parseInt(full, 16);
+    if (Number.isNaN(num)) return `rgba(216, 194, 138, ${alpha})`;
+    const r = (num >> 16) & 255;
+    const g = (num >> 8) & 255;
+    const b = num & 255;
+    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
+
+function createMistTexture(aksenHex, teksHex) {
     const size = 64;
     const canvas = document.createElement('canvas');
     canvas.width = size;
     canvas.height = size;
     const ctx = canvas.getContext('2d');
     const grad = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
-    grad.addColorStop(0, 'rgba(245, 224, 165, 0.95)');
-    grad.addColorStop(0.45, 'rgba(217, 164, 65, 0.42)');
-    grad.addColorStop(1, 'rgba(217, 164, 65, 0)');
+    grad.addColorStop(0, hexToRgba(teksHex, 1));
+    grad.addColorStop(0.35, hexToRgba(aksenHex, 0.78));
+    grad.addColorStop(0.7, hexToRgba(aksenHex, 0.24));
+    grad.addColorStop(1, hexToRgba(aksenHex, 0));
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, size, size);
 
     const texture = new THREE.CanvasTexture(canvas);
     texture.colorSpace = THREE.SRGBColorSpace;
     return texture;
+}
+
+function buildRibbonGeometry(segments, spanX, baseY, z, halfWidth) {
+    const vertexCount = (segments + 1) * 2;
+    const positions = new Float32Array(vertexCount * 3);
+    const indices = new Uint16Array(segments * 6);
+
+    for (let s = 0; s <= segments; s++) {
+        const u = s / segments;
+        const x = (u - 0.5) * spanX;
+        const topIdx = s * 6;
+        const botIdx = topIdx + 3;
+
+        positions[topIdx] = x;
+        positions[topIdx + 1] = baseY + halfWidth;
+        positions[topIdx + 2] = z;
+
+        positions[botIdx] = x;
+        positions[botIdx + 1] = baseY - halfWidth;
+        positions[botIdx + 2] = z;
+
+        if (s < segments) {
+            const a = s * 2;
+            const b = a + 1;
+            const c = a + 2;
+            const d = a + 3;
+            const i = s * 6;
+            indices[i] = a;
+            indices[i + 1] = b;
+            indices[i + 2] = c;
+            indices[i + 3] = c;
+            indices[i + 4] = b;
+            indices[i + 5] = d;
+        }
+    }
+
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    geo.setIndex(new THREE.BufferAttribute(indices, 1));
+    return geo;
 }
 
 export function mountHeroTerraceBg(container) {
@@ -37,12 +91,16 @@ export function mountHeroTerraceBg(container) {
     );
     if (!hasWebGL) return () => {};
 
+    const tokenAksen = readCssToken('--aksen', '#D8C28A');
+    const tokenRedup = readCssToken('--redup', '#8FA39B');
+    const tokenTeks = readCssToken('--teks', '#F2EEE3');
+
     const isMobile = window.innerWidth < 768;
     const width = container.clientWidth || window.innerWidth;
     const height = container.clientHeight || 560;
 
     const renderer = new THREE.WebGLRenderer({
-        antialias: !isMobile,
+        antialias: true,
         alpha: true,
         powerPreference: 'low-power',
     });
@@ -56,78 +114,71 @@ export function mountHeroTerraceBg(container) {
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 40);
-    camera.position.set(0, 2.6, 8.2);
-    camera.lookAt(0, -0.35, 0);
+    const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 45);
+    camera.position.set(0, 1.45, 8.6);
+    camera.lookAt(0, 0.25, 0);
 
     const root = new THREE.Group();
     scene.add(root);
 
     const disposables = { geometries: [], materials: [], textures: [] };
 
-    // 1. Garis kontur sawah terasering (layered gentle flowing ridges)
-    const lineCount = isMobile ? 10 : 15;
+    // 15 garis kontur desktop / 12 HP di setengah bawah hero, warna dari --aksen dan --redup
+    const lineCount = isMobile ? 12 : 15;
     const segments = isMobile ? 56 : 84;
-    const spanX = 16;
-    const contourLines = [];
+    const spanX = 18;
+    const contourRibbons = [];
 
     for (let i = 0; i < lineCount; i++) {
         const t = i / (lineCount - 1);
-        const z = -6.5 + t * 9.5;
-        const baseY = -1.75 + Math.sin(t * Math.PI) * 0.95 - (1 - t) * 0.45;
-        const positions = new Float32Array((segments + 1) * 3);
+        const z = -5.2 + t * 7.8;
+        const baseY = -0.55 - t * 1.55 + Math.sin(t * Math.PI) * 0.28;
+        const halfWidth = isMobile ? (0.015 + t * 0.008) : (0.014 + t * 0.01);
 
-        for (let s = 0; s <= segments; s++) {
-            const u = s / segments;
-            const x = (u - 0.5) * spanX;
-            const idx = s * 3;
-            positions[idx] = x;
-            positions[idx + 1] = baseY;
-            positions[idx + 2] = z;
-        }
-
-        const geo = new THREE.BufferGeometry();
-        geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        const geo = buildRibbonGeometry(segments, spanX, baseY, z, halfWidth);
         disposables.geometries.push(geo);
 
-        // Blend subtle forest-emerald contours with occasional whisper-thin warm gold crest
-        const isGoldAccent = i % 4 === 2;
-        const mat = new THREE.LineBasicMaterial({
-            color: isGoldAccent ? '#D9A441' : '#3C6E49',
+        const isGold = i % 3 === 1;
+        const mat = new THREE.MeshBasicMaterial({
+            color: new THREE.Color(isGold ? tokenAksen : tokenRedup),
             transparent: true,
-            opacity: isGoldAccent ? (0.14 + t * 0.12) : (0.18 + t * 0.18),
+            opacity: isGold ? (0.37 + t * 0.13) : (0.35 + t * 0.12),
+            side: THREE.DoubleSide,
             depthWrite: false,
         });
         disposables.materials.push(mat);
 
-        const line = new THREE.Line(geo, mat);
-        root.add(line);
-        contourLines.push({
+        const mesh = new THREE.Mesh(geo, mat);
+        root.add(mesh);
+
+        contourRibbons.push({
             geo,
             baseY,
-            z,
-            phase: i * 0.52,
-            amp: 0.24 + (i % 3) * 0.12,
+            halfWidth,
+            phase: i * 0.58,
+            amp: 0.34 + (i % 3) * 0.11,
+            speed: 0.92 + (i % 4) * 0.11,
+            slope: (t - 0.5) * 0.045,
         });
     }
 
-    // 2. Partikel emas tipis seperti kabut pagi
-    const particleCount = isMobile ? 36 : 110;
+    // Partikel kabut pagi warna --aksen
+    const particleCount = isMobile ? 42 : 120;
     const pPositions = new Float32Array(particleCount * 3);
     const pMeta = [];
 
     for (let i = 0; i < particleCount; i++) {
-        const x = (Math.random() - 0.5) * 14.5;
-        const y = -1.4 + Math.random() * 5.2;
-        const z = -4.5 + Math.random() * 6.5;
+        const x = (Math.random() - 0.5) * 15.5;
+        const y = -2.4 + Math.random() * 5.6;
+        const z = -4.2 + Math.random() * 6.2;
         pPositions[i * 3] = x;
         pPositions[i * 3 + 1] = y;
         pPositions[i * 3 + 2] = z;
         pMeta.push({
             baseX: x,
-            speedY: 0.08 + Math.random() * 0.12,
+            speedY: 0.24 + Math.random() * 0.26,
             swayPhase: Math.random() * Math.PI * 2,
-            swayAmp: 0.08 + Math.random() * 0.16,
+            swayAmp: 0.14 + Math.random() * 0.22,
         });
     }
 
@@ -135,14 +186,14 @@ export function mountHeroTerraceBg(container) {
     particleGeo.setAttribute('position', new THREE.BufferAttribute(pPositions, 3));
     disposables.geometries.push(particleGeo);
 
-    const mistTex = createMistTexture();
+    const mistTex = createMistTexture(tokenAksen, tokenTeks);
     disposables.textures.push(mistTex);
 
     const particleMat = new THREE.PointsMaterial({
         map: mistTex,
-        size: isMobile ? 0.16 : 0.19,
+        size: isMobile ? 0.26 : 0.34,
         transparent: true,
-        opacity: isMobile ? 0.34 : 0.42,
+        opacity: isMobile ? 0.62 : 0.78,
         depthWrite: false,
         blending: THREE.AdditiveBlending,
     });
@@ -151,7 +202,6 @@ export function mountHeroTerraceBg(container) {
     const particles = new THREE.Points(particleGeo, particleMat);
     root.add(particles);
 
-    // Subtle pointer drift on desktop only
     let pointerX = 0;
     let pointerY = 0;
     let smoothX = 0;
@@ -201,37 +251,40 @@ export function mountHeroTerraceBg(container) {
         elapsed += delta;
 
         if (!isMobile) {
-            smoothX += (pointerX - smoothX) * Math.min(1, delta * 3.0);
-            smoothY += (pointerY - smoothY) * Math.min(1, delta * 3.0);
-            root.rotation.y = smoothX * 0.08;
-            root.rotation.x = smoothY * 0.04;
+            smoothX += (pointerX - smoothX) * Math.min(1, delta * 3.2);
+            smoothY += (pointerY - smoothY) * Math.min(1, delta * 3.2);
+            root.rotation.y = smoothX * 0.09;
+            root.rotation.x = smoothY * 0.045;
         }
 
-        // Update gentle undulating rice terrace contour curves
-        contourLines.forEach(({ geo, baseY, phase, amp }) => {
+        contourRibbons.forEach(({ geo, baseY, halfWidth, phase, amp, speed, slope }) => {
             const attr = geo.getAttribute('position');
             const arr = attr.array;
             for (let s = 0; s <= segments; s++) {
-                const idx = s * 3;
-                const x = arr[idx];
-                arr[idx + 1] =
+                const topIdx = s * 6;
+                const botIdx = topIdx + 3;
+                const x = arr[topIdx];
+                const waveY =
                     baseY +
-                    Math.sin(x * 0.34 + phase + elapsed * 0.42) * amp +
-                    Math.cos(x * 0.16 - elapsed * 0.24 + phase * 0.5) * (amp * 0.55);
+                    x * slope +
+                    Math.sin(x * 0.36 + phase + elapsed * speed) * amp +
+                    Math.cos(x * 0.21 - elapsed * (speed * 0.62) + phase * 0.7) * (amp * 0.52);
+
+                arr[topIdx + 1] = waveY + halfWidth;
+                arr[botIdx + 1] = waveY - halfWidth;
             }
             attr.needsUpdate = true;
         });
 
-        // Update drifting golden morning mist particles
         const pAttr = particleGeo.getAttribute('position');
         const pArr = pAttr.array;
         for (let i = 0; i < particleCount; i++) {
             const meta = pMeta[i];
             const idx = i * 3;
-            pArr[idx] = meta.baseX + Math.sin(elapsed * 0.35 + meta.swayPhase) * meta.swayAmp;
+            pArr[idx] = meta.baseX + Math.sin(elapsed * 0.7 + meta.swayPhase) * meta.swayAmp;
             pArr[idx + 1] += meta.speedY * delta;
-            if (pArr[idx + 1] > 3.8) {
-                pArr[idx + 1] = -1.4;
+            if (pArr[idx + 1] > 3.4) {
+                pArr[idx + 1] = -2.4;
             }
         }
         pAttr.needsUpdate = true;

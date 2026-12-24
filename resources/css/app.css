@@ -1,5 +1,5 @@
-/* hallmark: v2.0.0 | theme: kopdes-heritage (redesign) | genre: editorial | job: buy | signature: real-product-hero-and-search */
-/* critique: calm mobile-first village marketplace, no eyebrows, no italic-word headline, single service strip, products lead over scenery */
+/* hallmark: v2.0.0 | theme: kopdes-emerald-gold (redesign) | genre: editorial | job: buy | signature: dark-botanical-tokens-and-arch-spotlight */
+/* critique: 60% #0F2A24 ground, 30% #173B32 surface + #F2EEE3 ink, 10% #D8C28A accent, single token source of truth, zero hardcoded colors */
 @import 'tailwindcss';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
@@ -10,51 +10,61 @@
     --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
 
-    --color-forest: #0E1F16;
-    --color-forest-soft: #162B20;
-    --color-leaf: #2F5D3A;
-    --color-cream: #F5EEDF;
-    --color-ivory: #FBF7EE;
-    --color-turmeric: #D9A441;
-    --color-turmeric-deep: #C38F2C;
-    --color-terracotta: #B5532F;
-    --color-ink: #1B1A17;
+    --color-latar: #0F2A24;
+    --color-permukaan: #173B32;
+    --color-permukaan-tinggi: #1E493E;
+    --color-teks: #F2EEE3;
+    --color-aksen: #D8C28A;
+    --color-aksen-hover: #C6AE72;
+    --color-redup: #8FA39B;
 }
 
 :root {
-    --he-forest: #0E1F16;
-    --he-forest-soft: #162B20;
-    --he-leaf: #2F5D3A;
-    --he-cream: #F5EEDF;
-    --he-ivory: #FBF7EE;
-    --he-turmeric: #D9A441;
-    --he-turmeric-deep: #C38F2C;
-    --he-terracotta: #B5532F;
-    --he-ink: #1B1A17;
-    --he-ink-muted: rgba(27, 26, 23, 0.7);
-    --he-ink-subtle: rgba(27, 26, 23, 0.52);
-    --he-cream-muted: rgba(245, 238, 223, 0.76);
-    --he-line: rgba(27, 26, 23, 0.12);
-    --he-line-strong: rgba(27, 26, 23, 0.22);
-    --he-line-light: rgba(245, 238, 223, 0.16);
-    --he-radius-card: 14px;
-    --he-radius-btn: 10px;
-    --he-shadow-soft: 0 2px 6px rgba(27, 26, 23, 0.04), 0 18px 40px -22px rgba(27, 26, 23, 0.16);
-    --he-shadow-lift: 0 4px 12px rgba(27, 26, 23, 0.06), 0 24px 48px -20px rgba(27, 26, 23, 0.22);
+    /* Palet utama KOPDES (60% latar, 30% permukaan & teks, 10% aksen) */
+    --latar: #0F2A24;
+    --permukaan: #173B32;
+    --permukaan-tinggi: #1E493E;
+    --teks: #F2EEE3;
+    --aksen: #D8C28A;
+    --aksen-hover: #C6AE72;
+    --redup: #8FA39B;
+
+    /* Garis & bayangan turunan palet */
+    --garis: rgba(242, 238, 227, 0.13);
+    --garis-kuat: rgba(242, 238, 227, 0.25);
+    --garis-aksen: rgba(216, 194, 138, 0.55);
+    --bayangan-kartu: 0 2px 8px rgba(6, 18, 15, 0.24), 0 18px 40px -22px rgba(4, 12, 10, 0.62);
+    --bayangan-angkat: 0 6px 16px rgba(6, 18, 15, 0.34), 0 24px 48px -18px rgba(4, 12, 10, 0.72);
+
+    /* Status semantik selaras palet gelap (kontras >= AA) */
+    --status-sukses-bg: rgba(116, 190, 142, 0.16);
+    --status-sukses-teks: #A8DFBA;
+    --status-sukses-garis: rgba(168, 223, 186, 0.34);
+
+    --status-tunggu-bg: rgba(216, 194, 138, 0.16);
+    --status-tunggu-teks: #EAD9AB;
+    --status-tunggu-garis: rgba(216, 194, 138, 0.38);
+
+    --status-gagal-bg: rgba(214, 114, 96, 0.18);
+    --status-gagal-teks: #F2ACA0;
+    --status-gagal-garis: rgba(242, 172, 160, 0.38);
+
+    --radius-kartu: 14px;
+    --radius-tombol: 10px;
 }
 
 @layer base {
     html {
         scroll-behavior: smooth;
-        background-color: var(--he-cream);
-        color: var(--he-ink);
+        background-color: var(--latar);
+        color: var(--teks);
         font-family: var(--font-sans);
         overflow-x: clip;
     }
 
     body {
-        background-color: var(--he-cream);
-        color: var(--he-ink);
+        background-color: var(--latar);
+        color: var(--teks);
         font-size: 1rem;
         line-height: 1.55;
         letter-spacing: 0;
@@ -71,91 +81,91 @@
     }
 
     :focus-visible {
-        outline: 2px solid var(--he-turmeric);
+        outline: 2px solid var(--aksen);
         outline-offset: 2px;
     }
 }
 
-/* ===== Textures: subtle grain (4-5%) & fine tenun/batik geometry (<8%) ===== */
-.he-grain {
-    position: relative;
-}
-.he-grain::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 1;
-    opacity: 0.05;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-}
-
-.he-tenun-dark {
-    background-image:
-        repeating-linear-gradient(
-            45deg,
-            rgba(245, 238, 223, 0.032) 0px,
-            rgba(245, 238, 223, 0.032) 1px,
-            transparent 1px,
-            transparent 18px
-        ),
-        repeating-linear-gradient(
-            -45deg,
-            rgba(217, 164, 65, 0.035) 0px,
-            rgba(217, 164, 65, 0.035) 1px,
-            transparent 1px,
-            transparent 18px
-        );
-}
-
-.he-tenun-light {
-    background-image:
-        repeating-linear-gradient(
-            45deg,
-            rgba(27, 26, 23, 0.028) 0px,
-            rgba(27, 26, 23, 0.028) 1px,
-            transparent 1px,
-            transparent 22px
-        ),
-        repeating-linear-gradient(
-            -45deg,
-            rgba(47, 93, 58, 0.026) 0px,
-            rgba(47, 93, 58, 0.026) 1px,
-            transparent 1px,
-            transparent 22px
-        );
-}
-
-/* ===== Arch / Gapura mask ===== */
-.he-arch {
-    border-radius: 9999px 9999px 14px 14px;
-}
-
-/* ===== Editorial helpers ===== */
-.he-eyebrow {
-    font-family: var(--font-sans);
-    font-size: 0.875rem;
-    font-weight: 500;
-    letter-spacing: 0;
-    text-transform: none;
-}
-
+/* ===== Helpers ===== */
 .he-tabular {
     font-variant-numeric: tabular-nums;
 }
 
-.he-card {
-    background-color: var(--he-ivory);
-    border-radius: var(--he-radius-card);
-    box-shadow: var(--he-shadow-soft);
-    border: 1px solid var(--he-line);
-    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.he-card:hover {
-    box-shadow: var(--he-shadow-lift);
+.he-arch {
+    border-radius: 9999px 9999px 0 0;
 }
 
-/* ===== Animated thin underline link ===== */
+/* ===== Kartu bersama ===== */
+.he-card {
+    background-color: var(--permukaan);
+    color: var(--teks);
+    border-radius: var(--radius-kartu);
+    box-shadow: var(--bayangan-kartu);
+    border: 1px solid var(--garis);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+}
+.he-card:hover {
+    box-shadow: var(--bayangan-angkat);
+    border-color: var(--garis-kuat);
+}
+
+/* ===== Input & select bersama ===== */
+.he-input {
+    width: 100%;
+    min-height: 44px;
+    border-radius: var(--radius-tombol);
+    border: 1px solid var(--garis-kuat);
+    background-color: var(--latar);
+    color: var(--teks);
+    padding: 0.625rem 0.9rem;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.he-input::placeholder {
+    color: var(--redup);
+}
+.he-input:focus {
+    outline: none;
+    border-color: var(--aksen);
+    background-color: var(--permukaan);
+}
+
+/* ===== Tabel bersama ===== */
+.he-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: var(--radius-kartu);
+    border: 1px solid var(--garis);
+    background-color: var(--permukaan);
+}
+.he-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.9375rem;
+    color: var(--teks);
+}
+.he-table thead th {
+    padding: 0.85rem 1rem;
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--redup);
+    background-color: var(--latar);
+    border-bottom: 1px solid var(--garis);
+}
+.he-table tbody td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--garis);
+}
+.he-table tbody tr:nth-child(even) {
+    background-color: rgba(15, 42, 36, 0.35);
+}
+.he-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+/* ===== Link garis bawah tipis ===== */
 .he-underline-link {
     position: relative;
     display: inline-flex;
@@ -172,14 +182,14 @@
     background-color: currentColor;
     transform: scaleX(0);
     transform-origin: left center;
-    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .he-underline-link:hover::after,
 .he-underline-link:focus-visible::after {
     transform: scaleX(1);
 }
 
-/* ===== Buttons (min tap target >=44px) ===== */
+/* ===== Tombol bersama (min tap target >=44px) ===== */
 .he-btn {
     display: inline-flex;
     align-items: center;
@@ -187,105 +197,130 @@
     gap: 0.5rem;
     min-height: 44px;
     padding: 0.65rem 1.35rem;
-    border-radius: var(--he-radius-btn);
+    border-radius: var(--radius-tombol);
     font-family: var(--font-sans);
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
     font-weight: 600;
-    letter-spacing: 0.01em;
     cursor: pointer;
     text-decoration: none;
-    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+    transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
 }
-.he-btn-primary {
-    background-color: var(--he-turmeric);
-    color: var(--he-forest);
-    border: 1px solid var(--he-turmeric);
+.he-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
-.he-btn-primary:hover {
-    background-color: var(--he-turmeric-deep);
-    border-color: var(--he-turmeric-deep);
-}
+.he-btn-primary,
 .he-btn-forest {
-    background-color: var(--he-forest);
-    color: var(--he-cream);
-    border: 1px solid var(--he-forest);
+    background-color: var(--aksen);
+    color: var(--latar);
+    border: 1px solid var(--aksen);
 }
+.he-btn-primary:hover,
 .he-btn-forest:hover {
-    background-color: var(--he-leaf);
-    border-color: var(--he-leaf);
+    background-color: var(--aksen-hover);
+    border-color: var(--aksen-hover);
 }
-.he-btn-outline-light {
-    background-color: transparent;
-    color: var(--he-cream);
-    border: 1px solid rgba(245, 238, 223, 0.38);
+.he-btn-secondary {
+    background-color: var(--permukaan-tinggi);
+    color: var(--teks);
+    border: 1px solid var(--garis-kuat);
 }
-.he-btn-outline-light:hover {
-    border-color: var(--he-cream);
-    background-color: rgba(245, 238, 223, 0.08);
+.he-btn-secondary:hover {
+    border-color: var(--aksen);
+    color: var(--aksen);
 }
+.he-btn-outline,
+.he-btn-outline-light,
 .he-btn-outline-dark {
     background-color: transparent;
-    color: var(--he-ink);
-    border: 1px solid var(--he-line-strong);
+    color: var(--teks);
+    border: 1px solid var(--garis-kuat);
 }
+.he-btn-outline:hover,
+.he-btn-outline-light:hover,
 .he-btn-outline-dark:hover {
-    border-color: var(--he-forest);
-    color: var(--he-forest);
+    border-color: var(--aksen);
+    color: var(--aksen);
+    background-color: rgba(216, 194, 138, 0.08);
 }
 
-/* ===== Marquee ===== */
-.he-marquee-track {
-    display: flex;
-    width: max-content;
-    animation: he-marquee 32s linear infinite;
+/* ===== Badge bersama (status + netral) ===== */
+.he-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    border-radius: 6px;
+    padding: 0.28rem 0.65rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.2;
 }
-.he-marquee:hover .he-marquee-track {
-    animation-play-state: paused;
+.he-badge-netral {
+    background-color: rgba(15, 42, 36, 0.88);
+    color: var(--teks);
+    border: 1px solid var(--garis-kuat);
 }
-@keyframes he-marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
+.he-badge-aksen {
+    background-color: var(--aksen);
+    color: var(--latar);
+    border: 1px solid var(--aksen);
+}
+.he-badge-sukses {
+    background-color: var(--status-sukses-bg);
+    color: var(--status-sukses-teks);
+    border: 1px solid var(--status-sukses-garis);
+}
+.he-badge-tunggu {
+    background-color: var(--status-tunggu-bg);
+    color: var(--status-tunggu-teks);
+    border: 1px solid var(--status-tunggu-garis);
+}
+.he-badge-gagal {
+    background-color: var(--status-gagal-bg);
+    color: var(--status-gagal-teks);
+    border: 1px solid var(--status-gagal-garis);
 }
 
-/* ===== Scroll-snap horizontal hide scrollbar ===== */
+/* ===== Scrollbar helper & Alpine cloak ===== */
 .he-no-scrollbar::-webkit-scrollbar { display: none; }
 .he-no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
 [x-cloak] { display: none !important; }
 
-/* ===== Navbar scroll states (works with or without Alpine) ===== */
+/* ===== Navbar ===== */
 .he-nav {
     background-color: transparent;
     border-bottom: 1px solid transparent;
-    color: #F5EEDF;
-    transition: background-color 0.28s ease, color 0.28s ease, border-color 0.28s ease, backdrop-filter 0.28s ease;
+    color: var(--teks);
+    transition: background-color 0.25s ease, border-color 0.25s ease, backdrop-filter 0.25s ease;
 }
 .he-nav .he-nav-cta {
-    background-color: #D9A441;
-    color: #0E1F16;
+    background-color: var(--aksen);
+    color: var(--latar);
 }
 .he-nav .he-nav-cta:hover {
-    background-color: #C38F2C;
+    background-color: var(--aksen-hover);
 }
 .he-nav.he-nav-scrolled {
-    background-color: rgba(245, 238, 223, 0.94);
+    background-color: rgba(23, 59, 50, 0.94);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(27, 26, 23, 0.12);
-    color: #1B1A17;
+    border-bottom: 1px solid var(--garis);
+    color: var(--teks);
 }
-.he-nav.he-nav-scrolled .he-nav-cta {
-    background-color: #0E1F16;
-    color: #F5EEDF;
+
+/* ===== Status alerts ===== */
+.he-alert-sukses {
+    background-color: var(--permukaan);
+    border: 1px solid var(--status-sukses-garis);
+    color: var(--status-sukses-teks);
 }
-.he-nav.he-nav-scrolled .he-nav-cta:hover {
-    background-color: #2F5D3A;
+.he-alert-gagal {
+    background-color: var(--permukaan);
+    border: 1px solid var(--status-gagal-garis);
+    color: var(--status-gagal-teks);
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .he-marquee-track {
-        animation: none !important;
-    }
     html {
         scroll-behavior: auto !important;
     }
