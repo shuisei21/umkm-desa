@@ -35,11 +35,12 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->app->bind(PaymentGateway::class, MidtransQrisGateway::class);
         $this->app->bind(ShippingRateProvider::class, ShippingRateService::class);
-        $this->app->bind(LogoutResponseContract::class, LogoutResponse::class);
     }
 
     public function boot(): void
     {
+        $this->app->bind(LogoutResponseContract::class, LogoutResponse::class);
+
         if (app()->environment('production')) {
             URL::forceScheme('https');
         }
