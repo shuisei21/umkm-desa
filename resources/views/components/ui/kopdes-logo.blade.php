@@ -26,7 +26,7 @@
         alt="Logo KOPDES"
         class="{{ $emblemSize }} shrink-0 rounded-[8px]"
     >
-    <span class="flex flex-col leading-tight">
+    <span data-logo-text class="flex flex-col leading-tight">
         <span class="font-display {{ $titleSize }} font-medium {{ $titleColor }} whitespace-nowrap">
             KOPDES
         </span>

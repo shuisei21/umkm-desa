@@ -154,13 +154,270 @@ function initNavbar() {
     const cleanups = [];
     const reduced = prefersReducedMotion();
 
-    // 1. Scroll shrink: tinggi berkurang & latar lebih pekat saat scroll > 36px
+    // Elemen untuk perilaku menyusut menjadi lingkaran 56px saat scroll turun
+    const fadeItems = Array.from(pill.querySelectorAll('[data-nav-fade]'));
+    const collapsedLogoBtn = pill.querySelector('[data-nav-collapsed-logo]');
+    const fullLogoLink = pill.querySelector('[data-nav-logo]');
+
+    let isCollapsed = false;
+    let isHovering = false;
+    let isFocusedInside = false;
+    let isMobileOpen = false;
+    let lastScrollY = window.scrollY;
+    let scrollStopTimer = null;
+    let morphTl = null;
+    let syncActiveIndicator = () => {};
+
+    const getExpandedWidth = () => {
+        const style = window.getComputedStyle(header);
+        const padX = (parseFloat(style.paddingLeft) || 0) + (parseFloat(style.paddingRight) || 0);
+        return Math.min(1216, Math.max(280, header.clientWidth - padX));
+    };
+
+    const getExpandedHeight = () => {
+        const isSm = window.innerWidth >= 640;
+        const scrolled = window.scrollY > 36;
+        if (scrolled) return isSm ? 56 : 52;
+        return isSm ? 68 : 62;
+    };
+
+    const getExpandedPadX = () => (window.innerWidth >= 640 ? 20 : 14);
+
+    const collapsePill = () => {
+        if (reduced || isCollapsed || isHovering || isFocusedInside || isMobileOpen) return;
+        isCollapsed = true;
+
+        if (morphTl) {
+            morphTl.kill();
+            morphTl = null;
+        }
+
+        const currentRect = pill.getBoundingClientRect();
+        gsap.set(pill, { width: currentRect.width, height: currentRect.height });
+        pill.classList.add('is-collapsed');
+
+        if (collapsedLogoBtn) {
+            collapsedLogoBtn.style.pointerEvents = 'auto';
+            collapsedLogoBtn.setAttribute('tabindex', '0');
+        }
+        fadeItems.forEach((el) => {
+            el.style.pointerEvents = 'none';
+        });
+
+        morphTl = gsap.timeline({
+            defaults: { ease: 'power3.out' },
+            onComplete: () => {
+                morphTl = null;
+            },
+        });
+
+        morphTl
+            .to(fadeItems, { opacity: 0, duration: 0.16, overwrite: 'auto' }, 0)
+            .to(
+                pill,
+                {
+                    width: 56,
+                    height: 56,
+                    paddingLeft: 0,
+                    paddingRight: 0,
+                    duration: 0.35,
+                    ease: 'power3.out',
+                    overwrite: 'auto',
+                },
+                0.02
+            );
+
+        if (collapsedLogoBtn) {
+            morphTl.fromTo(
+                collapsedLogoBtn,
+                { opacity: 0, scale: 0.82 },
+                { opacity: 1, scale: 1, duration: 0.24, ease: 'power3.out', overwrite: 'auto' },
+                0.12
+            );
+        }
+    };
+
+    const expandPill = () => {
+        if (!isCollapsed) return;
+        isCollapsed = false;
+
+        if (scrollStopTimer) {
+            clearTimeout(scrollStopTimer);
+            scrollStopTimer = null;
+        }
+
+        if (morphTl) {
+            morphTl.kill();
+            morphTl = null;
+        }
+
+        const targetWidth = getExpandedWidth();
+        const targetHeight = getExpandedHeight();
+        const targetPadX = getExpandedPadX();
+
+        if (collapsedLogoBtn) {
+            collapsedLogoBtn.style.pointerEvents = 'none';
+            collapsedLogoBtn.setAttribute('tabindex', '-1');
+        }
+
+        if (reduced) {
+            pill.classList.remove('is-collapsed');
+            gsap.set(pill, { clearProps: 'width,height,paddingLeft,paddingRight' });
+            gsap.set(fadeItems, { clearProps: 'opacity,transform,pointerEvents' });
+            if (collapsedLogoBtn) gsap.set(collapsedLogoBtn, { opacity: 0, clearProps: 'transform' });
+            syncActiveIndicator(true);
+            return;
+        }
+
+        morphTl = gsap.timeline({
+            defaults: { ease: 'power3.out' },
+            onComplete: () => {
+                pill.classList.remove('is-collapsed');
+                gsap.set(pill, { clearProps: 'width,height,paddingLeft,paddingRight' });
+                gsap.set(fadeItems, { clearProps: 'opacity,transform,pointerEvents' });
+                syncActiveIndicator(true);
+                morphTl = null;
+            },
+        });
+
+        if (collapsedLogoBtn) {
+            morphTl.to(collapsedLogoBtn, { opacity: 0, scale: 0.85, duration: 0.14, overwrite: 'auto' }, 0);
+        }
+
+        morphTl
+            .to(
+                pill,
+                {
+                    width: targetWidth,
+                    height: targetHeight,
+                    paddingLeft: targetPadX,
+                    paddingRight: targetPadX,
+                    duration: 0.35,
+                    ease: 'power3.out',
+                    overwrite: 'auto',
+                },
+                0.02
+            )
+            .fromTo(
+                fadeItems,
+                { opacity: 0, y: 4 },
+                {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.24,
+                    stagger: 0.035,
+                    ease: 'power3.out',
+                    overwrite: 'auto',
+                },
+                0.13
+            );
+    };
+
+    // Klik/ketuk logo saat mengecil membuka pill, bukan pindah halaman
+    if (collapsedLogoBtn) {
+        const onCollapsedClick = (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            expandPill();
+        };
+        collapsedLogoBtn.addEventListener('click', onCollapsedClick);
+        cleanups.push(() => collapsedLogoBtn.removeEventListener('click', onCollapsedClick));
+    }
+    if (fullLogoLink) {
+        const onFullLogoClick = (e) => {
+            if (isCollapsed) {
+                e.preventDefault();
+                expandPill();
+            }
+        };
+        fullLogoLink.addEventListener('click', onFullLogoClick);
+        cleanups.push(() => fullLogoLink.removeEventListener('click', onFullLogoClick));
+    }
+
+    // Pengecualian hover & fokus keyboard di dalam navbar
+    const onHeaderEnter = () => {
+        isHovering = true;
+        if (isCollapsed) expandPill();
+    };
+    const onHeaderLeave = () => {
+        isHovering = false;
+    };
+    const onHeaderFocusIn = () => {
+        isFocusedInside = true;
+        if (isCollapsed) expandPill();
+    };
+    const onHeaderFocusOut = (e) => {
+        if (!header.contains(e.relatedTarget)) {
+            isFocusedInside = false;
+        }
+    };
+    header.addEventListener('pointerenter', onHeaderEnter);
+    header.addEventListener('pointerleave', onHeaderLeave);
+    header.addEventListener('focusin', onHeaderFocusIn);
+    header.addEventListener('focusout', onHeaderFocusOut);
+    cleanups.push(() => {
+        header.removeEventListener('pointerenter', onHeaderEnter);
+        header.removeEventListener('pointerleave', onHeaderLeave);
+        header.removeEventListener('focusin', onHeaderFocusIn);
+        header.removeEventListener('focusout', onHeaderFocusOut);
+    });
+
+    // 1. Scroll handler: shrink + collapse ke lingkaran 56px saat scroll turun, buka lagi 400ms setelah berhenti / scroll naik / paling atas
     const updateScroll = () => {
-        pill.classList.toggle('is-scrolled', window.scrollY > 36);
+        const currentY = Math.max(0, window.scrollY);
+        pill.classList.toggle('is-scrolled', currentY > 36);
+
+        if (reduced) {
+            lastScrollY = currentY;
+            return;
+        }
+
+        // Posisi paling atas -> langsung tampil penuh
+        if (currentY <= 36) {
+            if (scrollStopTimer) {
+                clearTimeout(scrollStopTimer);
+                scrollStopTimer = null;
+            }
+            expandPill();
+            lastScrollY = currentY;
+            return;
+        }
+
+        const delta = currentY - lastScrollY;
+
+        // Abaikan gerakan scroll sangat kecil (< 10px) agar tidak berkedip
+        if (Math.abs(delta) < 10) {
+            return;
+        }
+
+        lastScrollY = currentY;
+
+        if (delta > 0) {
+            // Scroll turun -> menyusut ke lingkaran 56px, lalu melebar kembali 400ms setelah berhenti
+            if (scrollStopTimer) {
+                clearTimeout(scrollStopTimer);
+            }
+            collapsePill();
+            scrollStopTimer = setTimeout(() => {
+                scrollStopTimer = null;
+                expandPill();
+            }, 400);
+        } else {
+            // Scroll ke atas -> langsung tampil penuh
+            if (scrollStopTimer) {
+                clearTimeout(scrollStopTimer);
+                scrollStopTimer = null;
+            }
+            expandPill();
+        }
     };
     updateScroll();
     window.addEventListener('scroll', updateScroll, { passive: true });
-    cleanups.push(() => window.removeEventListener('scroll', updateScroll));
+    cleanups.push(() => {
+        window.removeEventListener('scroll', updateScroll);
+        if (scrollStopTimer) clearTimeout(scrollStopTimer);
+        if (morphTl) morphTl.kill();
+    });
 
     // 2. Sliding indicator di belakang menu aktif (mengikuti hover & focus keyboard, kembali ke aktif)
     const navContainer = header.querySelector('[data-nav-links]');
@@ -194,6 +451,7 @@ function initNavbar() {
             }
         };
 
+        syncActiveIndicator = (instant = true) => moveIndicator(activeLink, instant);
         moveIndicator(activeLink, true);
 
         navLinks.forEach((link) => {
@@ -213,7 +471,12 @@ function initNavbar() {
                 moveIndicator(activeLink, false);
             }
         };
-        const onResize = () => moveIndicator(activeLink, true);
+        const onResize = () => {
+            if (!isCollapsed) {
+                gsap.set(pill, { clearProps: 'width,height,paddingLeft,paddingRight' });
+                moveIndicator(activeLink, true);
+            }
+        };
 
         navContainer.addEventListener('mouseleave', onNavLeave);
         navContainer.addEventListener('focusout', onNavFocusOut);
@@ -259,11 +522,10 @@ function initNavbar() {
     const iconClose = document.getElementById('he-icon-close');
 
     if (toggle && drawer) {
-        let isOpen = false;
-
         const openMenu = () => {
-            if (isOpen) return;
-            isOpen = true;
+            if (isMobileOpen) return;
+            isMobileOpen = true;
+            if (isCollapsed) expandPill();
             drawer.classList.remove('hidden');
             toggle.setAttribute('aria-expanded', 'true');
             toggle.setAttribute('aria-label', 'Tutup menu navigasi');
@@ -280,8 +542,8 @@ function initNavbar() {
         };
 
         const closeMenu = (returnFocus = false) => {
-            if (!isOpen) return;
-            isOpen = false;
+            if (!isMobileOpen) return;
+            isMobileOpen = false;
             toggle.setAttribute('aria-expanded', 'false');
             toggle.setAttribute('aria-label', 'Buka menu navigasi');
             iconMenu?.classList.remove('hidden');
@@ -296,7 +558,7 @@ function initNavbar() {
                     duration: 0.18,
                     ease: 'power2.in',
                     onComplete: () => {
-                        if (!isOpen) {
+                        if (!isMobileOpen) {
                             drawer.classList.add('hidden');
                             gsap.set(drawer, { clearProps: 'transform,opacity' });
                         }
@@ -311,18 +573,18 @@ function initNavbar() {
 
         const onToggleClick = (e) => {
             e.stopPropagation();
-            if (isOpen) closeMenu(false);
+            if (isMobileOpen) closeMenu(false);
             else openMenu();
         };
 
         const onDocClick = (e) => {
-            if (isOpen && !header.contains(e.target)) {
+            if (isMobileOpen && !header.contains(e.target)) {
                 closeMenu(false);
             }
         };
 
         const onKeyDown = (e) => {
-            if (e.key === 'Escape' && isOpen) {
+            if (e.key === 'Escape' && isMobileOpen) {
                 closeMenu(true);
             }
         };

@@ -35,13 +35,28 @@
     >
         <div
             data-nav-pill
-            class="he-pill-nav pointer-events-auto mx-auto max-w-[1216px] rounded-full px-3.5 sm:px-5 flex items-center justify-between gap-3"
+            class="he-pill-nav pointer-events-auto relative mx-auto w-full max-w-[1216px] rounded-full px-3.5 sm:px-5 flex items-center justify-between gap-3 overflow-hidden"
         >
-            <a href="{{ route('home') }}" class="flex items-center min-h-[44px] shrink-0 rounded-full focus-visible:outline-none">
+            {{-- Tombol logo bulat tengah saat pill menyusut menjadi lingkaran 56px --}}
+            <button
+                type="button"
+                data-nav-collapsed-logo
+                aria-label="Buka bar navigasi"
+                tabindex="-1"
+                class="he-pill-collapsed-logo absolute inset-0 z-20 flex items-center justify-center rounded-full opacity-0 pointer-events-none cursor-pointer"
+            >
+                <img
+                    src="{{ asset('images/logo-kopdes.svg') }}"
+                    alt="Logo KOPDES"
+                    class="h-8 w-8 rounded-[8px] shrink-0"
+                >
+            </button>
+
+            <a href="{{ route('home') }}" data-nav-logo data-nav-fade class="flex items-center min-h-[44px] shrink-0 rounded-full focus-visible:outline-none">
                 <x-ui.kopdes-logo size="sm" sub="Pasar UMKM Desa" :dark="true" />
             </a>
 
-            <nav data-nav-links class="relative hidden md:flex items-center gap-1 p-1 rounded-full text-sm font-medium" aria-label="Navigasi utama">
+            <nav data-nav-links data-nav-fade class="relative hidden md:flex items-center gap-1 p-1 rounded-full text-sm font-medium shrink-0" aria-label="Navigasi utama">
                 <span data-nav-indicator aria-hidden="true" class="he-pill-indicator"></span>
                 <a href="{{ route('home') }}"
                    data-nav-link
@@ -65,7 +80,7 @@
                 @endauth
             </nav>
 
-            <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+            <div data-nav-fade class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
                 <a href="{{ route('cart') }}"
                    aria-label="Keranjang Belanja ({{ $cartCount }} item)"
                    class="relative inline-flex items-center justify-center w-11 h-11 rounded-full transition-colors hover:bg-hijau-lunak {{ request()->routeIs('cart') ? 'text-emas' : 'text-teks-terang' }}">
