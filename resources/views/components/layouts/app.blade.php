@@ -103,7 +103,7 @@
         $cartCount = 0;
     }
 @endphp
-<body class="bg-[#F5EEDF] text-[#1B1A17] font-sans antialiased min-h-screen flex flex-col overflow-x-hidden">
+<body class="bg-[#F5EEDF] text-[#1B1A17] font-sans antialiased min-h-screen flex flex-col overflow-x-clip">
     {{-- Navbar: transparent over home hero, cream + subtle blur on scroll --}}
     <header
         id="he-navbar"

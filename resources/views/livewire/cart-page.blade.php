@@ -1,8 +1,7 @@
 <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-28 pb-16 space-y-8">
     <div class="border-b border-[rgba(27,26,23,.12)] pb-5">
-        <p class="he-eyebrow text-[#2F5D3A] mb-2">Ringkasan Belanja</p>
-        <h1 class="font-display text-3xl sm:text-4xl font-medium text-[#1B1A17]">Keranjang Belanja</h1>
-        <p class="text-sm text-[#1B1A17]/70 mt-1.5">Pesanan diproses per toko UMKM agar pengiriman &amp; pengambilan lebih mudah.</p>
+        <h1 class="font-display text-3xl sm:text-4xl font-medium text-[#1B1A17]">Keranjang belanja</h1>
+        <p class="text-sm sm:text-[15px] text-[#1B1A17]/70 mt-1.5">Pesanan diproses per toko UMKM agar pengiriman dan pengambilan lebih mudah.</p>
     </div>
 
     @forelse($groupedItems as $shopId => $items)
@@ -64,11 +63,11 @@
                 </div>
                 @auth
                     <a href="{{ route('checkout.show', $shop->id) }}" class="he-btn he-btn-forest">
-                        Lanjut Checkout Toko Ini &rarr;
+                        Lanjut checkout
                     </a>
                 @else
                     <a href="{{ route('login') }}" class="he-btn he-btn-forest">
-                        Masuk untuk Checkout &rarr;
+                        Masuk untuk checkout
                     </a>
                 @endauth
             </div>

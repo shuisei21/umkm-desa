@@ -1,3 +1,5 @@
+/* hallmark: v2.0.0 | theme: kopdes-heritage (redesign) | genre: editorial | job: buy | signature: real-product-hero-and-search */
+/* critique: calm mobile-first village marketplace, no eyebrows, no italic-word headline, single service strip, products lead over scenery */
 @import 'tailwindcss';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
@@ -47,12 +49,16 @@
         background-color: var(--he-cream);
         color: var(--he-ink);
         font-family: var(--font-sans);
+        overflow-x: clip;
     }
 
     body {
         background-color: var(--he-cream);
         color: var(--he-ink);
+        font-size: 1rem;
+        line-height: 1.55;
         letter-spacing: 0;
+        overflow-x: clip;
         text-rendering: optimizeLegibility;
         -webkit-font-smoothing: antialiased;
     }
@@ -60,11 +66,13 @@
     h1, h2, h3, .font-display {
         font-family: var(--font-display);
         text-wrap: balance;
+        overflow-wrap: break-word;
+        min-width: 0;
     }
 
     :focus-visible {
         outline: 2px solid var(--he-turmeric);
-        outline-offset: 3px;
+        outline-offset: 2px;
     }
 }
 
@@ -126,10 +134,10 @@
 /* ===== Editorial helpers ===== */
 .he-eyebrow {
     font-family: var(--font-sans);
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
 }
 
 .he-tabular {

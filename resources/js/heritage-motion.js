@@ -5,6 +5,41 @@ gsap.registerPlugin(ScrollTrigger);
 
 let ctx = null;
 let countdownTimer = null;
+let cleanupHeroBg = null;
+let heroBgToken = 0;
+
+function initHeroTerraceBg() {
+    const myToken = ++heroBgToken;
+    if (cleanupHeroBg) {
+        cleanupHeroBg();
+        cleanupHeroBg = null;
+    }
+
+    const slot = document.querySelector('[data-hero-terrace-bg]');
+    if (!slot || prefersReducedMotion()) return;
+
+    const boot = () => {
+        if (myToken !== heroBgToken) return;
+        import('./hero-terrace-bg.js')
+            .then(({ mountHeroTerraceBg }) => {
+                if (myToken !== heroBgToken || !document.body.contains(slot)) return;
+                if (cleanupHeroBg) {
+                    cleanupHeroBg();
+                    cleanupHeroBg = null;
+                }
+                cleanupHeroBg = mountHeroTerraceBg(slot);
+            })
+            .catch(() => {
+                // Static tonal fallback tetap tampil bila WebGL/chunk gagal
+            });
+    };
+
+    if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(boot, { timeout: 900 });
+    } else {
+        setTimeout(boot, 180);
+    }
+}
 
 function prefersReducedMotion() {
     return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -81,6 +116,7 @@ function initCountdowns() {
 function initHeritageMotion() {
     initNavbar();
     initCountdowns();
+    initHeroTerraceBg();
 
     if (ctx) {
         ctx.revert();
@@ -100,22 +136,19 @@ function initHeritageMotion() {
 
         // Desktop: sequence hero (<1.6s), parallax <=40px, strip layanan, stagger kartu produk, cursor tilt kategori
         mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
-            const heroSection = document.querySelector('[data-hero-arch]')?.closest('section');
+            const heroSection = document.querySelector('[data-hero-line]')?.closest('section');
 
-            // 1. Load hero timeline berurutan (total ~1.42s, tidak menunda LCP)
+            // 1. Load hero timeline berurutan (tenang, cepat, tidak menunda LCP)
             if (heroSection) {
                 const tl = gsap.timeline({
                     defaults: { ease: 'power3.out', clearProps: 'transform,opacity' },
                 });
 
-                tl.from('#he-navbar', { opacity: 0.01, y: -8, duration: 0.48 }, 0)
-                    .from('[data-hero-eyebrow]', { opacity: 0, y: 12, duration: 0.48 }, 0.08)
-                    .from('[data-hero-line]', { yPercent: 105, opacity: 0, duration: 0.62, stagger: 0.1 }, 0.16)
-                    .from('[data-hero-copy]', { y: 14, opacity: 0, duration: 0.52 }, 0.42)
-                    .from('[data-hero-cta]', { y: 14, opacity: 0, duration: 0.5 }, 0.54)
-                    .from('[data-hero-arch]', { y: 28, opacity: 0.88, duration: 0.72, ease: 'expo.out' }, 0.58)
-                    .fromTo('[data-hero-photo]', { scale: 1.09 }, { scale: 1.03, duration: 1.15, ease: 'expo.out' }, 0.45)
-                    .from('[data-hero-float]', { y: 18, opacity: 0, duration: 0.56, ease: 'power3.out' }, 0.86);
+                tl.from('#he-navbar', { opacity: 0.01, y: -6, duration: 0.42 }, 0)
+                    .from('[data-hero-line]', { yPercent: 100, opacity: 0, duration: 0.56, stagger: 0.08 }, 0.08)
+                    .from('[data-hero-copy]', { y: 12, opacity: 0, duration: 0.48 }, 0.28)
+                    .from('[data-hero-cta]', { y: 10, opacity: 0, duration: 0.44 }, 0.36)
+                    .from('[data-hero-float]', { y: 18, opacity: 0, duration: 0.58, stagger: 0.08, ease: 'power3.out' }, 0.24);
             }
 
             // 2. Parallax tipis pada gapura & kartu melayang saat scroll (maks 40px)
@@ -307,5 +340,6 @@ if (document.readyState === 'loading') {
 document.addEventListener('livewire:navigated', initHeritageMotion);
 window.addEventListener('beforeunload', () => {
     ctx?.revert();
+    cleanupHeroBg?.();
     if (countdownTimer) clearInterval(countdownTimer);
 });

@@ -84,7 +84,7 @@
     "src": "_instrument-sans-700-normal-DfAjL1vF.woff"
   },
   "resources/css/app.css": {
-    "file": "assets/app-DeCZqyyn.css",
+    "file": "assets/app-DXqnCS8O.css",
     "name": "app",
     "names": [
       "app.css"
@@ -93,9 +93,18 @@
     "isEntry": true
   },
   "resources/js/app.js": {
-    "file": "assets/app-DWI3WOeZ.js",
+    "file": "assets/app-B8pV8-Cv.js",
     "name": "app",
     "src": "resources/js/app.js",
-    "isEntry": true
+    "isEntry": true,
+    "dynamicImports": [
+      "resources/js/hero-terrace-bg.js"
+    ]
+  },
+  "resources/js/hero-terrace-bg.js": {
+    "file": "assets/hero-terrace-bg-Wd7dFhMI.js",
+    "name": "hero-terrace-bg",
+    "src": "resources/js/hero-terrace-bg.js",
+    "isDynamicEntry": true
   }
 }

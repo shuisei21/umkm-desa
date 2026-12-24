@@ -1,9 +1,8 @@
 <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-28 pb-16 space-y-8">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[rgba(27,26,23,.12)] pb-6">
         <div>
-            <p class="he-eyebrow text-[#2F5D3A] mb-2">Arsip Karya Desa</p>
-            <h1 class="font-display text-3xl sm:text-4xl font-medium text-[#1B1A17]">Katalog Produk UMKM Desa</h1>
-            <p class="text-sm text-[#1B1A17]/70 mt-2">Cari produk rumahan, kerajinan, dan hasil bumi langsung dari warga desa.</p>
+            <h1 class="font-display text-3xl sm:text-4xl font-medium text-[#1B1A17]">Katalog produk UMKM desa</h1>
+            <p class="text-sm sm:text-[15px] text-[#1B1A17]/70 mt-1.5">Cari produk rumahan, kerajinan, dan hasil bumi langsung dari warga desa.</p>
         </div>
     </div>
 
@@ -52,7 +51,7 @@
 
     {{-- Daftar Produk --}}
     <div wire:loading.remove>
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5">
             @forelse($products as $product)
                 <x-product-card :product="$product" />
             @empty

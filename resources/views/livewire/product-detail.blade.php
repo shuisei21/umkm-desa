@@ -34,12 +34,12 @@
                         {{ $product->category?->name }}
                     </span>
                     @if($product->is_made_to_order)
-                        <span class="px-3 py-1 rounded-full text-xs font-medium bg-[#D9A441]/20 text-[#1B1A17] border border-[#D9A441]/40">
-                            Dibuat Sesuai Pesanan &middot; Estimasi {{ $product->production_days ?? 2 }} hari
+                        <span class="px-3 py-1 rounded-md text-xs font-medium bg-[#D9A441]/20 text-[#1B1A17] border border-[#D9A441]/40">
+                            Dibuat sesuai pesanan ({{ $product->production_days ?? 2 }} hari)
                         </span>
                     @else
-                        <span class="px-3 py-1 rounded-full text-xs font-medium bg-[#2F5D3A]/12 text-[#2F5D3A]">
-                            Ready Stock (Siap Kirim)
+                        <span class="px-3 py-1 rounded-md text-xs font-medium bg-[#2F5D3A]/12 text-[#1E3F26]">
+                            Siap kirim
                         </span>
                     @endif
                 </div>
@@ -95,15 +95,15 @@
 
             {{-- Kartu Info Toko --}}
             <div class="rounded-[14px] bg-[#FBF7EE] border border-[rgba(27,26,23,.12)] p-5 flex items-center justify-between gap-4">
-                <div>
-                    <p class="he-eyebrow text-[#1B1A17]/55 mb-1">Dijual oleh UMKM</p>
+                <div class="min-w-0">
+                    <p class="text-xs text-[#1B1A17]/65 mb-0.5">Dijual oleh</p>
                     <a href="{{ route('shops.show', $product->shop->slug) }}" class="font-display text-lg font-medium text-[#1B1A17] hover:text-[#2F5D3A] transition-colors">
                         {{ $product->shop->name }}
                     </a>
                     <p class="text-xs text-[#1B1A17]/65">{{ $product->shop->village_name }}</p>
                 </div>
                 <a href="{{ route('shops.show', $product->shop->slug) }}" class="he-btn he-btn-outline-dark shrink-0">
-                    Kunjungi Toko
+                    Kunjungi toko
                 </a>
             </div>
         </div>

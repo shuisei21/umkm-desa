@@ -1,9 +1,8 @@
 <x-layouts.app title="Daftar Akun">
     <div class="max-w-lg mx-auto px-4 pt-32 pb-20">
         <div class="bg-[#FBF7EE] rounded-[14px] border border-[rgba(27,26,23,.12)] p-7 sm:p-9" style="box-shadow: var(--he-shadow-soft);" x-data="{ role: '{{ old('role', 'pembeli') }}' }">
-            <p class="he-eyebrow text-[#2F5D3A] mb-2">Bergabung Bersama Kami</p>
-            <h1 class="font-display text-3xl font-medium text-[#1B1A17] mb-1.5">Buat Akun Baru</h1>
-            <p class="text-sm text-[#1B1A17]/65 mb-6">Pilih peran sebagai Pembeli atau Penjual UMKM Desa.</p>
+            <h1 class="font-display text-3xl font-medium text-[#1B1A17] mb-1.5">Buat akun baru</h1>
+            <p class="text-sm text-[#1B1A17]/70 mb-6">Pilih peran sebagai pembeli atau penjual UMKM desa.</p>
 
             @if ($errors->any())
                 <div class="mb-5 rounded-[10px] bg-[#B5532F]/10 border border-[#B5532F]/30 px-4 py-3 text-sm text-[#7A2E14] space-y-1">
@@ -57,7 +56,7 @@
                 </div>
 
                 <div x-show="role === 'penjual'" x-cloak class="space-y-4 p-4 rounded-[12px] bg-[#F5EEDF] border border-[rgba(27,26,23,.12)]">
-                    <p class="he-eyebrow text-[#2F5D3A]">Informasi Toko UMKM</p>
+                    <p class="text-sm font-semibold text-[#1E3F26]">Informasi toko UMKM</p>
                     <div>
                         <label class="block text-sm font-medium text-[#1B1A17] mb-1.5">Nama Toko UMKM</label>
                         <input name="shop_name" type="text" value="{{ old('shop_name') }}"

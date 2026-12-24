@@ -1,9 +1,8 @@
 <x-layouts.app title="Masuk">
     <div class="max-w-md mx-auto px-4 pt-32 pb-20">
         <div class="bg-[#FBF7EE] rounded-[14px] border border-[rgba(27,26,23,.12)] p-7 sm:p-9" style="box-shadow: var(--he-shadow-soft);">
-            <p class="he-eyebrow text-[#2F5D3A] mb-2">Selamat Datang Kembali</p>
-            <h1 class="font-display text-3xl font-medium text-[#1B1A17] mb-1.5">Masuk ke Akun</h1>
-            <p class="text-sm text-[#1B1A17]/65 mb-6">Belanja produk UMKM desa atau kelola toko Anda.</p>
+            <h1 class="font-display text-3xl font-medium text-[#1B1A17] mb-1.5">Masuk ke akun</h1>
+            <p class="text-sm text-[#1B1A17]/70 mb-6">Belanja produk UMKM desa atau kelola toko Anda.</p>
 
             @if ($errors->any())
                 <div class="mb-5 rounded-[10px] bg-[#B5532F]/10 border border-[#B5532F]/30 px-4 py-3 text-sm text-[#7A2E14] font-medium">
