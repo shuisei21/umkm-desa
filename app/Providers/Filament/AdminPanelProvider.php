@@ -34,13 +34,14 @@ class AdminPanelProvider extends PanelProvider
             ->brandLogo(fn () => view('filament.brand-logo', ['subtitle' => 'Admin Desa']))
             ->brandLogoHeight('2.5rem')
             ->favicon(asset('images/logo-kopdes.svg'))
-            ->font('Plus Jakarta Sans')
+            ->font('Instrument Sans')
+            ->darkMode(false)
             ->login(Login::class)
             ->sidebarCollapsibleOnDesktop()
             ->maxContentWidth('full')
             ->colors([
-                'primary' => Color::Emerald,
-                'gray' => Color::Zinc,
+                'primary' => Color::Amber,
+                'gray' => Color::Stone,
                 'success' => Color::Emerald,
                 'warning' => Color::Amber,
                 'danger' => Color::Red,

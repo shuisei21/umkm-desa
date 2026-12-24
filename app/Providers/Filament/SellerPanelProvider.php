@@ -33,13 +33,16 @@ class SellerPanelProvider extends PanelProvider
             ->brandLogo(fn () => view('filament.brand-logo', ['subtitle' => 'Panel Penjual UMKM']))
             ->brandLogoHeight('2.75rem')
             ->favicon(asset('images/logo-kopdes.svg'))
-            ->font('Plus Jakarta Sans')
+            ->font('Instrument Sans')
+            ->darkMode(false)
             ->login(Login::class)
             ->sidebarCollapsibleOnDesktop()
             ->colors([
                 'primary' => Color::Amber,
-                'gray' => Color::Zinc,
+                'gray' => Color::Stone,
                 'success' => Color::Emerald,
+                'warning' => Color::Amber,
+                'danger' => Color::Red,
             ])
             ->renderHook(
                 PanelsRenderHook::HEAD_END,

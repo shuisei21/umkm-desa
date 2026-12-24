@@ -12,7 +12,7 @@
                     </div>
                     <p class="kopdes-queue-foot">
                         <span>{{ $item['hint'] }}</span>
-                        <span class="kopdes-queue-arrow">&rarr;</span>
+                        <span class="kopdes-queue-link">Buka</span>
                     </p>
                 </a>
             @endforeach

@@ -11,12 +11,12 @@
             @forelse($lockedUsers as $locked)
                 <div class="kopdes-locked-row">
                     <div>
-                        <p class="kopdes-list-title" style="font-size: 15px;">
+                        <p class="kopdes-list-title kopdes-locked-name">
                             {{ $locked->name }}
-                            <span style="font-weight: 500; font-size: 13px; color: #71717a;">({{ $locked->email }})</span>
+                            <span class="kopdes-locked-email">({{ $locked->email }})</span>
                         </p>
-                        <p class="kopdes-list-meta" style="color: #b91c1c;">
-                            Gagal login: {{ $locked->failed_login_count }}x &middot;
+                        <p class="kopdes-list-meta kopdes-locked-meta">
+                            Gagal login: {{ $locked->failed_login_count }}x —
                             Terkunci sejak: {{ $locked->locked_at?->translatedFormat('d M Y, H:i') ?? '-' }}
                         </p>
                     </div>
@@ -31,7 +31,7 @@
                         <button
                             type="button"
                             wire:click="unlockUser({{ $locked->id }})"
-                            class="kopdes-btn kopdes-btn-emerald"
+                            class="kopdes-btn kopdes-btn-primary"
                         >
                             Buka Kunci
                         </button>
@@ -64,15 +64,15 @@
                     <tbody>
                         @forelse($auditLogs as $log)
                             <tr>
-                                <td style="white-space: nowrap; font-size: 12px;">{{ $log->created_at?->format('d/m/Y H:i:s') }}</td>
-                                <td style="font-weight: 700;">{{ $log->event }}</td>
+                                <td class="kopdes-td-mono">{{ $log->created_at?->format('d/m/Y H:i:s') }}</td>
+                                <td class="kopdes-td-strong">{{ $log->event }}</td>
                                 <td>{{ $log->user?->email ?? ($log->metadata['email'] ?? '-') }}</td>
                                 <td>{{ $log->actor?->name ?? ($log->metadata['source'] ?? 'Sistem') }}</td>
-                                <td style="font-size: 12px; color: #71717a;">{{ $log->ip_address ?? '-' }}</td>
+                                <td class="kopdes-td-muted">{{ $log->ip_address ?? '-' }}</td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="5" style="text-align: center; color: #71717a; padding: 20px;">Belum ada catatan audit log.</td>
+                                <td colspan="5" class="kopdes-td-empty">Belum ada catatan audit log.</td>
                             </tr>
                         @endforelse
                     </tbody>

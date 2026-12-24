@@ -1,11 +1,149 @@
 <style>
     /* =====================================================================
-       KOPDES UMKM — Shared Custom Styles for Filament Admin & Seller Panels
-       Supports both Light Mode & Dark Mode without relying on uncompiled
-       Tailwind utility classes.
+       KOPDES UMKM — Warm Forest & Cream Theme for Filament Admin & Seller
+       - Sidebar: #132219 (--hijau), text #F5EEDF (--teks-terang), active #D9A441 (--emas)
+       - Page ground: #F5EEDF (--krem)
+       - Cards / Forms / Tables / Topbar: #FBF7EF (--permukaan)
+       - Primary CTA: #D9A441 (--emas) with #132219 (--hijau) text
+       - Primary text & prices on cream: #1C1A15 (--teks), muted #66614F (--redup)
+       - Zero decorative animations; optimized for readability and contrast
        ===================================================================== */
 
-    /* Brand Logo (Sidebar & Login) */
+    :root {
+        --hijau: #132219;
+        --hijau-permukaan: #1C3325;
+        --krem: #F5EEDF;
+        --permukaan: #FBF7EF;
+        --emas: #D9A441;
+        --emas-hover: #C5912F;
+        --terakota: #A84B2F;
+        --teks: #1C1A15;
+        --teks-terang: #F5EEDF;
+        --teks-terang-redup: rgba(245, 238, 223, 0.74);
+        --redup: #66614F;
+        --garis: rgba(28, 26, 21, 0.12);
+        --garis-kuat: rgba(28, 26, 21, 0.22);
+        --garis-terang: rgba(245, 238, 223, 0.14);
+        --sukses: #235D3A;
+        --sukses-latar: rgba(35, 93, 58, 0.12);
+        --peringatan: #8C5E14;
+        --peringatan-latar: rgba(217, 164, 65, 0.18);
+        --bahaya: #9B2C2C;
+        --bahaya-latar: rgba(168, 75, 47, 0.13);
+        --info: #22546B;
+        --info-latar: rgba(34, 84, 107, 0.12);
+    }
+
+    /* =====================================================================
+       1. Filament Shell: Cream Interior + Forest Green Sidebar
+       ===================================================================== */
+    html,
+    body.fi-body,
+    .fi-layout,
+    .fi-main-ctn,
+    .fi-main,
+    .fi-simple-layout {
+        background-color: var(--krem) !important;
+        color: var(--teks) !important;
+    }
+
+    /* Sidebar (Desktop & Mobile Drawer) */
+    .fi-sidebar,
+    .fi-sidebar-header,
+    .fi-sidebar-nav {
+        background-color: var(--hijau) !important;
+        color: var(--teks-terang) !important;
+        border-color: var(--garis-terang) !important;
+    }
+    .fi-sidebar {
+        border-right: 1px solid var(--garis-terang) !important;
+    }
+    .fi-sidebar-header {
+        border-bottom: 1px solid var(--garis-terang) !important;
+        box-shadow: none !important;
+    }
+    .fi-sidebar-close-overlay {
+        background-color: rgba(19, 34, 25, 0.55) !important;
+    }
+
+    /* Sidebar Collapse / Toggle Icons */
+    .fi-sidebar-header button,
+    .fi-sidebar-header .fi-icon-btn {
+        color: var(--teks-terang-redup) !important;
+    }
+    .fi-sidebar-header button:hover,
+    .fi-sidebar-header .fi-icon-btn:hover {
+        color: var(--teks-terang) !important;
+        background-color: rgba(245, 238, 223, 0.08) !important;
+    }
+
+    /* Sidebar Group Headings */
+    .fi-sidebar-group-label,
+    .fi-sidebar-group-button,
+    .fi-sidebar-group-dropdown-trigger-btn {
+        color: var(--teks-terang-redup) !important;
+    }
+    .fi-sidebar-group-collapse-button {
+        color: var(--teks-terang-redup) !important;
+    }
+
+    /* Sidebar Navigation Items */
+    .fi-sidebar-item-button {
+        border-radius: 10px !important;
+        color: var(--teks-terang) !important;
+        transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .fi-sidebar-item-label {
+        color: var(--teks-terang) !important;
+        font-weight: 500;
+    }
+    .fi-sidebar-item-icon {
+        color: var(--teks-terang-redup) !important;
+    }
+    .fi-sidebar-item-button:hover {
+        background-color: rgba(245, 238, 223, 0.08) !important;
+    }
+    .fi-sidebar-item-button:hover .fi-sidebar-item-icon {
+        color: var(--teks-terang) !important;
+    }
+
+    /* Active Sidebar Navigation Item */
+    .fi-sidebar-item-active > .fi-sidebar-item-button,
+    .fi-sidebar-item.fi-active > .fi-sidebar-item-button,
+    .fi-sidebar-item-active > a,
+    .fi-sidebar-item.fi-active > a {
+        background-color: var(--hijau-permukaan) !important;
+        box-shadow: inset 3px 0 0 0 var(--emas) !important;
+    }
+    .fi-sidebar-item-active .fi-sidebar-item-label,
+    .fi-sidebar-item.fi-active .fi-sidebar-item-label,
+    .fi-sidebar-item-active .fi-sidebar-item-icon,
+    .fi-sidebar-item.fi-active .fi-sidebar-item-icon {
+        color: var(--emas) !important;
+        font-weight: 700;
+    }
+
+    /* Sidebar Badges */
+    .fi-sidebar .fi-badge {
+        background-color: rgba(217, 164, 65, 0.2) !important;
+        color: var(--emas) !important;
+        --tw-ring-color: rgba(217, 164, 65, 0.35) !important;
+    }
+
+    /* Topbar */
+    .fi-topbar,
+    .fi-topbar > nav {
+        background-color: var(--permukaan) !important;
+        border-top: 3px solid var(--emas);
+        border-bottom: 1px solid var(--garis) !important;
+        box-shadow: none !important;
+        color: var(--teks) !important;
+    }
+    .fi-topbar .fi-icon-btn {
+        color: var(--teks) !important;
+    }
+
+    /* Brand Logo (Adapts automatically between Dark Sidebar and Light Login/Topbar) */
     .kopdes-brand {
         display: inline-flex;
         align-items: center;
@@ -13,14 +151,11 @@
         line-height: 1.15;
         text-decoration: none;
     }
-    .kopdes-brand-mark {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        background: #ffffff;
-        padding: 4px 7px;
-        border-radius: 10px;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
+    .kopdes-brand-icon {
+        height: 34px;
+        width: 34px;
+        border-radius: 8px;
+        display: block;
         flex-shrink: 0;
     }
     .kopdes-brand-text {
@@ -31,34 +166,153 @@
     .kopdes-brand-title {
         font-size: 14px;
         font-weight: 800;
-        letter-spacing: -0.01em;
-        color: #14532d;
-    }
-    .dark .kopdes-brand-title {
-        color: #ecfdf5;
+        letter-spacing: 0.04em;
+        color: var(--teks);
     }
     .kopdes-brand-sub {
         font-size: 11px;
         font-weight: 600;
-        color: #71717a;
+        color: var(--redup);
     }
-    .dark .kopdes-brand-sub {
-        color: #a1a1aa;
+    .fi-sidebar .kopdes-brand-title,
+    .fi-sidebar-header .kopdes-brand-title {
+        color: var(--teks-terang) !important;
+    }
+    .fi-sidebar .kopdes-brand-sub,
+    .fi-sidebar-header .kopdes-brand-sub {
+        color: var(--teks-terang-redup) !important;
     }
 
-    /* Login card & Topbar polish */
+    /* Filament Login Card (.fi-simple-main) */
     .fi-simple-main {
-        border-radius: 1.25rem !important;
-        box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.25) !important;
+        background-color: var(--permukaan) !important;
+        border: 1px solid var(--garis) !important;
+        border-top: 3px solid var(--emas) !important;
+        border-radius: 16px !important;
+        box-shadow: 0 18px 42px -24px rgba(19, 34, 25, 0.24) !important;
+        color: var(--teks) !important;
     }
     .fi-simple-header {
         gap: 0.75rem;
     }
-    .fi-topbar {
-        border-top: 3px solid #10b981;
+    .fi-simple-header-heading {
+        color: var(--teks) !important;
+    }
+    .fi-simple-header-subheading {
+        color: var(--redup) !important;
     }
 
-    /* Layout Stack & Grids */
+    /* Cards, Sections, Widgets, Tables, Modals, Dropdowns */
+    .fi-section,
+    .fi-ta-ctn,
+    .fi-wi-stats-overview-stat,
+    .fi-modal-window,
+    .fi-dropdown-panel,
+    .fi-fo-tabs,
+    .fi-tabs {
+        background-color: var(--permukaan) !important;
+        border: 1px solid var(--garis) !important;
+        box-shadow: 0 2px 10px -4px rgba(19, 34, 25, 0.05) !important;
+        --tw-ring-color: var(--garis) !important;
+    }
+    .fi-section-header {
+        border-color: var(--garis) !important;
+    }
+    .fi-header-heading,
+    .fi-section-header-heading,
+    .fi-wi-stats-overview-stat-value,
+    .fi-modal-heading {
+        color: var(--teks) !important;
+        font-variant-numeric: tabular-nums;
+    }
+    .fi-header-subheading,
+    .fi-section-header-description,
+    .fi-wi-stats-overview-stat-label,
+    .fi-wi-stats-overview-stat-description,
+    .fi-fo-field-wrp-helper-text,
+    .fi-breadcrumbs-item-label {
+        color: var(--redup) !important;
+    }
+
+    /* Filament Tables — Clear Headers & Readable Row Striping */
+    .fi-ta-header-toolbar,
+    .fi-ta-header,
+    .fi-ta-table thead,
+    .fi-ta-header-cell {
+        background-color: rgba(245, 238, 223, 0.65) !important;
+        border-color: var(--garis) !important;
+    }
+    .fi-ta-header-cell-label {
+        color: var(--redup) !important;
+        font-weight: 700 !important;
+    }
+    .fi-ta-table tbody tr {
+        border-color: var(--garis) !important;
+    }
+    .fi-ta-table tbody tr:nth-child(even) {
+        background-color: rgba(245, 238, 223, 0.35);
+    }
+    .fi-ta-table tbody tr:hover {
+        background-color: rgba(217, 164, 65, 0.1) !important;
+    }
+    .fi-ta-text-item-label {
+        color: var(--teks) !important;
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* Filament Form Inputs */
+    .fi-input-wrp {
+        background-color: var(--permukaan) !important;
+        --tw-ring-color: var(--garis-kuat) !important;
+        box-shadow: 0 0 0 1px var(--garis-kuat) !important;
+    }
+    .fi-input-wrp:focus-within {
+        --tw-ring-color: var(--emas) !important;
+        box-shadow: 0 0 0 2px var(--emas) !important;
+    }
+    .fi-input-wrp input,
+    .fi-input-wrp textarea,
+    .fi-input-wrp select {
+        color: var(--teks) !important;
+    }
+    .fi-fo-field-wrp-label span {
+        color: var(--teks) !important;
+    }
+
+    /* Filament Primary Buttons — Always Gold (#D9A441) with Forest Green (#132219) Text */
+    .fi-btn-color-primary,
+    button.fi-btn.fi-color-primary,
+    a.fi-btn.fi-color-primary {
+        background-color: var(--emas) !important;
+        color: var(--hijau) !important;
+        --tw-ring-color: transparent !important;
+    }
+    .fi-btn-color-primary:hover,
+    button.fi-btn.fi-color-primary:hover,
+    a.fi-btn.fi-color-primary:hover {
+        background-color: var(--emas-hover) !important;
+    }
+    .fi-btn-color-primary .fi-btn-label,
+    .fi-btn-color-primary .fi-btn-icon,
+    button.fi-btn.fi-color-primary .fi-btn-label,
+    button.fi-btn.fi-color-primary .fi-btn-icon,
+    a.fi-btn.fi-color-primary .fi-btn-label,
+    a.fi-btn.fi-color-primary .fi-btn-icon {
+        color: var(--hijau) !important;
+    }
+
+    /* Filament Tabs Active */
+    .fi-tabs-item-active {
+        background-color: rgba(217, 164, 65, 0.16) !important;
+    }
+    .fi-tabs-item-active .fi-tabs-item-label {
+        color: var(--hijau) !important;
+        font-weight: 700 !important;
+    }
+
+    /* =====================================================================
+       2. Shared Custom Page & Widget Utilities (.kopdes-*)
+       ===================================================================== */
     .kopdes-stack {
         display: flex;
         flex-direction: column;
@@ -90,19 +344,14 @@
         }
     }
 
-    /* Card / Panel */
+    /* Cards & Panels */
     .kopdes-card,
     .kopdes-panel {
-        border-radius: 16px;
+        border-radius: 14px;
         padding: 22px 24px;
-        background: #ffffff;
-        border: 1px solid #e4e4e7;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-    }
-    .dark .kopdes-card,
-    .dark .kopdes-panel {
-        background: #18181b;
-        border-color: rgba(255, 255, 255, 0.09);
+        background: var(--permukaan);
+        border: 1px solid var(--garis);
+        box-shadow: 0 2px 10px -4px rgba(19, 34, 25, 0.05);
     }
     .kopdes-card-header {
         margin-bottom: 16px;
@@ -110,34 +359,23 @@
     .kopdes-card-title,
     .kopdes-panel-title {
         font-size: 16px;
-        font-weight: 800;
-        color: #18181b;
+        font-weight: 700;
+        color: var(--teks);
         margin: 0 0 4px 0;
-        line-height: 1.3;
-    }
-    .dark .kopdes-card-title,
-    .dark .kopdes-panel-title {
-        color: #fafafa;
+        line-height: 1.35;
     }
     .kopdes-card-desc,
     .kopdes-panel-sub {
-        font-size: 13px;
-        color: #71717a;
+        font-size: 13.5px;
+        color: var(--redup);
         margin: 0;
         line-height: 1.5;
-    }
-    .dark .kopdes-card-desc,
-    .dark .kopdes-panel-sub {
-        color: #a1a1aa;
     }
     .kopdes-subhead {
         font-size: 13.5px;
         font-weight: 700;
-        color: #27272a;
+        color: var(--teks);
         margin: 0 0 10px 0;
-    }
-    .dark .kopdes-subhead {
-        color: #e4e4e7;
     }
 
     /* Form Controls */
@@ -150,43 +388,34 @@
         display: block;
         font-size: 13px;
         font-weight: 600;
-        color: #3f3f46;
-    }
-    .dark .kopdes-label {
-        color: #d4d4d8;
+        color: var(--teks);
     }
     .kopdes-input,
     .kopdes-textarea,
     .kopdes-select {
         display: block;
         width: 100%;
+        min-height: 44px;
         box-sizing: border-box;
         padding: 10px 13px;
         font-size: 14px;
         line-height: 1.45;
-        color: #18181b;
-        background: #ffffff;
-        border: 1px solid #d4d4d8;
+        color: var(--teks);
+        background: var(--permukaan);
+        border: 1px solid var(--garis-kuat);
         border-radius: 10px;
         outline: none;
         transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    .dark .kopdes-input,
-    .dark .kopdes-textarea,
-    .dark .kopdes-select {
-        color: #f4f4f5;
-        background: #27272a;
-        border-color: #3f3f46;
-    }
     .kopdes-input:focus,
     .kopdes-textarea:focus,
     .kopdes-select:focus {
-        border-color: #10b981;
-        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+        border-color: var(--emas);
+        box-shadow: 0 0 0 3px rgba(217, 164, 65, 0.25);
     }
     .kopdes-textarea {
         resize: vertical;
-        min-height: 86px;
+        min-height: 92px;
     }
     .kopdes-input-code {
         font-size: 18px;
@@ -195,22 +424,18 @@
         text-transform: uppercase;
         text-align: center;
         padding: 12px 16px;
+        font-variant-numeric: tabular-nums;
     }
     .kopdes-file {
         display: block;
         width: 100%;
         font-size: 13px;
-        color: #52525b;
-        padding: 8px 10px;
-        border: 1px dashed #d4d4d8;
+        color: var(--redup);
+        padding: 10px 12px;
+        border: 1px dashed var(--garis-kuat);
         border-radius: 10px;
-        background: #fafafa;
+        background: var(--krem);
         cursor: pointer;
-    }
-    .dark .kopdes-file {
-        color: #d4d4d8;
-        border-color: #3f3f46;
-        background: #27272a;
     }
     .kopdes-check-group {
         display: flex;
@@ -221,44 +446,36 @@
         display: flex;
         align-items: center;
         gap: 10px;
+        min-height: 44px;
         padding: 10px 12px;
         border-radius: 10px;
-        border: 1px solid #e4e4e7;
-        background: #fafafa;
+        border: 1px solid var(--garis);
+        background: var(--krem);
         font-size: 13.5px;
         font-weight: 500;
-        color: #27272a;
+        color: var(--teks);
         cursor: pointer;
-        transition: border-color 0.15s ease, background 0.15s ease;
-    }
-    .dark .kopdes-checkbox-row {
-        border-color: #3f3f46;
-        background: #27272a;
-        color: #f4f4f5;
+        transition: border-color 0.15s ease;
     }
     .kopdes-checkbox-row:hover {
-        border-color: #10b981;
+        border-color: var(--emas);
     }
     .kopdes-checkbox-row input[type="checkbox"] {
-        width: 17px;
-        height: 17px;
-        accent-color: #059669;
+        width: 18px;
+        height: 18px;
+        accent-color: var(--hijau);
         cursor: pointer;
         flex-shrink: 0;
     }
     .kopdes-subbox {
-        margin-top: 8px;
+        margin-top: 10px;
         padding: 14px;
         border-radius: 12px;
-        border: 1px solid #e4e4e7;
-        background: #f8fafc;
+        border: 1px solid var(--garis);
+        background: var(--krem);
         display: flex;
         flex-direction: column;
-        gap: 10px;
-    }
-    .dark .kopdes-subbox {
-        border-color: #3f3f46;
-        background: #222226;
+        gap: 12px;
     }
     .kopdes-actions-row {
         margin-top: 18px;
@@ -282,80 +499,74 @@
         flex: 0 0 120px;
     }
     .kopdes-inline-form .kopdes-w-time {
-        flex: 0 0 116px;
+        flex: 0 0 124px;
     }
 
-    /* Buttons */
+    /* Buttons (Crisp contrast, >=44px touch target, zero decorative movement) */
     .kopdes-btn {
         display: inline-flex;
         align-items: center;
         justify-content: center;
         gap: 6px;
+        min-height: 44px;
         padding: 10px 18px;
         border-radius: 10px;
-        border: none;
+        border: 1px solid transparent;
         font-size: 13.5px;
         font-weight: 700;
         cursor: pointer;
         text-decoration: none;
-        transition: background 0.15s ease, transform 0.12s ease, opacity 0.15s ease;
+        transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
         white-space: nowrap;
-    }
-    .kopdes-btn:hover {
-        transform: translateY(-1px);
     }
     .kopdes-btn:disabled {
         opacity: 0.6;
         cursor: not-allowed;
-        transform: none;
     }
+    .kopdes-btn-primary,
     .kopdes-btn-amber {
-        background: #d97706;
-        color: #ffffff;
+        background: var(--emas);
+        color: var(--hijau);
     }
+    .kopdes-btn-primary:hover,
     .kopdes-btn-amber:hover {
-        background: #b45309;
+        background: var(--emas-hover);
     }
     .kopdes-btn-emerald {
-        background: #059669;
-        color: #ffffff;
+        background: var(--hijau);
+        color: var(--teks-terang);
     }
     .kopdes-btn-emerald:hover {
-        background: #047857;
-    }
-    .kopdes-btn-primary {
-        background: #f59e0b;
-        color: #18181b;
-    }
-    .kopdes-btn-primary:hover {
-        background: #fbbf24;
+        background: var(--hijau-permukaan);
     }
     .kopdes-btn-ghost {
-        background: rgba(255, 255, 255, 0.14);
-        color: #ffffff;
-        border: 1px solid rgba(255, 255, 255, 0.22);
+        background: rgba(245, 238, 223, 0.1);
+        color: var(--teks-terang);
+        border-color: rgba(245, 238, 223, 0.25);
     }
     .kopdes-btn-ghost:hover {
-        background: rgba(255, 255, 255, 0.22);
+        background: rgba(245, 238, 223, 0.18);
     }
     .kopdes-btn-danger-link {
         background: transparent;
         border: none;
-        padding: 4px 10px;
+        min-height: 36px;
+        padding: 6px 10px;
         border-radius: 8px;
-        color: #dc2626;
-        font-size: 12.5px;
+        color: var(--terakota);
+        font-size: 13px;
         font-weight: 700;
         cursor: pointer;
+        transition: background-color 0.15s ease;
     }
     .kopdes-btn-danger-link:hover {
-        background: rgba(220, 38, 38, 0.1);
+        background: var(--bahaya-latar);
     }
     .kopdes-btn-block {
         width: 100%;
         padding: 13px 20px;
         font-size: 15px;
-        font-weight: 800;
+        font-weight: 700;
     }
 
     /* Lists & Rows */
@@ -372,70 +583,53 @@
         justify-content: space-between;
         gap: 14px;
         padding: 12px 4px;
-        border-top: 1px solid #e4e4e7;
+        border-top: 1px solid var(--garis);
         font-size: 13.5px;
-        color: #27272a;
-    }
-    .dark .kopdes-list-item {
-        border-top-color: #27272a;
-        color: #f4f4f5;
+        color: var(--teks);
     }
     .kopdes-list-item:first-child {
         border-top: none;
     }
     .kopdes-list-title {
         font-weight: 700;
-        color: #18181b;
+        color: var(--teks);
         margin: 0;
-    }
-    .dark .kopdes-list-title {
-        color: #fafafa;
     }
     .kopdes-list-meta {
         font-size: 12.5px;
-        color: #71717a;
+        color: var(--redup);
         margin: 2px 0 0 0;
-    }
-    .dark .kopdes-list-meta {
-        color: #a1a1aa;
+        font-variant-numeric: tabular-nums;
     }
     .kopdes-empty {
         padding: 18px;
         border-radius: 12px;
-        background: #f8fafc;
-        border: 1px dashed #d4d4d8;
+        background: var(--krem);
+        border: 1px dashed var(--garis-kuat);
         text-align: center;
         font-size: 13.5px;
-        color: #71717a;
-    }
-    .dark .kopdes-empty {
-        background: #222226;
-        border-color: #3f3f46;
-        color: #a1a1aa;
+        color: var(--redup);
     }
 
-    /* Badges */
+    /* Semantic Status Badges (Distinct + High Contrast) */
     .kopdes-badge {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        min-width: 26px;
+        min-width: 28px;
         height: 26px;
         padding: 0 10px;
         border-radius: 9999px;
         font-size: 12px;
         font-weight: 700;
+        font-variant-numeric: tabular-nums;
         flex-shrink: 0;
         white-space: nowrap;
     }
-    .kopdes-badge-amber { background: rgba(245, 158, 11, 0.16); color: #b45309; }
-    .dark .kopdes-badge-amber { color: #fbbf24; }
-    .kopdes-badge-emerald { background: rgba(16, 185, 129, 0.16); color: #047857; }
-    .dark .kopdes-badge-emerald { color: #34d399; }
-    .kopdes-badge-sky { background: rgba(14, 165, 233, 0.16); color: #0369a1; }
-    .dark .kopdes-badge-sky { color: #38bdf8; }
-    .kopdes-badge-red { background: rgba(239, 68, 68, 0.16); color: #b91c1c; }
-    .dark .kopdes-badge-red { color: #f87171; }
+    .kopdes-badge-amber { background: var(--peringatan-latar); color: var(--peringatan); }
+    .kopdes-badge-emerald { background: var(--sukses-latar); color: var(--sukses); }
+    .kopdes-badge-sky { background: var(--info-latar); color: var(--info); }
+    .kopdes-badge-red { background: var(--bahaya-latar); color: var(--terakota); }
 
     /* Alerts & Locked User Rows */
     .kopdes-alert {
@@ -446,24 +640,14 @@
         border: 1px solid transparent;
     }
     .kopdes-alert-success {
-        background: #ecfdf5;
-        border-color: #a7f3d0;
-        color: #065f46;
-    }
-    .dark .kopdes-alert-success {
-        background: rgba(16, 185, 129, 0.12);
-        border-color: rgba(16, 185, 129, 0.3);
-        color: #6ee7b7;
+        background: var(--sukses-latar);
+        border-color: rgba(35, 93, 58, 0.28);
+        color: var(--sukses);
     }
     .kopdes-alert-warning {
-        background: #fffbeb;
-        border-color: #fde68a;
-        color: #92400e;
-    }
-    .dark .kopdes-alert-warning {
-        background: rgba(245, 158, 11, 0.12);
-        border-color: rgba(245, 158, 11, 0.3);
-        color: #fcd34d;
+        background: var(--peringatan-latar);
+        border-color: rgba(217, 164, 65, 0.45);
+        color: var(--peringatan);
     }
     .kopdes-locked-row {
         display: flex;
@@ -473,13 +657,21 @@
         gap: 14px;
         padding: 16px;
         border-radius: 12px;
-        border: 1px solid #fecaca;
-        background: #fef2f2;
+        border: 1px solid rgba(168, 75, 47, 0.35);
+        background: var(--bahaya-latar);
         margin-bottom: 12px;
     }
-    .dark .kopdes-locked-row {
-        border-color: rgba(239, 68, 68, 0.32);
-        background: rgba(239, 68, 68, 0.1);
+    .kopdes-locked-name {
+        font-size: 15px;
+    }
+    .kopdes-locked-email {
+        font-weight: 500;
+        font-size: 13px;
+        color: var(--redup);
+    }
+    .kopdes-locked-meta {
+        color: var(--terakota);
+        font-weight: 600;
     }
     .kopdes-locked-actions {
         display: flex;
@@ -488,7 +680,7 @@
         gap: 8px;
     }
     .kopdes-locked-actions .kopdes-input {
-        width: 240px;
+        width: 250px;
     }
 
     /* Tables (Audit Log) */
@@ -496,57 +688,64 @@
         width: 100%;
         overflow-x: auto;
         border-radius: 12px;
-        border: 1px solid #e4e4e7;
-    }
-    .dark .kopdes-table-wrap {
-        border-color: #27272a;
+        border: 1px solid var(--garis);
     }
     .kopdes-table {
         width: 100%;
         border-collapse: collapse;
-        font-size: 13px;
+        font-size: 13.5px;
         text-align: left;
     }
     .kopdes-table thead th {
-        padding: 11px 14px;
-        font-size: 11px;
+        padding: 12px 14px;
+        font-size: 12px;
         font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        color: #71717a;
-        background: #f8fafc;
-        border-bottom: 1px solid #e4e4e7;
+        color: var(--redup);
+        background: rgba(245, 238, 223, 0.72);
+        border-bottom: 1px solid var(--garis);
         white-space: nowrap;
     }
-    .dark .kopdes-table thead th {
-        color: #a1a1aa;
-        background: #222226;
-        border-bottom-color: #27272a;
-    }
     .kopdes-table tbody td {
-        padding: 11px 14px;
-        border-bottom: 1px solid #f4f4f5;
-        color: #27272a;
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--garis);
+        color: var(--teks);
         vertical-align: middle;
     }
-    .dark .kopdes-table tbody td {
-        border-bottom-color: #27272a;
-        color: #e4e4e7;
+    .kopdes-table tbody tr:nth-child(even) {
+        background: rgba(245, 238, 223, 0.35);
     }
     .kopdes-table tbody tr:last-child td {
         border-bottom: none;
     }
+    .kopdes-td-mono {
+        white-space: nowrap;
+        font-size: 12.5px;
+        font-variant-numeric: tabular-nums;
+        color: var(--redup);
+    }
+    .kopdes-td-strong {
+        font-weight: 700;
+        color: var(--teks);
+    }
+    .kopdes-td-muted {
+        font-size: 12.5px;
+        color: var(--redup);
+    }
+    .kopdes-td-empty {
+        text-align: center;
+        color: var(--redup);
+        padding: 20px;
+    }
 
-    /* Admin Dashboard Hero Welcome Card */
+    /* Admin Dashboard Welcome Banner (Solid Forest Green) */
     .kopdes-hero {
         position: relative;
-        overflow: hidden;
-        border-radius: 16px;
+        border-radius: 14px;
         padding: 24px 28px;
-        background: linear-gradient(135deg, #064e3b 0%, #0f5132 55%, #1e3a2f 100%);
-        color: #ffffff;
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        box-shadow: 0 10px 28px -14px rgba(6, 78, 59, 0.55);
+        background: var(--hijau);
+        color: var(--teks-terang);
+        border: 1px solid var(--garis-terang);
+        border-top: 3px solid var(--emas);
     }
     .kopdes-hero-inner {
         display: flex;
@@ -555,25 +754,24 @@
         justify-content: space-between;
         gap: 20px;
     }
-    .kopdes-hero-eyebrow {
-        font-size: 11px;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: #a7f3d0;
+    .kopdes-hero-date {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--emas);
         margin: 0 0 6px 0;
     }
     .kopdes-hero-title {
         font-size: 24px;
-        font-weight: 800;
-        letter-spacing: -0.02em;
-        color: #ffffff;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+        color: var(--teks-terang);
         margin: 0 0 6px 0;
+        line-height: 1.25;
     }
     .kopdes-hero-desc {
-        font-size: 13.5px;
+        font-size: 14px;
         line-height: 1.55;
-        color: rgba(236, 253, 245, 0.88);
+        color: var(--teks-terang-redup);
         margin: 0;
         max-width: 580px;
     }
@@ -607,18 +805,14 @@
         gap: 12px;
         padding: 15px 16px;
         border-radius: 12px;
-        background: #f8fafc;
-        border: 1px solid #e4e4e7;
+        background: var(--krem);
+        border: 1px solid var(--garis);
         text-decoration: none;
-        transition: border-color 0.15s ease, transform 0.15s ease;
-    }
-    .dark .kopdes-queue-card {
-        background: #222226;
-        border-color: rgba(255, 255, 255, 0.08);
+        transition: border-color 0.15s ease, background-color 0.15s ease;
     }
     .kopdes-queue-card:hover {
-        border-color: #10b981;
-        transform: translateY(-1px);
+        border-color: var(--emas);
+        background: var(--permukaan);
     }
     .kopdes-queue-top {
         display: flex;
@@ -627,27 +821,21 @@
         gap: 10px;
     }
     .kopdes-queue-label {
-        font-size: 13.5px;
+        font-size: 14px;
         font-weight: 700;
-        color: #18181b;
+        color: var(--teks);
         margin: 0;
-    }
-    .dark .kopdes-queue-label {
-        color: #f4f4f5;
     }
     .kopdes-queue-foot {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        font-size: 12px;
-        color: #71717a;
+        font-size: 12.5px;
+        color: var(--redup);
         margin: 0;
     }
-    .dark .kopdes-queue-foot {
-        color: #a1a1aa;
-    }
-    .kopdes-queue-arrow {
-        font-weight: 800;
-        color: #10b981;
+    .kopdes-queue-link {
+        font-weight: 700;
+        color: var(--hijau);
     }
 </style>
