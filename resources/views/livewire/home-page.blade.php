@@ -2,7 +2,7 @@
     {{-- =====================================================================
          HERO: Hijau tua (--hijau #132219), kontur sawah Three.js, spotlight lengkung
          ===================================================================== --}}
-    <section class="relative bg-hijau text-teks-terang pt-20 sm:pt-24 pb-10 sm:pb-14 overflow-hidden">
+    <section class="relative bg-hijau text-teks-terang pt-24 sm:pt-28 pb-10 sm:pb-14 overflow-hidden">
         {{-- Static tonal fallback (tanpa WebGL / reduced-motion) --}}
         <div class="pointer-events-none absolute inset-0 z-0 opacity-50" aria-hidden="true"
              style="background-image: radial-gradient(ellipse 80% 60% at 50% 85%, color-mix(in srgb, var(--hijau-lunak) 90%, transparent), transparent 70%), radial-gradient(ellipse 40% 35% at 78% 22%, color-mix(in srgb, var(--emas) 14%, transparent), transparent 70%);"></div>

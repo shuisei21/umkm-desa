@@ -7,6 +7,7 @@ let ctx = null;
 let countdownTimer = null;
 let cleanupHeroBg = null;
 let cleanupSpotlight = null;
+let cleanupNavbar = null;
 let heroBgToken = 0;
 
 function initHeroSpotlight() {
@@ -141,30 +142,202 @@ function prefersReducedMotion() {
 }
 
 function initNavbar() {
-    const nav = document.getElementById('he-navbar');
-    if (nav && nav.dataset.isHome === '1') {
-        const update = () => {
-            nav.classList.toggle('he-nav-scrolled', window.scrollY > 36);
-        };
-        update();
-        window.removeEventListener('scroll', window.__heNavScroll);
-        window.__heNavScroll = update;
-        window.addEventListener('scroll', update, { passive: true });
+    if (cleanupNavbar) {
+        cleanupNavbar();
+        cleanupNavbar = null;
     }
 
+    const header = document.getElementById('he-navbar');
+    const pill = header?.querySelector('[data-nav-pill]');
+    if (!header || !pill) return;
+
+    const cleanups = [];
+    const reduced = prefersReducedMotion();
+
+    // 1. Scroll shrink: tinggi berkurang & latar lebih pekat saat scroll > 36px
+    const updateScroll = () => {
+        pill.classList.toggle('is-scrolled', window.scrollY > 36);
+    };
+    updateScroll();
+    window.addEventListener('scroll', updateScroll, { passive: true });
+    cleanups.push(() => window.removeEventListener('scroll', updateScroll));
+
+    // 2. Sliding indicator di belakang menu aktif (mengikuti hover & focus keyboard, kembali ke aktif)
+    const navContainer = header.querySelector('[data-nav-links]');
+    const indicator = navContainer?.querySelector('[data-nav-indicator]');
+    const navLinks = navContainer ? Array.from(navContainer.querySelectorAll('[data-nav-link]')) : [];
+    const activeLink = navLinks.find((el) => el.dataset.navActive === '1') || null;
+
+    if (navContainer && indicator && navLinks.length > 0) {
+        const moveIndicator = (target, instant = false) => {
+            if (!target) {
+                if (instant || reduced) {
+                    gsap.set(indicator, { opacity: 0 });
+                } else {
+                    gsap.to(indicator, { opacity: 0, duration: 0.2, ease: 'power2.out', overwrite: 'auto' });
+                }
+                return;
+            }
+            const x = target.offsetLeft;
+            const width = target.offsetWidth;
+            if (instant || reduced) {
+                gsap.set(indicator, { x, width, opacity: 1 });
+            } else {
+                gsap.to(indicator, {
+                    x,
+                    width,
+                    opacity: 1,
+                    duration: 0.3,
+                    ease: 'power3.out',
+                    overwrite: 'auto',
+                });
+            }
+        };
+
+        moveIndicator(activeLink, true);
+
+        navLinks.forEach((link) => {
+            const onEnter = () => moveIndicator(link, false);
+            const onFocus = () => moveIndicator(link, false);
+            link.addEventListener('mouseenter', onEnter);
+            link.addEventListener('focus', onFocus);
+            cleanups.push(() => {
+                link.removeEventListener('mouseenter', onEnter);
+                link.removeEventListener('focus', onFocus);
+            });
+        });
+
+        const onNavLeave = () => moveIndicator(activeLink, false);
+        const onNavFocusOut = (e) => {
+            if (!navContainer.contains(e.relatedTarget)) {
+                moveIndicator(activeLink, false);
+            }
+        };
+        const onResize = () => moveIndicator(activeLink, true);
+
+        navContainer.addEventListener('mouseleave', onNavLeave);
+        navContainer.addEventListener('focusout', onNavFocusOut);
+        window.addEventListener('resize', onResize, { passive: true });
+        cleanups.push(() => {
+            navContainer.removeEventListener('mouseleave', onNavLeave);
+            navContainer.removeEventListener('focusout', onNavFocusOut);
+            window.removeEventListener('resize', onResize);
+        });
+    }
+
+    // 3. Cart badge pulse sekali saat jumlah item keranjang bertambah
+    const countNode = header.querySelector('[data-cart-count]');
+    const cartBadge = header.querySelector('[data-cart-badge]');
+    const pulseCartBadge = () => {
+        if (!cartBadge || prefersReducedMotion()) return;
+        gsap.fromTo(
+            cartBadge,
+            { scale: 1 },
+            { scale: 1.38, duration: 0.22, ease: 'power2.out', yoyo: true, repeat: 1, clearProps: 'transform', overwrite: 'auto' }
+        );
+    };
+    if (countNode) {
+        const currentCount = parseInt(countNode.dataset.cartCount || '0', 10);
+        try {
+            const prevRaw = sessionStorage.getItem('kopdes_cart_count');
+            const prevCount = prevRaw !== null ? parseInt(prevRaw, 10) : currentCount;
+            if (currentCount > prevCount && cartBadge) {
+                pulseCartBadge();
+            }
+            sessionStorage.setItem('kopdes_cart_count', String(currentCount));
+        } catch {
+            // Abaikan bila sessionStorage tidak tersedia
+        }
+    }
+    window.addEventListener('cart-updated', pulseCartBadge);
+    cleanups.push(() => window.removeEventListener('cart-updated', pulseCartBadge));
+
+    // 4. Mobile floating panel: buka/tutup via tombol, klik di luar, atau tombol Esc
     const toggle = document.getElementById('he-menu-toggle');
     const drawer = document.getElementById('he-mobile-drawer');
     const iconMenu = document.getElementById('he-icon-menu');
     const iconClose = document.getElementById('he-icon-close');
-    if (toggle && drawer && !toggle.dataset.bound) {
-        toggle.dataset.bound = '1';
-        toggle.addEventListener('click', () => {
-            const isHidden = drawer.classList.toggle('hidden');
-            toggle.setAttribute('aria-expanded', String(!isHidden));
-            iconMenu?.classList.toggle('hidden', !isHidden);
-            iconClose?.classList.toggle('hidden', isHidden);
+
+    if (toggle && drawer) {
+        let isOpen = false;
+
+        const openMenu = () => {
+            if (isOpen) return;
+            isOpen = true;
+            drawer.classList.remove('hidden');
+            toggle.setAttribute('aria-expanded', 'true');
+            toggle.setAttribute('aria-label', 'Tutup menu navigasi');
+            iconMenu?.classList.add('hidden');
+            iconClose?.classList.remove('hidden');
+
+            if (!prefersReducedMotion()) {
+                gsap.fromTo(
+                    drawer,
+                    { y: -10, opacity: 0 },
+                    { y: 0, opacity: 1, duration: 0.26, ease: 'power3.out', clearProps: 'transform,opacity' }
+                );
+            }
+        };
+
+        const closeMenu = (returnFocus = false) => {
+            if (!isOpen) return;
+            isOpen = false;
+            toggle.setAttribute('aria-expanded', 'false');
+            toggle.setAttribute('aria-label', 'Buka menu navigasi');
+            iconMenu?.classList.remove('hidden');
+            iconClose?.classList.add('hidden');
+
+            if (prefersReducedMotion()) {
+                drawer.classList.add('hidden');
+            } else {
+                gsap.to(drawer, {
+                    y: -8,
+                    opacity: 0,
+                    duration: 0.18,
+                    ease: 'power2.in',
+                    onComplete: () => {
+                        if (!isOpen) {
+                            drawer.classList.add('hidden');
+                            gsap.set(drawer, { clearProps: 'transform,opacity' });
+                        }
+                    },
+                });
+            }
+
+            if (returnFocus) {
+                toggle.focus();
+            }
+        };
+
+        const onToggleClick = (e) => {
+            e.stopPropagation();
+            if (isOpen) closeMenu(false);
+            else openMenu();
+        };
+
+        const onDocClick = (e) => {
+            if (isOpen && !header.contains(e.target)) {
+                closeMenu(false);
+            }
+        };
+
+        const onKeyDown = (e) => {
+            if (e.key === 'Escape' && isOpen) {
+                closeMenu(true);
+            }
+        };
+
+        toggle.addEventListener('click', onToggleClick);
+        document.addEventListener('click', onDocClick);
+        document.addEventListener('keydown', onKeyDown);
+        cleanups.push(() => {
+            toggle.removeEventListener('click', onToggleClick);
+            document.removeEventListener('click', onDocClick);
+            document.removeEventListener('keydown', onKeyDown);
         });
     }
+
+    cleanupNavbar = () => cleanups.forEach((fn) => fn());
 }
 
 function setCountdownDigit(el, value, animate) {
@@ -225,9 +398,23 @@ function initHeritageMotion() {
         // Reduced motion: pastikan semua elemen tampil instan tanpa animasi
         mm.add('(prefers-reduced-motion: reduce)', () => {
             gsap.set(
-                '#he-navbar, [data-hero-eyebrow], [data-hero-line], [data-hero-copy], [data-hero-cta], [data-hero-arch], [data-hero-float], [data-service-item], [data-product-card]',
+                '#he-navbar, [data-nav-pill], [data-hero-eyebrow], [data-hero-line], [data-hero-copy], [data-hero-cta], [data-hero-arch], [data-hero-float], [data-service-item], [data-product-card]',
                 { clearProps: 'transform,opacity' }
             );
+        });
+
+        // Floating pill entrance (semua ukuran layar saat reduced motion tidak aktif, 0.6s)
+        mm.add('(prefers-reduced-motion: no-preference)', () => {
+            const navPill = document.querySelector('[data-nav-pill]');
+            if (navPill) {
+                gsap.from(navPill, {
+                    y: -22,
+                    opacity: 0,
+                    duration: 0.6,
+                    ease: 'power3.out',
+                    clearProps: 'transform,opacity',
+                });
+            }
         });
 
         // Desktop: sequence hero (<1.6s), parallax <=40px, strip layanan, stagger kartu produk, cursor tilt kategori
@@ -240,8 +427,7 @@ function initHeritageMotion() {
                     defaults: { ease: 'power3.out', clearProps: 'transform,opacity' },
                 });
 
-                tl.from('#he-navbar', { opacity: 0.01, y: -6, duration: 0.42 }, 0)
-                    .from('[data-hero-line]', { yPercent: 100, opacity: 0, duration: 0.56, stagger: 0.08 }, 0.08)
+                tl.from('[data-hero-line]', { yPercent: 100, opacity: 0, duration: 0.56, stagger: 0.08 }, 0.08)
                     .from('[data-hero-copy]', { y: 12, opacity: 0, duration: 0.48 }, 0.28)
                     .from('[data-hero-cta]', { y: 10, opacity: 0, duration: 0.44 }, 0.36)
                     .from('[data-hero-float]', { y: 18, opacity: 0, duration: 0.58, stagger: 0.08, ease: 'power3.out' }, 0.24);
@@ -438,5 +624,6 @@ window.addEventListener('beforeunload', () => {
     ctx?.revert();
     cleanupHeroBg?.();
     cleanupSpotlight?.();
+    cleanupNavbar?.();
     if (countdownTimer) clearInterval(countdownTimer);
 });
