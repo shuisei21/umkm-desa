@@ -19,9 +19,9 @@ Route::get('/', HomePage::class)->name('home');
 Route::get('/katalog', ProductCatalog::class)->name('catalog');
 Route::get('/produk/{slug}', ProductDetail::class)->name('products.show');
 Route::get('/toko/{slug}', ShopProfile::class)->name('shops.show');
-Route::get('/keranjang', CartPage::class)->name('cart');
 
 Route::middleware(['auth', 'not_locked'])->group(function () {
+    Route::get('/keranjang', CartPage::class)->name('cart');
     Route::get('/checkout/{shop}', CheckoutPage::class)->name('checkout.show');
     Route::get('/pesanan-saya', OrderList::class)->name('orders.index');
     Route::get('/pesanan/{orderNumber}', OrderDetail::class)->name('orders.show');

@@ -7,6 +7,7 @@ use App\Models\Product;
 use App\Models\SeasonalCollection;
 use App\Models\Shop;
 use App\Services\CartService;
+use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 
@@ -16,6 +17,15 @@ class HomePage extends Component
     public function addToCart(int $productId, CartService $cartService): void
     {
         $product = Product::published()->find($productId);
+
+        if (! Auth::check()) {
+            redirect()->setIntendedUrl($product ? route('products.show', $product->slug) : route('home'));
+            session()->flash('info', 'Silakan masuk terlebih dahulu untuk membeli produk.');
+            $this->redirectRoute('login');
+
+            return;
+        }
+
         if (! $product || $product->stock < 1) {
             session()->flash('error', 'Maaf, stok produk sedang habis.');
 

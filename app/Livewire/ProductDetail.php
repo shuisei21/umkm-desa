@@ -4,6 +4,7 @@ namespace App\Livewire;
 
 use App\Models\Product;
 use App\Services\CartService;
+use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 
 class ProductDetail extends Component
@@ -46,6 +47,14 @@ class ProductDetail extends Component
 
     public function addToCart(CartService $cartService): void
     {
+        if (! Auth::check()) {
+            redirect()->setIntendedUrl(route('products.show', $this->product->slug));
+            session()->flash('info', 'Silakan masuk terlebih dahulu untuk membeli produk.');
+            $this->redirectRoute('login');
+
+            return;
+        }
+
         if ($this->product->stock < 1) {
             session()->flash('error', 'Maaf, stok produk sedang habis.');
 

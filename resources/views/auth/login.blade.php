@@ -49,6 +49,12 @@
                     </p>
                 </div>
 
+                @if (session('info'))
+                    <div class="mb-6 rounded-[10px] he-badge-menunggu px-4 py-3 text-sm font-medium w-full" role="status">
+                        {{ session('info') }}
+                    </div>
+                @endif
+
                 @if ($errors->any())
                     <div class="mb-6 rounded-[10px] he-badge-gagal px-4 py-3 text-sm font-medium w-full" role="alert">
                         {{ $errors->first() }}
