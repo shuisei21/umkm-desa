@@ -10,22 +10,15 @@
 
             @forelse($lockedUsers as $locked)
                 <div class="kopdes-locked-row">
-                    <div style="display: flex; align-items: center; gap: 12px;">
-                        @if($locked->avatar_url)
-                            <img src="{{ $locked->avatar_url }}" alt="{{ $locked->name }}" class="kopdes-avatar-sm">
-                        @else
-                            <span class="kopdes-avatar-sm kopdes-avatar-initials">{{ $locked->initials }}</span>
-                        @endif
-                        <div>
-                            <p class="kopdes-list-title kopdes-locked-name">
-                                {{ $locked->name }}
-                                <span class="kopdes-locked-email">({{ $locked->email }})</span>
-                            </p>
-                            <p class="kopdes-list-meta kopdes-locked-meta">
-                                Gagal login: {{ $locked->failed_login_count }}x —
-                                Terkunci sejak: {{ $locked->locked_at?->translatedFormat('d M Y, H:i') ?? '-' }}
-                            </p>
-                        </div>
+                    <div>
+                        <p class="kopdes-list-title kopdes-locked-name">
+                            {{ $locked->name }}
+                            <span class="kopdes-locked-email">({{ $locked->email }})</span>
+                        </p>
+                        <p class="kopdes-list-meta kopdes-locked-meta">
+                            Gagal login: {{ $locked->failed_login_count }}x —
+                            Terkunci sejak: {{ $locked->locked_at?->translatedFormat('d M Y, H:i') ?? '-' }}
+                        </p>
                     </div>
 
                     <div class="kopdes-locked-actions">

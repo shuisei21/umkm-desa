@@ -19,12 +19,8 @@ class AdminWelcomeBanner extends Widget
 
     protected function getViewData(): array
     {
-        $user = Auth::user();
-
         return [
-            'adminName' => $user?->name ?? 'Admin Desa',
-            'avatarUrl' => $user?->avatar_url,
-            'initials' => $user?->initials ?? 'AD',
+            'adminName' => Auth::user()?->name ?? 'Admin Desa',
             'todayLabel' => now()->locale('id')->translatedFormat('l, d F Y'),
             'createProductUrl' => ProductResource::getUrl('create'),
             'shopsUrl' => ShopResource::getUrl('index'),

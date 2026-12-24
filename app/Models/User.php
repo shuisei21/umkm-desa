@@ -4,17 +4,15 @@ namespace App\Models;
 
 use Database\Factories\UserFactory;
 use Filament\Models\Contracts\FilamentUser;
-use Filament\Models\Contracts\HasAvatar;
 use Filament\Panel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use Illuminate\Support\Facades\Storage;
 use Spatie\Permission\Traits\HasRoles;
 
-class User extends Authenticatable implements FilamentUser, HasAvatar
+class User extends Authenticatable implements FilamentUser
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, HasRoles, Notifiable;
@@ -24,7 +22,6 @@ class User extends Authenticatable implements FilamentUser, HasAvatar
         'email',
         'phone',
         'address',
-        'avatar_path',
         'password',
         'failed_login_count',
         'is_locked',
@@ -88,40 +85,5 @@ class User extends Authenticatable implements FilamentUser, HasAvatar
     public function scopeLocked($query)
     {
         return $query->where('is_locked', true);
-    }
-
-    public static function avatarDisk(): string
-    {
-        return (string) config('filesystems.avatar_disk', 'public');
-    }
-
-    public function getAvatarUrlAttribute(): ?string
-    {
-        if (blank($this->avatar_path)) {
-            return null;
-        }
-
-        if (str_starts_with($this->avatar_path, 'http://') || str_starts_with($this->avatar_path, 'https://')) {
-            return $this->avatar_path;
-        }
-
-        return Storage::disk(self::avatarDisk())->url($this->avatar_path);
-    }
-
-    public function getFilamentAvatarUrl(): ?string
-    {
-        return $this->avatar_url;
-    }
-
-    public function getInitialsAttribute(): string
-    {
-        $words = preg_split('/\s+/', trim((string) $this->name)) ?: [];
-        $initials = collect($words)
-            ->filter()
-            ->take(2)
-            ->map(fn (string $word) => mb_strtoupper(mb_substr($word, 0, 1)))
-            ->implode('');
-
-        return $initials !== '' ? $initials : 'U';
     }
 }

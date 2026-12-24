@@ -58,8 +58,6 @@ class SellerWelcomeBanner extends Widget
 
         return [
             'sellerName' => $user?->name ?? 'Penjual UMKM',
-            'avatarUrl' => $user?->avatar_url,
-            'initials' => $user?->initials ?? 'PU',
             'shopName' => $shop?->name ?? 'Toko UMKM Anda',
             'villageName' => $shop?->village_name,
             'todayLabel' => now()->locale('id')->translatedFormat('l, d F Y'),
