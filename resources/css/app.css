@@ -1,5 +1,5 @@
-/* hallmark: v2.0.0 | theme: kopdes-emerald-gold (redesign) | genre: editorial | job: buy | signature: dark-botanical-tokens-and-arch-spotlight */
-/* critique: 60% #0F2A24 ground, 30% #173B32 surface + #F2EEE3 ink, 10% #D8C28A accent, single token source of truth, zero hardcoded colors */
+/* hallmark: v2.0.0 | theme: kopdes-forest-cream (redesign) | genre: editorial | job: buy | signature: warm-cream-ground-and-forest-hero */
+/* critique: #132219 only for hero/navbar/footer/sidebar, #F5EEDF page ground, #FBF7EF cards/forms/tables, #1C1A15 prices on cream, #D9A441 gold CTAs with #132219 text */
 @import 'tailwindcss';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
@@ -10,44 +10,53 @@
     --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
 
-    --color-latar: #0F2A24;
-    --color-permukaan: #173B32;
-    --color-permukaan-tinggi: #1E493E;
-    --color-teks: #F2EEE3;
-    --color-aksen: #D8C28A;
-    --color-aksen-hover: #C6AE72;
-    --color-redup: #8FA39B;
+    --color-hijau: #132219;
+    --color-hijau-lunak: #1C3325;
+    --color-krem: #F5EEDF;
+    --color-permukaan: #FBF7EF;
+    --color-emas: #D9A441;
+    --color-emas-hover: #C5912F;
+    --color-terakota: #A84B2F;
+    --color-teks: #1C1A15;
+    --color-teks-terang: #F5EEDF;
+    --color-redup: #66614F;
 }
 
 :root {
-    /* Palet utama KOPDES (60% latar, 30% permukaan & teks, 10% aksen) */
-    --latar: #0F2A24;
-    --permukaan: #173B32;
-    --permukaan-tinggi: #1E493E;
-    --teks: #F2EEE3;
-    --aksen: #D8C28A;
-    --aksen-hover: #C6AE72;
-    --redup: #8FA39B;
+    /* Palet resmi KOPDES (Forest Cream Hangat) */
+    --hijau: #132219;
+    --hijau-lunak: #1C3325;
+    --krem: #F5EEDF;
+    --permukaan: #FBF7EF;
+    --emas: #D9A441;
+    --emas-hover: #C5912F;
+    --terakota: #A84B2F;
+    --teks: #1C1A15;
+    --teks-terang: #F5EEDF;
+    --redup: #66614F;
 
-    /* Garis & bayangan turunan palet */
-    --garis: rgba(242, 238, 227, 0.13);
-    --garis-kuat: rgba(242, 238, 227, 0.25);
-    --garis-aksen: rgba(216, 194, 138, 0.55);
-    --bayangan-kartu: 0 2px 8px rgba(6, 18, 15, 0.24), 0 18px 40px -22px rgba(4, 12, 10, 0.62);
-    --bayangan-angkat: 0 6px 16px rgba(6, 18, 15, 0.34), 0 24px 48px -18px rgba(4, 12, 10, 0.72);
+    /* Warna pendukung turunan palet (termasuk Three.js kontur) */
+    --teks-terang-redup: rgba(245, 238, 223, 0.76);
+    --kontur-hijau: #6EA875;
+    --garis: rgba(28, 26, 21, 0.12);
+    --garis-kuat: rgba(28, 26, 21, 0.24);
+    --garis-terang: rgba(245, 238, 223, 0.15);
+    --garis-emas: rgba(217, 164, 65, 0.58);
+    --bayangan-kartu: 0 2px 6px rgba(28, 26, 21, 0.04), 0 18px 36px -22px rgba(28, 26, 21, 0.16);
+    --bayangan-angkat: 0 6px 14px rgba(28, 26, 21, 0.07), 0 22px 44px -18px rgba(28, 26, 21, 0.22);
 
-    /* Status semantik selaras palet gelap (kontras >= AA) */
-    --status-sukses-bg: rgba(116, 190, 142, 0.16);
-    --status-sukses-teks: #A8DFBA;
-    --status-sukses-garis: rgba(168, 223, 186, 0.34);
+    /* Status semantik selaras palet krem */
+    --status-sukses-bg: rgba(31, 92, 54, 0.11);
+    --status-sukses-teks: #1B4F2E;
+    --status-sukses-garis: rgba(31, 92, 54, 0.28);
 
-    --status-tunggu-bg: rgba(216, 194, 138, 0.16);
-    --status-tunggu-teks: #EAD9AB;
-    --status-tunggu-garis: rgba(216, 194, 138, 0.38);
+    --status-tunggu-bg: rgba(168, 75, 47, 0.11);
+    --status-tunggu-teks: #8A3921;
+    --status-tunggu-garis: rgba(168, 75, 47, 0.3);
 
-    --status-gagal-bg: rgba(214, 114, 96, 0.18);
-    --status-gagal-teks: #F2ACA0;
-    --status-gagal-garis: rgba(242, 172, 160, 0.38);
+    --status-gagal-bg: rgba(168, 75, 47, 0.14);
+    --status-gagal-teks: #7D2E18;
+    --status-gagal-garis: rgba(168, 75, 47, 0.38);
 
     --radius-kartu: 14px;
     --radius-tombol: 10px;
@@ -56,14 +65,14 @@
 @layer base {
     html {
         scroll-behavior: smooth;
-        background-color: var(--latar);
+        background-color: var(--krem);
         color: var(--teks);
         font-family: var(--font-sans);
         overflow-x: clip;
     }
 
     body {
-        background-color: var(--latar);
+        background-color: var(--krem);
         color: var(--teks);
         font-size: 1rem;
         line-height: 1.55;
@@ -81,7 +90,7 @@
     }
 
     :focus-visible {
-        outline: 2px solid var(--aksen);
+        outline: 2px solid var(--emas);
         outline-offset: 2px;
     }
 }
@@ -95,7 +104,7 @@
     border-radius: 9999px 9999px 0 0;
 }
 
-/* ===== Kartu bersama ===== */
+/* ===== Kartu bersama (di atas krem -> permukaan #FBF7EF) ===== */
 .he-card {
     background-color: var(--permukaan);
     color: var(--teks);
@@ -115,7 +124,7 @@
     min-height: 44px;
     border-radius: var(--radius-tombol);
     border: 1px solid var(--garis-kuat);
-    background-color: var(--latar);
+    background-color: var(--krem);
     color: var(--teks);
     padding: 0.625rem 0.9rem;
     font-size: 0.9375rem;
@@ -127,7 +136,7 @@
 }
 .he-input:focus {
     outline: none;
-    border-color: var(--aksen);
+    border-color: var(--hijau);
     background-color: var(--permukaan);
 }
 
@@ -151,7 +160,7 @@
     font-weight: 600;
     font-size: 0.875rem;
     color: var(--redup);
-    background-color: var(--latar);
+    background-color: var(--krem);
     border-bottom: 1px solid var(--garis);
 }
 .he-table tbody td {
@@ -159,7 +168,7 @@
     border-bottom: 1px solid var(--garis);
 }
 .he-table tbody tr:nth-child(even) {
-    background-color: rgba(15, 42, 36, 0.35);
+    background-color: rgba(245, 238, 223, 0.45);
 }
 .he-table tbody tr:last-child td {
     border-bottom: 0;
@@ -209,39 +218,46 @@
     opacity: 0.5;
     cursor: not-allowed;
 }
-.he-btn-primary,
-.he-btn-forest {
-    background-color: var(--aksen);
-    color: var(--latar);
-    border: 1px solid var(--aksen);
+.he-btn-primary {
+    background-color: var(--emas);
+    color: var(--hijau);
+    border: 1px solid var(--emas);
 }
-.he-btn-primary:hover,
-.he-btn-forest:hover {
-    background-color: var(--aksen-hover);
-    border-color: var(--aksen-hover);
+.he-btn-primary:hover {
+    background-color: var(--emas-hover);
+    border-color: var(--emas-hover);
 }
+.he-btn-forest,
 .he-btn-secondary {
-    background-color: var(--permukaan-tinggi);
-    color: var(--teks);
-    border: 1px solid var(--garis-kuat);
+    background-color: var(--hijau);
+    color: var(--teks-terang);
+    border: 1px solid var(--hijau);
 }
+.he-btn-forest:hover,
 .he-btn-secondary:hover {
-    border-color: var(--aksen);
-    color: var(--aksen);
+    background-color: var(--hijau-lunak);
+    border-color: var(--hijau-lunak);
 }
 .he-btn-outline,
-.he-btn-outline-light,
 .he-btn-outline-dark {
     background-color: transparent;
     color: var(--teks);
     border: 1px solid var(--garis-kuat);
 }
 .he-btn-outline:hover,
-.he-btn-outline-light:hover,
 .he-btn-outline-dark:hover {
-    border-color: var(--aksen);
-    color: var(--aksen);
-    background-color: rgba(216, 194, 138, 0.08);
+    border-color: var(--hijau);
+    color: var(--hijau);
+    background-color: rgba(19, 34, 25, 0.05);
+}
+.he-btn-outline-light {
+    background-color: transparent;
+    color: var(--teks-terang);
+    border: 1px solid rgba(245, 238, 223, 0.35);
+}
+.he-btn-outline-light:hover {
+    border-color: var(--emas);
+    color: var(--emas);
 }
 
 /* ===== Badge bersama (status + netral) ===== */
@@ -256,14 +272,19 @@
     line-height: 1.2;
 }
 .he-badge-netral {
-    background-color: rgba(15, 42, 36, 0.88);
+    background-color: var(--permukaan);
     color: var(--teks);
-    border: 1px solid var(--garis-kuat);
+    border: 1px solid var(--garis);
 }
 .he-badge-aksen {
-    background-color: var(--aksen);
-    color: var(--latar);
-    border: 1px solid var(--aksen);
+    background-color: var(--emas);
+    color: var(--hijau);
+    border: 1px solid var(--emas);
+}
+.he-badge-terakota {
+    background-color: var(--terakota);
+    color: var(--teks-terang);
+    border: 1px solid var(--terakota);
 }
 .he-badge-sukses {
     background-color: var(--status-sukses-bg);
@@ -286,26 +307,26 @@
 .he-no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 [x-cloak] { display: none !important; }
 
-/* ===== Navbar ===== */
+/* ===== Navbar (selalu hijau tua --hijau #132219 dengan teks terang) ===== */
 .he-nav {
     background-color: transparent;
     border-bottom: 1px solid transparent;
-    color: var(--teks);
+    color: var(--teks-terang);
     transition: background-color 0.25s ease, border-color 0.25s ease, backdrop-filter 0.25s ease;
 }
 .he-nav .he-nav-cta {
-    background-color: var(--aksen);
-    color: var(--latar);
+    background-color: var(--emas);
+    color: var(--hijau);
 }
 .he-nav .he-nav-cta:hover {
-    background-color: var(--aksen-hover);
+    background-color: var(--emas-hover);
 }
 .he-nav.he-nav-scrolled {
-    background-color: rgba(23, 59, 50, 0.94);
+    background-color: rgba(19, 34, 25, 0.96);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--garis);
-    color: var(--teks);
+    border-bottom: 1px solid var(--garis-terang);
+    color: var(--teks-terang);
 }
 
 /* ===== Status alerts ===== */

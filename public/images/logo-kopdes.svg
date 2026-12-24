@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Logo KOPDES Merah Putih">
   <defs>
     <linearGradient id="kopdes-gold" x1="12" y1="8" x2="52" y2="58" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#E7D6A7"/>
-      <stop offset="52%" stop-color="#D8C28A"/>
-      <stop offset="100%" stop-color="#B89F63"/>
+      <stop offset="0%" stop-color="#F0CA72"/>
+      <stop offset="52%" stop-color="#D9A441"/>
+      <stop offset="100%" stop-color="#B98427"/>
     </linearGradient>
     <linearGradient id="kopdes-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#173B32"/>
-      <stop offset="100%" stop-color="#0F2A24"/>
+      <stop offset="0%" stop-color="#1C3325"/>
+      <stop offset="100%" stop-color="#132219"/>
     </linearGradient>
   </defs>
 
@@ -17,8 +17,8 @@
   <path d="M14.5 28.5C14.5 17.6 22.3 9.5 32 9.5C41.7 9.5 49.5 17.6 49.5 28.5V50C49.5 52.209 47.709 54 45.5 54H18.5C16.291 54 14.5 52.209 14.5 50V28.5Z"
         stroke="url(#kopdes-gold)" stroke-width="0.7" stroke-opacity="0.45"/>
 
-  <rect x="27" y="13.5" width="10" height="2" rx="1" fill="#C96452"/>
-  <rect x="27" y="15.5" width="10" height="1.8" rx="0.9" fill="#F2EEE3"/>
+  <rect x="27" y="13.5" width="10" height="2" rx="1" fill="#A84B2F"/>
+  <rect x="27" y="15.5" width="10" height="1.8" rx="0.9" fill="#F5EEDF"/>
 
   <circle cx="32" cy="22.8" r="2.6" fill="url(#kopdes-gold)"/>
 
@@ -28,15 +28,15 @@
         stroke="url(#kopdes-gold)" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.75"/>
 
   <path d="M25.5 36V44.5M32 36V44.5M38.5 36V44.5"
-        stroke="#F2EEE3" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.92"/>
+        stroke="#F5EEDF" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.92"/>
   <path d="M22.5 45H41.5"
         stroke="url(#kopdes-gold)" stroke-width="1.5" stroke-linecap="round"/>
 
   <path d="M22 49.5C18.5 47.8 17 44.2 17.4 40" stroke="url(#kopdes-gold)" stroke-width="1" stroke-linecap="round" stroke-opacity="0.72"/>
   <path d="M42 49.5C45.5 47.8 47 44.2 46.6 40" stroke="url(#kopdes-gold)" stroke-width="1" stroke-linecap="round" stroke-opacity="0.72"/>
-  <circle cx="17.6" cy="43.8" r="1" fill="#D8C28A" opacity="0.85"/>
-  <circle cx="46.4" cy="43.8" r="1" fill="#D8C28A" opacity="0.85"/>
-  <circle cx="19.1" cy="47.1" r="1" fill="#D8C28A" opacity="0.85"/>
-  <circle cx="44.9" cy="47.1" r="1" fill="#D8C28A" opacity="0.85"/>
+  <circle cx="17.6" cy="43.8" r="1" fill="#D9A441" opacity="0.85"/>
+  <circle cx="46.4" cy="43.8" r="1" fill="#D9A441" opacity="0.85"/>
+  <circle cx="19.1" cy="47.1" r="1" fill="#D9A441" opacity="0.85"/>
+  <circle cx="44.9" cy="47.1" r="1" fill="#D9A441" opacity="0.85"/>
   <circle cx="32" cy="49.5" r="1.3" fill="url(#kopdes-gold)"/>
 </svg>

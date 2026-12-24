@@ -19,7 +19,7 @@
 
     @if($linkHref)
         <a href="{{ $linkHref }}"
-           class="he-underline-link text-sm font-semibold text-aksen self-start sm:self-end shrink-0 min-h-[44px]">
+           class="he-underline-link text-sm font-semibold text-hijau self-start sm:self-end shrink-0 min-h-[44px]">
             {{ $linkLabel }}
         </a>
     @endif

@@ -4,7 +4,7 @@
 ])
 
 <article data-product-card class="he-card group overflow-hidden flex flex-col min-w-0">
-    <a href="{{ route('products.show', $product->slug) }}" class="relative block aspect-[4/5] bg-latar overflow-hidden">
+    <a href="{{ route('products.show', $product->slug) }}" class="relative block aspect-[4/5] bg-krem overflow-hidden">
         <img
             src="{{ $product->primary_image_url }}"
             alt="{{ $product->name }}"
@@ -15,11 +15,11 @@
 
         <div class="absolute top-2.5 left-2.5 pointer-events-none">
             @if($product->is_made_to_order)
-                <x-ui.badge tone="tunggu" class="bg-latar/90">
+                <x-ui.badge tone="terakota">
                     Pesan dulu ({{ $product->production_days ?? 2 }} hari)
                 </x-ui.badge>
             @else
-                <x-ui.badge tone="netral">
+                <x-ui.badge tone="netral" class="bg-permukaan/95">
                     Siap kirim
                 </x-ui.badge>
             @endif
@@ -31,12 +31,13 @@
             {{ $product->shop?->name }}
         </p>
 
-        <a href="{{ route('products.show', $product->slug) }}" class="font-display text-[15px] sm:text-base font-medium leading-snug text-teks hover:text-aksen transition-colors">
+        <a href="{{ route('products.show', $product->slug) }}" class="font-display text-[15px] sm:text-base font-medium leading-snug text-teks hover:text-terakota transition-colors">
             {{ $product->name }}
         </a>
 
+        {{-- Harga di atas krem/permukaan memakai --teks (#1C1A15) agar sangat terbaca --}}
         <div class="mt-auto pt-2 flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 border-t border-[var(--garis)]">
-            <p class="he-tabular text-sm sm:text-base font-semibold text-aksen whitespace-nowrap">
+            <p class="he-tabular text-sm sm:text-base font-semibold text-teks whitespace-nowrap">
                 Rp {{ number_format($product->price, 0, ',', '.') }}
             </p>
             <p class="text-xs text-redup whitespace-nowrap">

@@ -5,9 +5,10 @@
 @php
     $classes = match ($tone) {
         'sukses', 'leaf', 'success' => 'he-badge-sukses',
-        'tunggu', 'warning', 'terracotta' => 'he-badge-tunggu',
+        'tunggu', 'warning' => 'he-badge-tunggu',
+        'terakota', 'terracotta', 'promo' => 'he-badge-terakota',
         'gagal', 'danger' => 'he-badge-gagal',
-        'aksen', 'turmeric', 'forest' => 'he-badge-aksen',
+        'aksen', 'emas', 'turmeric', 'forest' => 'he-badge-aksen',
         default => 'he-badge-netral',
     };
 @endphp

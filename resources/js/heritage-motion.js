@@ -43,9 +43,9 @@ function initHeroSpotlight() {
             dot.setAttribute('aria-pressed', active ? 'true' : 'false');
             const pill = dot.querySelector('[data-dot-pill]');
             if (pill) {
-                pill.classList.toggle('bg-aksen', active);
+                pill.classList.toggle('bg-emas', active);
                 pill.classList.toggle('opacity-100', active);
-                pill.classList.toggle('bg-teks', !active);
+                pill.classList.toggle('bg-teks-terang', !active);
                 pill.classList.toggle('opacity-35', !active);
             }
         });

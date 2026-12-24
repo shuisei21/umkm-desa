@@ -91,9 +91,9 @@ export function mountHeroTerraceBg(container) {
     );
     if (!hasWebGL) return () => {};
 
-    const tokenAksen = readCssToken('--aksen', '#D8C28A');
-    const tokenRedup = readCssToken('--redup', '#8FA39B');
-    const tokenTeks = readCssToken('--teks', '#F2EEE3');
+    const tokenAksen = readCssToken('--emas', '#D9A441');
+    const tokenRedup = readCssToken('--kontur-hijau', '#6EA875');
+    const tokenTeks = readCssToken('--teks-terang', '#F5EEDF');
 
     const isMobile = window.innerWidth < 768;
     const width = container.clientWidth || window.innerWidth;

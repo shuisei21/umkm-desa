@@ -2,6 +2,7 @@
     'size' => 'md',
     'showSub' => true,
     'sub' => 'Pasar UMKM Desa',
+    'dark' => true,
 ])
 
 @php
@@ -15,6 +16,8 @@
         'lg' => 'text-lg sm:text-xl',
         default => 'text-base sm:text-lg',
     };
+    $titleColor = $dark ? 'text-teks-terang' : 'text-teks';
+    $subColor = $dark ? 'text-[var(--teks-terang-redup)]' : 'text-redup';
 @endphp
 
 <span {{ $attributes->merge(['class' => 'inline-flex items-center gap-2.5 sm:gap-3 shrink-0']) }}>
@@ -24,11 +27,11 @@
         class="{{ $emblemSize }} shrink-0 rounded-[8px]"
     >
     <span class="flex flex-col leading-tight">
-        <span class="font-display {{ $titleSize }} font-medium text-teks whitespace-nowrap">
+        <span class="font-display {{ $titleSize }} font-medium {{ $titleColor }} whitespace-nowrap">
             KOPDES
         </span>
         @if($showSub)
-            <span class="text-xs text-redup whitespace-nowrap">
+            <span class="text-xs {{ $subColor }} whitespace-nowrap">
                 {{ $sub }}
             </span>
         @endif
