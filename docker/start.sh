@@ -7,6 +7,11 @@ PORT="${PORT:-8080}"
 sed -i "s/Listen 80/Listen ${PORT}/g" /etc/apache2/ports.conf
 sed -i "s/<VirtualHost \*:80>/<VirtualHost *:${PORT}>/g" /etc/apache2/sites-available/000-default.conf
 
+# Ensure upload directories (including mounted Railway Volume) exist and are writable by www-data
+mkdir -p storage/app/public/products storage/app/public/payment-proofs storage/app/public/qris storage/app/public/production storage/app/private/livewire-tmp
+chown -R www-data:www-data storage/app/public storage/app/private/livewire-tmp || true
+chmod -R 775 storage/app/public storage/app/private/livewire-tmp || true
+
 # Ensure public/storage symlink and Filament assets
 php artisan storage:link --force || true
 php artisan filament:assets || true

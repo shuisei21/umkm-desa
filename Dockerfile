@@ -24,6 +24,13 @@ RUN apt-get update && apt-get install -y \
 # Enable Apache mod_rewrite, ensure only mpm_prefork is loaded (prevents AH00534), and point DocumentRoot to /public
 RUN a2dismod mpm_event mpm_worker || true \
     && a2enmod mpm_prefork rewrite
+
+# Raise PHP upload limits so phone camera photos (3-8 MB) upload cleanly before WebP compression
+RUN { \
+        echo "upload_max_filesize = 10M"; \
+        echo "post_max_size = 12M"; \
+        echo "memory_limit = 256M"; \
+    } > /usr/local/etc/php/conf.d/uploads.ini
 ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
 RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-available/*.conf \
     && sed -ri -e 's!/var/www/!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/apache2.conf /etc/apache2/conf-available/*.conf \
