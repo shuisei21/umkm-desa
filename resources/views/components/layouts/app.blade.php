@@ -63,6 +63,12 @@
                            class="relative z-10 inline-flex items-center min-h-[38px] px-4 rounded-full transition-colors duration-[var(--dur-fast)] {{ request()->routeIs('orders.*') ? 'text-emas font-semibold' : 'text-teks-terang hover:text-emas' }}">
                             Pesanan Saya
                         </a>
+                        <a href="{{ route('account.settings') }}"
+                           data-nav-link
+                           data-nav-active="{{ request()->routeIs('account.settings') ? '1' : '0' }}"
+                           class="relative z-10 inline-flex items-center min-h-[38px] px-4 rounded-full transition-colors duration-[var(--dur-fast)] {{ request()->routeIs('account.settings') ? 'text-emas font-semibold' : 'text-teks-terang hover:text-emas' }}">
+                            Akun Saya
+                        </a>
                     @endauth
                 </nav>
 
@@ -149,6 +155,7 @@
             <a href="{{ route('catalog') }}" class="flex items-center min-h-[44px] text-sm font-medium border-b border-[var(--garis-terang)] {{ request()->routeIs('catalog', 'products.*') ? 'text-emas font-semibold' : 'text-teks-terang' }}">Katalog Produk</a>
             @auth
                 <a href="{{ route('orders.index') }}" class="flex items-center min-h-[44px] text-sm font-medium border-b border-[var(--garis-terang)] {{ request()->routeIs('orders.*') ? 'text-emas font-semibold' : 'text-teks-terang' }}">Pesanan Saya</a>
+                <a href="{{ route('account.settings') }}" class="flex items-center min-h-[44px] text-sm font-medium border-b border-[var(--garis-terang)] {{ request()->routeIs('account.settings') ? 'text-emas font-semibold' : 'text-teks-terang' }}">Akun &amp; Alamat Saya</a>
                 <a href="{{ route('notifications.index') }}" class="flex items-center justify-between min-h-[44px] text-sm font-medium border-b border-[var(--garis-terang)] {{ request()->routeIs('notifications.*') ? 'text-emas font-semibold' : 'text-teks-terang' }}">
                     <span>Notifikasi</span>
                     @if(auth()->user()->unreadNotifications()->count() > 0)

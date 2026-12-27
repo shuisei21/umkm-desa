@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Webhook\PaymentWebhookController;
+use App\Livewire\AccountSettingsPage;
 use App\Livewire\CartPage;
 use App\Livewire\CheckoutPage;
 use App\Livewire\HomePage;
@@ -26,6 +27,7 @@ Route::middleware(['auth', 'not_locked'])->group(function () {
     Route::get('/pesanan-saya', OrderList::class)->name('orders.index');
     Route::get('/pesanan/{orderNumber}', OrderDetail::class)->name('orders.show');
     Route::get('/notifikasi', NotificationList::class)->name('notifications.index');
+    Route::get('/akun', AccountSettingsPage::class)->name('account.settings');
 });
 
 Route::get('/etalase/{slug}', SeasonalCollectionDetail::class)->name('seasonal.show');
