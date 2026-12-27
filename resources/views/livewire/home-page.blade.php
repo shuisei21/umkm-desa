@@ -28,7 +28,7 @@
                     Makanan olahan, kerajinan, hasil panen, dan minuman herbal langsung dari warga desa.
                 </p>
 
-                <form data-hero-cta action="{{ route('catalog') }}" method="GET" class="pt-1 max-w-md">
+                <form data-hero-search action="{{ route('catalog') }}" method="GET" class="pt-1 max-w-md">
                     <div class="flex items-center rounded-[12px] bg-permukaan p-1.5 shadow-[0_14px_30px_-14px_rgba(0,0,0,0.45)]">
                         <label for="hero-search" class="sr-only">Cari produk UMKM desa</label>
                         <svg class="w-4 h-4 text-redup ml-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
@@ -41,13 +41,13 @@
                             placeholder="Cari keripik, madu, kopi, anyaman"
                             class="w-full min-h-[44px] bg-transparent px-3 text-sm sm:text-[15px] text-teks placeholder:text-redup focus:outline-none"
                         >
-                        <button type="submit" class="shrink-0 min-h-[44px] px-5 rounded-[9px] bg-emas hover:bg-emas-hover text-hijau text-sm font-semibold transition-colors cursor-pointer">
+                        <button type="submit" class="he-pressable shrink-0 min-h-[44px] px-5 rounded-[9px] bg-emas hover:bg-emas-hover text-hijau text-sm font-semibold cursor-pointer">
                             Cari
                         </button>
                     </div>
                 </form>
 
-                <div data-hero-cta class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1 text-sm">
+                <div data-hero-links class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1 text-sm">
                     <a href="{{ route('catalog') }}" class="he-underline-link text-teks-terang font-medium min-h-[44px]">
                         Jelajahi semua produk
                     </a>
@@ -71,7 +71,6 @@
             @if($spotlightProducts->isNotEmpty())
                 <div class="lg:col-span-6 flex justify-center lg:justify-end min-w-0">
                     <div
-                        data-hero-float
                         data-hero-spotlight
                         class="w-[80%] max-w-[300px] lg:w-[290px] xl:w-[310px] min-w-0"
                         role="region"
@@ -83,18 +82,19 @@
                                 <a
                                     href="{{ route('products.show', $sp->slug) }}"
                                     data-spotlight-slide="{{ $idx }}"
+                                    data-active="{{ $idx === 0 ? 'true' : 'false' }}"
                                     aria-hidden="{{ $idx === 0 ? 'false' : 'true' }}"
                                     tabindex="{{ $idx === 0 ? '0' : '-1' }}"
-                                    class="col-start-1 row-start-1 group block focus-visible:outline-2 focus-visible:outline-[var(--emas)] focus-visible:outline-offset-4 transition-opacity duration-700 motion-reduce:transition-none {{ $idx === 0 ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none' }}"
+                                    class="col-start-1 row-start-1 he-spotlight-card he-spotlight-slide group block focus-visible:outline-2 focus-visible:outline-[var(--emas)] focus-visible:outline-offset-4"
                                 >
-                                    <div class="p-[12px] rounded-t-[9999px] rounded-b-none border border-[var(--garis-emas)] transition-colors duration-300 group-hover:border-emas">
+                                    <div class="he-spotlight-frame p-[12px] rounded-t-[9999px] rounded-b-none border border-[var(--garis-emas)]">
                                         <div class="aspect-[4/4.2] w-full overflow-hidden rounded-t-[9999px] rounded-b-none bg-hijau-lunak">
                                             <img
                                                 src="{{ $sp->primary_image_url }}"
                                                 alt="{{ $sp->name }}"
                                                 @if($idx === 0) fetchpriority="high" @else loading="lazy" @endif
                                                 decoding="async"
-                                                class="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:scale-[1.03]"
+                                                class="w-full h-full object-cover he-media-zoom"
                                             >
                                         </div>
                                     </div>
@@ -127,9 +127,9 @@
                                         data-spotlight-dot="{{ $idx }}"
                                         aria-label="Tampilkan {{ $sp->name }}"
                                         aria-pressed="{{ $idx === 0 ? 'true' : 'false' }}"
-                                        class="min-w-[32px] min-h-[36px] inline-flex items-center justify-center cursor-pointer rounded-full"
+                                        class="he-pressable min-w-[32px] min-h-[36px] inline-flex items-center justify-center cursor-pointer rounded-full"
                                     >
-                                        <span data-dot-pill class="block w-2 h-2 rounded-full transition-opacity duration-300 {{ $idx === 0 ? 'bg-emas opacity-100' : 'bg-teks-terang opacity-35' }}"></span>
+                                        <span data-dot-pill class="he-dot-pill"></span>
                                     </button>
                                 @endforeach
                             </div>
@@ -245,7 +245,7 @@
                 @if($featuredCollection->approvedProducts->isNotEmpty())
                     <div data-product-grid class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
                         @foreach($featuredCollection->approvedProducts->take(4) as $product)
-                            <x-product-card :product="$product" :quickAdd="true" />
+                            <x-product-card wire:key="seasonal-product-{{ $product->id }}" :product="$product" :quickAdd="true" />
                         @endforeach
                     </div>
                 @endif
@@ -266,7 +266,7 @@
                     @foreach($categories->take(5) as $category)
                         @php $catImg = $category->products->first()?->primary_image_url; @endphp
                         <a href="{{ route('catalog', ['kategori' => $category->slug]) }}"
-                           class="he-card group overflow-hidden flex flex-col min-w-0">
+                           class="he-card he-card-interactive group overflow-hidden flex flex-col min-w-0">
                             <div class="aspect-[4/3] bg-krem overflow-hidden">
                                 @if($catImg)
                                     <img
@@ -274,7 +274,7 @@
                                         alt="{{ $category->name }}"
                                         loading="lazy"
                                         decoding="async"
-                                        class="w-full h-full object-cover transition-transform duration-500 motion-reduce:transition-none group-hover:scale-[1.03]"
+                                        class="w-full h-full object-cover he-media-zoom"
                                     >
                                 @endif
                             </div>
@@ -303,7 +303,7 @@
 
             <div data-product-grid class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
                 @forelse($featuredProducts as $product)
-                    <x-product-card :product="$product" :quickAdd="true" />
+                    <x-product-card wire:key="featured-product-{{ $product->id }}" :product="$product" :quickAdd="true" />
                 @empty
                     <div class="col-span-full he-card p-10 text-center text-sm text-redup">
                         Belum ada produk yang ditampilkan.
@@ -322,7 +322,7 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
                 @foreach($latestShops as $shop)
                     <a href="{{ route('shops.show', $shop->slug) }}"
-                       class="he-card group p-5 sm:p-6 flex flex-col justify-between gap-4 min-w-0">
+                       class="he-card he-card-interactive group p-5 sm:p-6 flex flex-col justify-between gap-4 min-w-0">
                         <div class="space-y-2">
                             <div class="flex items-start justify-between gap-3">
                                 <h3 class="font-display text-lg sm:text-xl font-medium text-teks group-hover:text-terakota transition-colors">

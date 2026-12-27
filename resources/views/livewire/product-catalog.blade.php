@@ -35,25 +35,27 @@
         </select>
     </div>
 
-    {{-- Skeleton saat memuat --}}
-    <div wire:loading.flex class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5 w-full">
-        @for($i = 0; $i < 4; $i++)
-            <div class="rounded-[14px] bg-permukaan border border-[var(--garis)] overflow-hidden animate-pulse">
-                <div class="aspect-[4/5] bg-krem"></div>
-                <div class="p-4 space-y-2.5">
-                    <div class="h-3 w-1/2 bg-krem rounded"></div>
-                    <div class="h-4 w-3/4 bg-krem rounded"></div>
-                    <div class="h-5 w-1/3 bg-krem rounded mt-3"></div>
+    {{-- Skeleton saat memuat (mempertahankan struktur grid tanpa layout jump) --}}
+    <div wire:loading wire:target="search,categorySlug,productionType,sort,resetFilters,gotoPage,nextPage,previousPage" class="w-full">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5 w-full">
+            @for($i = 0; $i < 4; $i++)
+                <div class="rounded-[14px] bg-permukaan border border-[var(--garis)] overflow-hidden he-skeleton-pulse">
+                    <div class="aspect-[4/5] bg-krem"></div>
+                    <div class="p-4 space-y-2.5">
+                        <div class="h-3 w-1/2 bg-krem rounded"></div>
+                        <div class="h-4 w-3/4 bg-krem rounded"></div>
+                        <div class="h-5 w-1/3 bg-krem rounded mt-3"></div>
+                    </div>
                 </div>
-            </div>
-        @endfor
+            @endfor
+        </div>
     </div>
 
     {{-- Daftar Produk --}}
-    <div wire:loading.remove>
+    <div wire:loading.remove wire:target="search,categorySlug,productionType,sort,resetFilters,gotoPage,nextPage,previousPage">
         <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5">
             @forelse($products as $product)
-                <x-product-card :product="$product" />
+                <x-product-card wire:key="catalog-product-{{ $product->id }}" :product="$product" />
             @empty
                 <div class="col-span-full bg-permukaan rounded-[14px] border border-[var(--garis)] p-12 text-center space-y-3">
                     <p class="font-display text-xl text-teks">Produk tidak ditemukan.</p>

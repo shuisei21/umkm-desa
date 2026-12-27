@@ -2,8 +2,8 @@ import * as THREE from 'three';
 
 /**
  * Heritage Editorial 3D Hero Background — Garis Kontur Sawah Terasering & Kabut Emas.
- * Reads all colors directly from CSS custom properties (--aksen, --redup, --teks)
- * so the canvas stays 100% synced to the central palette without hardcoded hex values.
+ * GPU-driven GLSL ShaderMaterial: nol loop vertex CPU dan nol buffer upload per frame (60fps stabil).
+ * Seluruh warna dibaca langsung dari CSS custom properties (--emas, --kontur-hijau, --teks-terang).
  */
 
 function readCssToken(name, fallback) {
@@ -11,37 +11,23 @@ function readCssToken(name, fallback) {
     return val || fallback;
 }
 
-function hexToRgba(hex, alpha) {
-    const clean = hex.replace('#', '');
-    const full = clean.length === 3 ? clean.split('').map((c) => c + c).join('') : clean;
-    const num = parseInt(full, 16);
-    if (Number.isNaN(num)) return `rgba(216, 194, 138, ${alpha})`;
-    const r = (num >> 16) & 255;
-    const g = (num >> 8) & 255;
-    const b = num & 255;
-    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+function supportsWebGL() {
+    try {
+        const canvas = document.createElement('canvas');
+        const gl = canvas.getContext('webgl2') || canvas.getContext('webgl');
+        if (!gl) return false;
+        gl.getExtension('WEBGL_lose_context')?.loseContext();
+        return true;
+    } catch {
+        return false;
+    }
 }
 
-function createMistTexture(aksenHex, teksHex) {
-    const size = 64;
-    const canvas = document.createElement('canvas');
-    canvas.width = size;
-    canvas.height = size;
-    const ctx = canvas.getContext('2d');
-    const grad = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
-    grad.addColorStop(0, hexToRgba(teksHex, 1));
-    grad.addColorStop(0.35, hexToRgba(aksenHex, 0.78));
-    grad.addColorStop(0.7, hexToRgba(aksenHex, 0.24));
-    grad.addColorStop(1, hexToRgba(aksenHex, 0));
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, size, size);
-
-    const texture = new THREE.CanvasTexture(canvas);
-    texture.colorSpace = THREE.SRGBColorSpace;
-    return texture;
-}
-
-function buildRibbonGeometry(segments, spanX, baseY, z, halfWidth) {
+/**
+ * Satu BufferGeometry template dipakai bersama seluruh garis kontur.
+ * position.x = posisi horizontal, position.y = +1 (tepi atas) / -1 (tepi bawah).
+ */
+function buildSharedRibbonGeometry(segments, spanX) {
     const vertexCount = (segments + 1) * 2;
     const positions = new Float32Array(vertexCount * 3);
     const indices = new Uint16Array(segments * 6);
@@ -53,12 +39,12 @@ function buildRibbonGeometry(segments, spanX, baseY, z, halfWidth) {
         const botIdx = topIdx + 3;
 
         positions[topIdx] = x;
-        positions[topIdx + 1] = baseY + halfWidth;
-        positions[topIdx + 2] = z;
+        positions[topIdx + 1] = 1.0;
+        positions[topIdx + 2] = 0.0;
 
         positions[botIdx] = x;
-        positions[botIdx + 1] = baseY - halfWidth;
-        positions[botIdx + 2] = z;
+        positions[botIdx + 1] = -1.0;
+        positions[botIdx + 2] = 0.0;
 
         if (s < segments) {
             const a = s * 2;
@@ -81,30 +67,107 @@ function buildRibbonGeometry(segments, spanX, baseY, z, halfWidth) {
     return geo;
 }
 
-export function mountHeroTerraceBg(container) {
-    if (!container) return () => {};
+const RIBBON_VERTEX_SHADER = /* glsl */ `
+uniform float uTime;
+uniform float uBaseY;
+uniform float uZ;
+uniform float uHalfWidth;
+uniform float uPhase;
+uniform float uAmp;
+uniform float uSpeed;
+uniform float uSlope;
+varying float vEdgeFade;
 
-    const testCanvas = document.createElement('canvas');
-    const hasWebGL = !!(
-        window.WebGLRenderingContext &&
-        (testCanvas.getContext('webgl2') || testCanvas.getContext('webgl'))
-    );
-    if (!hasWebGL) return () => {};
+void main() {
+    float x = position.x;
+    float side = position.y;
+    float waveY = uBaseY
+        + x * uSlope
+        + sin(x * 0.36 + uPhase + uTime * uSpeed) * uAmp
+        + cos(x * 0.21 - uTime * (uSpeed * 0.62) + uPhase * 0.7) * (uAmp * 0.52);
+
+    vec3 displaced = vec3(x, waveY + side * uHalfWidth, uZ);
+    vEdgeFade = 1.0 - smoothstep(6.2, 9.0, abs(x));
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(displaced, 1.0);
+}
+`;
+
+const RIBBON_FRAGMENT_SHADER = /* glsl */ `
+uniform vec3 uColor;
+uniform float uOpacity;
+varying float vEdgeFade;
+
+void main() {
+    gl_FragColor = vec4(uColor, uOpacity * vEdgeFade);
+}
+`;
+
+const PARTICLE_VERTEX_SHADER = /* glsl */ `
+uniform float uTime;
+uniform float uPointSize;
+attribute vec4 aMeta;
+varying float vAlpha;
+
+void main() {
+    float speedY = aMeta.x;
+    float swayPhase = aMeta.y;
+    float swayAmp = aMeta.z;
+    float sizeScale = aMeta.w;
+
+    float spanY = 5.8;
+    float y = -2.4 + mod((position.y + 2.4) + uTime * speedY, spanY);
+    float x = position.x + sin(uTime * 0.65 + swayPhase) * swayAmp;
+
+    float normY = (y + 2.4) / spanY;
+    vAlpha = smoothstep(0.0, 0.14, normY) * (1.0 - smoothstep(0.82, 1.0, normY));
+
+    vec4 mvPosition = modelViewMatrix * vec4(x, y, position.z, 1.0);
+    gl_PointSize = clamp((uPointSize * sizeScale) * (8.6 / max(1.0, -mvPosition.z)), 2.0, 26.0);
+    gl_Position = projectionMatrix * mvPosition;
+}
+`;
+
+const PARTICLE_FRAGMENT_SHADER = /* glsl */ `
+uniform vec3 uColorCore;
+uniform vec3 uColorGlow;
+uniform float uOpacity;
+varying float vAlpha;
+
+void main() {
+    float dist = length(gl_PointCoord - vec2(0.5));
+    if (dist > 0.5) discard;
+    float radial = 1.0 - smoothstep(0.0, 0.5, dist);
+    float soft = radial * radial;
+    vec3 col = mix(uColorGlow, uColorCore, smoothstep(0.55, 0.95, radial));
+    gl_FragColor = vec4(col, soft * uOpacity * vAlpha);
+}
+`;
+
+export function mountHeroTerraceBg(container) {
+    if (!container || !supportsWebGL()) return () => {};
 
     const tokenAksen = readCssToken('--emas', '#D9A441');
     const tokenRedup = readCssToken('--kontur-hijau', '#6EA875');
     const tokenTeks = readCssToken('--teks-terang', '#F5EEDF');
 
     const isMobile = window.innerWidth < 768;
+    const finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     const width = container.clientWidth || window.innerWidth;
     const height = container.clientHeight || 560;
 
-    const renderer = new THREE.WebGLRenderer({
-        antialias: true,
-        alpha: true,
-        powerPreference: 'low-power',
-    });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    let renderer;
+    try {
+        renderer = new THREE.WebGLRenderer({
+            antialias: !isMobile,
+            alpha: true,
+            powerPreference: 'low-power',
+        });
+    } catch {
+        return () => {};
+    }
+
+    const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 1.5);
+    renderer.setPixelRatio(dpr);
     renderer.setSize(width, height, false);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.domElement.className = 'w-full h-full block';
@@ -121,108 +184,121 @@ export function mountHeroTerraceBg(container) {
     const root = new THREE.Group();
     scene.add(root);
 
-    const disposables = { geometries: [], materials: [], textures: [] };
+    const disposables = { geometries: [], materials: [] };
+    const sharedTimeUniform = { value: 0 };
 
-    // 15 garis kontur desktop / 12 HP di setengah bawah hero, warna dari --aksen dan --redup
-    const lineCount = isMobile ? 12 : 15;
-    const segments = isMobile ? 56 : 84;
-    const spanX = 18;
-    const contourRibbons = [];
+    // 1. Garis kontur sawah terasering (1 geometry dibagi untuk seluruh ribbon)
+    const lineCount = isMobile ? 10 : 15;
+    const segments = isMobile ? 48 : 80;
+    const sharedRibbonGeo = buildSharedRibbonGeometry(segments, 18);
+    disposables.geometries.push(sharedRibbonGeo);
+
+    const colorGold = new THREE.Color(tokenAksen);
+    const colorGreen = new THREE.Color(tokenRedup);
 
     for (let i = 0; i < lineCount; i++) {
         const t = i / (lineCount - 1);
         const z = -5.2 + t * 7.8;
         const baseY = -0.55 - t * 1.55 + Math.sin(t * Math.PI) * 0.28;
         const halfWidth = isMobile ? (0.015 + t * 0.008) : (0.014 + t * 0.01);
-
-        const geo = buildRibbonGeometry(segments, spanX, baseY, z, halfWidth);
-        disposables.geometries.push(geo);
-
         const isGold = i % 3 === 1;
-        const mat = new THREE.MeshBasicMaterial({
-            color: new THREE.Color(isGold ? tokenAksen : tokenRedup),
+
+        const mat = new THREE.ShaderMaterial({
+            uniforms: {
+                uTime: sharedTimeUniform,
+                uBaseY: { value: baseY },
+                uZ: { value: z },
+                uHalfWidth: { value: halfWidth },
+                uPhase: { value: i * 0.58 },
+                uAmp: { value: 0.32 + (i % 3) * 0.1 },
+                uSpeed: { value: 0.78 + (i % 4) * 0.1 },
+                uSlope: { value: (t - 0.5) * 0.045 },
+                uColor: { value: isGold ? colorGold : colorGreen },
+                uOpacity: { value: isGold ? (0.36 + t * 0.13) : (0.32 + t * 0.12) },
+            },
+            vertexShader: RIBBON_VERTEX_SHADER,
+            fragmentShader: RIBBON_FRAGMENT_SHADER,
             transparent: true,
-            opacity: isGold ? (0.37 + t * 0.13) : (0.35 + t * 0.12),
-            side: THREE.DoubleSide,
             depthWrite: false,
+            side: THREE.DoubleSide,
         });
         disposables.materials.push(mat);
 
-        const mesh = new THREE.Mesh(geo, mat);
+        const mesh = new THREE.Mesh(sharedRibbonGeo, mat);
+        mesh.frustumCulled = false;
         root.add(mesh);
-
-        contourRibbons.push({
-            geo,
-            baseY,
-            halfWidth,
-            phase: i * 0.58,
-            amp: 0.34 + (i % 3) * 0.11,
-            speed: 0.92 + (i % 4) * 0.11,
-            slope: (t - 0.5) * 0.045,
-        });
     }
 
-    // Partikel kabut pagi warna --aksen
-    const particleCount = isMobile ? 42 : 120;
+    // 2. Partikel kabut emas pagi (100% GPU shader)
+    const particleCount = isMobile ? 36 : 96;
     const pPositions = new Float32Array(particleCount * 3);
-    const pMeta = [];
+    const pMeta = new Float32Array(particleCount * 4);
 
     for (let i = 0; i < particleCount; i++) {
-        const x = (Math.random() - 0.5) * 15.5;
-        const y = -2.4 + Math.random() * 5.6;
-        const z = -4.2 + Math.random() * 6.2;
-        pPositions[i * 3] = x;
-        pPositions[i * 3 + 1] = y;
-        pPositions[i * 3 + 2] = z;
-        pMeta.push({
-            baseX: x,
-            speedY: 0.24 + Math.random() * 0.26,
-            swayPhase: Math.random() * Math.PI * 2,
-            swayAmp: 0.14 + Math.random() * 0.22,
-        });
+        pPositions[i * 3] = (Math.random() - 0.5) * 15.5;
+        pPositions[i * 3 + 1] = -2.4 + Math.random() * 5.8;
+        pPositions[i * 3 + 2] = -4.2 + Math.random() * 6.2;
+
+        pMeta[i * 4] = 0.18 + Math.random() * 0.22; // speedY
+        pMeta[i * 4 + 1] = Math.random() * Math.PI * 2; // swayPhase
+        pMeta[i * 4 + 2] = 0.14 + Math.random() * 0.2; // swayAmp
+        pMeta[i * 4 + 3] = 0.75 + Math.random() * 0.6; // sizeScale
     }
 
     const particleGeo = new THREE.BufferGeometry();
     particleGeo.setAttribute('position', new THREE.BufferAttribute(pPositions, 3));
+    particleGeo.setAttribute('aMeta', new THREE.BufferAttribute(pMeta, 4));
     disposables.geometries.push(particleGeo);
 
-    const mistTex = createMistTexture(tokenAksen, tokenTeks);
-    disposables.textures.push(mistTex);
-
-    const particleMat = new THREE.PointsMaterial({
-        map: mistTex,
-        size: isMobile ? 0.26 : 0.34,
+    const particleMat = new THREE.ShaderMaterial({
+        uniforms: {
+            uTime: sharedTimeUniform,
+            uPointSize: { value: (isMobile ? 12.0 : 15.0) * dpr },
+            uColorCore: { value: new THREE.Color(tokenTeks) },
+            uColorGlow: { value: colorGold },
+            uOpacity: { value: isMobile ? 0.55 : 0.72 },
+        },
+        vertexShader: PARTICLE_VERTEX_SHADER,
+        fragmentShader: PARTICLE_FRAGMENT_SHADER,
         transparent: true,
-        opacity: isMobile ? 0.62 : 0.78,
         depthWrite: false,
         blending: THREE.AdditiveBlending,
     });
     disposables.materials.push(particleMat);
 
     const particles = new THREE.Points(particleGeo, particleMat);
+    particles.frustumCulled = false;
     root.add(particles);
 
+    // 3. Interaksi kursor halus (cached rect -> nol layout thrashing saat pointermove)
     let pointerX = 0;
     let pointerY = 0;
     let smoothX = 0;
     let smoothY = 0;
     let isVisible = true;
+    let isContextLost = false;
     let disposed = false;
 
     const heroEl = container.closest('section') || container;
+    let cachedRect = heroEl.getBoundingClientRect();
+
+    const updateCachedRect = () => {
+        if (!disposed) {
+            cachedRect = heroEl.getBoundingClientRect();
+        }
+    };
+
     const onPointerMove = (e) => {
-        if (isMobile) return;
-        const rect = heroEl.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-        pointerX = Math.max(-0.5, Math.min(0.5, (e.clientX - rect.left) / rect.width - 0.5));
-        pointerY = Math.max(-0.5, Math.min(0.5, (e.clientY - rect.top) / rect.height - 0.5));
+        if (!cachedRect.width || !cachedRect.height) return;
+        pointerX = Math.max(-0.5, Math.min(0.5, (e.clientX - cachedRect.left) / cachedRect.width - 0.5));
+        pointerY = Math.max(-0.5, Math.min(0.5, (e.clientY - cachedRect.top) / cachedRect.height - 0.5));
     };
     const onPointerLeave = () => {
         pointerX = 0;
         pointerY = 0;
     };
 
-    if (!isMobile) {
+    if (!isMobile && finePointer) {
         heroEl.addEventListener('pointermove', onPointerMove, { passive: true });
         heroEl.addEventListener('pointerleave', onPointerLeave, { passive: true });
     }
@@ -234,60 +310,40 @@ export function mountHeroTerraceBg(container) {
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
         renderer.setSize(w, h, false);
+        updateCachedRect();
     };
     const resizeObserver = new ResizeObserver(onResize);
     resizeObserver.observe(container);
 
-    const timer = new THREE.Timer();
-    timer.connect(document);
+    const onContextLost = (e) => {
+        e.preventDefault();
+        isContextLost = true;
+        stopLoop();
+    };
+    const onContextRestored = () => {
+        isContextLost = false;
+        syncPlayback();
+    };
+    renderer.domElement.addEventListener('webglcontextlost', onContextLost);
+    renderer.domElement.addEventListener('webglcontextrestored', onContextRestored);
 
-    let elapsed = 0;
+    let lastNow = performance.now();
     let firstFrame = true;
 
-    const animate = () => {
-        if (disposed || !isVisible) return;
-        timer.update();
-        const delta = Math.min(timer.getDelta(), 0.05);
-        elapsed += delta;
+    const animate = (now) => {
+        if (disposed || !isVisible || document.hidden || isContextLost) return;
 
-        if (!isMobile) {
-            smoothX += (pointerX - smoothX) * Math.min(1, delta * 3.2);
-            smoothY += (pointerY - smoothY) * Math.min(1, delta * 3.2);
-            root.rotation.y = smoothX * 0.09;
-            root.rotation.x = smoothY * 0.045;
+        const delta = Math.min(Math.max((now - lastNow) * 0.001, 0), 0.05);
+        lastNow = now;
+        sharedTimeUniform.value += delta;
+
+        if (!isMobile && finePointer) {
+            const lerp = Math.min(1, delta * 3.0);
+            smoothX += (pointerX - smoothX) * lerp;
+            smoothY += (pointerY - smoothY) * lerp;
+            root.rotation.y = smoothX * 0.085;
+            root.rotation.x = smoothY * 0.04;
         }
-
-        contourRibbons.forEach(({ geo, baseY, halfWidth, phase, amp, speed, slope }) => {
-            const attr = geo.getAttribute('position');
-            const arr = attr.array;
-            for (let s = 0; s <= segments; s++) {
-                const topIdx = s * 6;
-                const botIdx = topIdx + 3;
-                const x = arr[topIdx];
-                const waveY =
-                    baseY +
-                    x * slope +
-                    Math.sin(x * 0.36 + phase + elapsed * speed) * amp +
-                    Math.cos(x * 0.21 - elapsed * (speed * 0.62) + phase * 0.7) * (amp * 0.52);
-
-                arr[topIdx + 1] = waveY + halfWidth;
-                arr[botIdx + 1] = waveY - halfWidth;
-            }
-            attr.needsUpdate = true;
-        });
-
-        const pAttr = particleGeo.getAttribute('position');
-        const pArr = pAttr.array;
-        for (let i = 0; i < particleCount; i++) {
-            const meta = pMeta[i];
-            const idx = i * 3;
-            pArr[idx] = meta.baseX + Math.sin(elapsed * 0.7 + meta.swayPhase) * meta.swayAmp;
-            pArr[idx + 1] += meta.speedY * delta;
-            if (pArr[idx + 1] > 3.4) {
-                pArr[idx + 1] = -2.4;
-            }
-        }
-        pAttr.needsUpdate = true;
 
         renderer.render(scene, camera);
 
@@ -299,41 +355,54 @@ export function mountHeroTerraceBg(container) {
         }
     };
 
-    const startLoop = () => renderer.setAnimationLoop(animate);
+    const startLoop = () => {
+        lastNow = performance.now();
+        renderer.setAnimationLoop(animate);
+    };
     const stopLoop = () => renderer.setAnimationLoop(null);
+
+    const syncPlayback = () => {
+        if (disposed || isContextLost || document.hidden || !isVisible) {
+            stopLoop();
+        } else {
+            startLoop();
+        }
+    };
+
+    const onVisibilityChange = () => syncPlayback();
+    document.addEventListener('visibilitychange', onVisibilityChange);
 
     const intersectionObserver = new IntersectionObserver(
         (entries) => {
-            const visible = entries.some((entry) => entry.isIntersecting);
-            isVisible = visible;
-            if (visible && !disposed) {
-                startLoop();
-            } else {
-                stopLoop();
-            }
+            isVisible = entries.some((entry) => entry.isIntersecting);
+            syncPlayback();
         },
         { threshold: 0.02 }
     );
     intersectionObserver.observe(container);
 
-    startLoop();
+    syncPlayback();
 
     return () => {
         disposed = true;
         stopLoop();
         intersectionObserver.disconnect();
         resizeObserver.disconnect();
-        if (!isMobile) {
+        document.removeEventListener('visibilitychange', onVisibilityChange);
+        renderer.domElement.removeEventListener('webglcontextlost', onContextLost);
+        renderer.domElement.removeEventListener('webglcontextrestored', onContextRestored);
+        if (!isMobile && finePointer) {
             heroEl.removeEventListener('pointermove', onPointerMove);
             heroEl.removeEventListener('pointerleave', onPointerLeave);
         }
-        timer.dispose?.();
         disposables.geometries.forEach((g) => g.dispose());
         disposables.materials.forEach((m) => m.dispose());
-        disposables.textures.forEach((t) => t.dispose());
         renderer.dispose();
         if (renderer.domElement.parentNode === container) {
             container.removeChild(renderer.domElement);
         }
+        container.classList.remove('opacity-100');
+        container.classList.add('opacity-0');
+        delete container.dataset.ready;
     };
 }

@@ -27,136 +27,123 @@
     }
 @endphp
 <body class="bg-krem text-teks font-sans antialiased min-h-screen flex flex-col overflow-x-clip">
-    {{-- Floating Pill Navbar: melayang 16px dari atas, lebar maks 1216px, hijau #132219 + blur + garis emas tipis --}}
+    {{-- Navbar Opsi 1: Menyatu lega di atas Hero Beranda, meluncur jadi Floating Glass Pill saat scroll --}}
     <header
         id="he-navbar"
         data-is-home="{{ $isHome ? '1' : '0' }}"
-        class="fixed inset-x-0 top-4 z-50 px-3 sm:px-6 pointer-events-none"
+        class="fixed inset-x-0 top-0 z-50 pointer-events-none"
     >
         <div
             data-nav-pill
-            class="he-pill-nav pointer-events-auto relative mx-auto w-full max-w-[1216px] rounded-full px-3.5 sm:px-5 flex items-center justify-between gap-3 overflow-hidden"
+            class="he-pill-nav pointer-events-auto relative mx-auto flex items-center"
         >
-            {{-- Tombol logo bulat tengah saat pill menyusut menjadi lingkaran 56px --}}
-            <button
-                type="button"
-                data-nav-collapsed-logo
-                aria-label="Buka bar navigasi"
-                tabindex="-1"
-                class="he-pill-collapsed-logo absolute inset-0 z-20 flex items-center justify-center rounded-full opacity-0 pointer-events-none cursor-pointer"
-            >
-                <img
-                    src="{{ asset('images/logo-kopdes.svg') }}"
-                    alt="Logo KOPDES"
-                    class="h-8 w-8 rounded-[8px] shrink-0"
-                >
-            </button>
-
-            <a href="{{ route('home') }}" data-nav-logo data-nav-fade class="flex items-center min-h-[44px] shrink-0 rounded-full focus-visible:outline-none">
-                <x-ui.kopdes-logo size="sm" sub="Pasar UMKM Desa" :dark="true" />
-            </a>
-
-            <nav data-nav-links data-nav-fade class="relative hidden md:flex items-center gap-1 p-1 rounded-full text-sm font-medium shrink-0" aria-label="Navigasi utama">
-                <span data-nav-indicator aria-hidden="true" class="he-pill-indicator"></span>
-                <a href="{{ route('home') }}"
-                   data-nav-link
-                   data-nav-active="{{ request()->routeIs('home') ? '1' : '0' }}"
-                   class="relative z-10 inline-flex items-center min-h-[38px] px-4 rounded-full transition-colors {{ request()->routeIs('home') ? 'text-emas font-semibold' : 'text-teks-terang hover:text-emas' }}">
-                    Beranda
+            <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-3">
+                <a href="{{ route('home') }}" data-nav-logo class="flex items-center min-h-[44px] shrink-0 rounded-full focus-visible:outline-none">
+                    <x-ui.kopdes-logo size="sm" sub="Pasar UMKM Desa" :dark="true" />
                 </a>
-                <a href="{{ route('catalog') }}"
-                   data-nav-link
-                   data-nav-active="{{ request()->routeIs('catalog', 'products.*') ? '1' : '0' }}"
-                   class="relative z-10 inline-flex items-center min-h-[38px] px-4 rounded-full transition-colors {{ request()->routeIs('catalog', 'products.*') ? 'text-emas font-semibold' : 'text-teks-terang hover:text-emas' }}">
-                    Katalog Produk
-                </a>
-                @auth
-                    <a href="{{ route('orders.index') }}"
+
+                <nav data-nav-links class="relative hidden md:flex items-center gap-1 p-1 rounded-full text-sm font-medium shrink-0" aria-label="Navigasi utama">
+                    <span data-nav-indicator aria-hidden="true" class="he-pill-indicator"></span>
+                    <a href="{{ route('home') }}"
                        data-nav-link
-                       data-nav-active="{{ request()->routeIs('orders.*') ? '1' : '0' }}"
-                       class="relative z-10 inline-flex items-center min-h-[38px] px-4 rounded-full transition-colors {{ request()->routeIs('orders.*') ? 'text-emas font-semibold' : 'text-teks-terang hover:text-emas' }}">
-                        Pesanan Saya
+                       data-nav-active="{{ request()->routeIs('home') ? '1' : '0' }}"
+                       class="relative z-10 inline-flex items-center min-h-[38px] px-4 rounded-full transition-colors duration-[var(--dur-fast)] {{ request()->routeIs('home') ? 'text-emas font-semibold' : 'text-teks-terang hover:text-emas' }}">
+                        Beranda
                     </a>
-                @endauth
-            </nav>
-
-            <div data-nav-fade class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-                <a href="{{ route('cart') }}"
-                   aria-label="Keranjang Belanja ({{ $cartCount }} item)"
-                   class="relative inline-flex items-center justify-center w-11 h-11 rounded-full transition-colors hover:bg-hijau-lunak {{ request()->routeIs('cart') ? 'text-emas' : 'text-teks-terang' }}">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"/>
-                    </svg>
-                    @if($cartCount > 0)
-                        <span data-cart-badge data-cart-count="{{ $cartCount }}" class="he-tabular absolute top-1.5 right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-emas text-hijau text-[11px] font-bold flex items-center justify-center">
-                            {{ $cartCount }}
-                        </span>
-                    @else
-                        <span data-cart-count="0" class="hidden" aria-hidden="true"></span>
-                    @endif
-                </a>
-
-                @auth
-                    @if(auth()->user()->hasRole('admin'))
-                        <a href="/admin"
-                           class="he-nav-cta hidden md:inline-flex items-center min-h-[40px] px-4 rounded-full text-sm font-semibold transition-colors">
-                            Admin
+                    <a href="{{ route('catalog') }}"
+                       data-nav-link
+                       data-nav-active="{{ request()->routeIs('catalog', 'products.*') ? '1' : '0' }}"
+                       class="relative z-10 inline-flex items-center min-h-[38px] px-4 rounded-full transition-colors duration-[var(--dur-fast)] {{ request()->routeIs('catalog', 'products.*') ? 'text-emas font-semibold' : 'text-teks-terang hover:text-emas' }}">
+                        Katalog Produk
+                    </a>
+                    @auth
+                        <a href="{{ route('orders.index') }}"
+                           data-nav-link
+                           data-nav-active="{{ request()->routeIs('orders.*') ? '1' : '0' }}"
+                           class="relative z-10 inline-flex items-center min-h-[38px] px-4 rounded-full transition-colors duration-[var(--dur-fast)] {{ request()->routeIs('orders.*') ? 'text-emas font-semibold' : 'text-teks-terang hover:text-emas' }}">
+                            Pesanan Saya
                         </a>
-                    @elseif(auth()->user()->hasRole('penjual'))
-                        <a href="/penjual"
-                           class="he-nav-cta hidden md:inline-flex items-center min-h-[40px] px-4 rounded-full text-sm font-semibold transition-colors">
-                            Toko saya
-                        </a>
-                    @endif
+                    @endauth
+                </nav>
 
-                    <a href="{{ route('notifications.index') }}"
-                       aria-label="Notifikasi"
-                       class="hidden md:inline-flex relative items-center justify-center w-10 h-10 rounded-full transition-colors hover:bg-hijau-lunak text-teks-terang">
+                <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+                    <a href="{{ route('cart') }}"
+                       aria-label="Keranjang Belanja ({{ $cartCount }} item)"
+                       class="he-pressable relative inline-flex items-center justify-center w-11 h-11 rounded-full hover:bg-hijau-lunak {{ request()->routeIs('cart') ? 'text-emas' : 'text-teks-terang' }}">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"/>
                         </svg>
-                        @if(auth()->user()->unreadNotifications()->count() > 0)
-                            <span class="he-tabular absolute top-1 right-1 min-w-[16px] h-4 px-1 rounded-full bg-terakota text-teks-terang text-[11px] font-bold flex items-center justify-center">
-                                {{ auth()->user()->unreadNotifications()->count() }}
+                        @if($cartCount > 0)
+                            <span data-cart-badge data-cart-count="{{ $cartCount }}" class="he-tabular absolute top-1.5 right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-emas text-hijau text-[11px] font-bold flex items-center justify-center">
+                                {{ $cartCount }}
                             </span>
+                        @else
+                            <span data-cart-count="0" class="hidden" aria-hidden="true"></span>
                         @endif
                     </a>
 
-                    <form method="POST" action="{{ route('logout') }}" class="hidden md:block">
-                        @csrf
-                        <button type="submit" class="inline-flex items-center min-h-[40px] px-3 rounded-full text-sm font-medium text-teks-terang hover:text-emas transition-colors cursor-pointer">
-                            Keluar
-                        </button>
-                    </form>
-                @else
-                    <a href="{{ route('login') }}" class="hidden md:inline-flex items-center min-h-[40px] px-3.5 rounded-full text-sm font-medium transition-colors {{ request()->routeIs('login') ? 'text-emas font-semibold' : 'text-teks-terang hover:text-emas' }}">
-                        Masuk
-                    </a>
-                    <a href="{{ route('register') }}"
-                       class="he-nav-cta hidden md:inline-flex items-center justify-center min-h-[40px] px-5 rounded-full text-sm font-semibold transition-colors">
-                        Daftar
-                    </a>
-                @endauth
+                    @auth
+                        @if(auth()->user()->hasRole('admin'))
+                            <a href="/admin"
+                               class="he-nav-cta hidden md:inline-flex items-center min-h-[40px] px-4 rounded-full text-sm font-semibold transition-colors">
+                                Admin
+                            </a>
+                        @elseif(auth()->user()->hasRole('penjual'))
+                            <a href="/penjual"
+                               class="he-nav-cta hidden md:inline-flex items-center min-h-[40px] px-4 rounded-full text-sm font-semibold transition-colors">
+                                Toko saya
+                            </a>
+                        @endif
 
-                <button type="button" id="he-menu-toggle" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="he-mobile-drawer"
-                        class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full transition-colors hover:bg-hijau-lunak text-teks-terang cursor-pointer">
-                    <svg id="he-icon-menu" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 7.5h16.5M3.75 16.5h16.5"/>
-                    </svg>
-                    <svg id="he-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/>
-                    </svg>
-                </button>
+                        <a href="{{ route('notifications.index') }}"
+                           aria-label="Notifikasi"
+                           class="he-pressable hidden md:inline-flex relative items-center justify-center w-10 h-10 rounded-full hover:bg-hijau-lunak text-teks-terang">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0"/>
+                            </svg>
+                            @if(auth()->user()->unreadNotifications()->count() > 0)
+                                <span class="he-tabular absolute top-1 right-1 min-w-[16px] h-4 px-1 rounded-full bg-terakota text-teks-terang text-[11px] font-bold flex items-center justify-center">
+                                    {{ auth()->user()->unreadNotifications()->count() }}
+                                </span>
+                            @endif
+                        </a>
+
+                        <form method="POST" action="{{ route('logout') }}" class="hidden md:block">
+                            @csrf
+                            <button type="submit" class="inline-flex items-center min-h-[40px] px-3 rounded-full text-sm font-medium text-teks-terang hover:text-emas transition-colors cursor-pointer">
+                                Keluar
+                            </button>
+                        </form>
+                    @else
+                        <a href="{{ route('login') }}" class="hidden md:inline-flex items-center min-h-[40px] px-3.5 rounded-full text-sm font-medium transition-colors {{ request()->routeIs('login') ? 'text-emas font-semibold' : 'text-teks-terang hover:text-emas' }}">
+                            Masuk
+                        </a>
+                        <a href="{{ route('register') }}"
+                           class="he-nav-cta hidden md:inline-flex items-center justify-center min-h-[40px] px-5 rounded-full text-sm font-semibold transition-colors">
+                            Daftar
+                        </a>
+                    @endauth
+
+                    <button type="button" id="he-menu-toggle" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="he-mobile-drawer"
+                            class="he-pressable md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full hover:bg-hijau-lunak text-teks-terang cursor-pointer">
+                        <svg id="he-icon-menu" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 7.5h16.5M3.75 16.5h16.5"/>
+                        </svg>
+                        <svg id="he-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
             </div>
         </div>
 
-        {{-- Panel Menu Mobile: melayang bulat di bawah pill --}}
+        {{-- Panel Menu Mobile: melayang bulat di bawah navbar --}}
         <div
             id="he-mobile-drawer"
             data-mobile-panel
             role="region"
             aria-label="Menu mobile"
-            class="he-pill-mobile-panel hidden md:hidden pointer-events-auto mx-auto max-w-[1216px] mt-2.5 rounded-[24px] px-5 py-4 space-y-1"
+            class="he-pill-mobile-panel hidden md:hidden pointer-events-auto mx-auto rounded-[24px] px-5 py-4 space-y-1"
         >
             <a href="{{ route('home') }}" class="flex items-center min-h-[44px] text-sm font-medium border-b border-[var(--garis-terang)] {{ request()->routeIs('home') ? 'text-emas font-semibold' : 'text-teks-terang' }}">Beranda</a>
             <a href="{{ route('catalog') }}" class="flex items-center min-h-[44px] text-sm font-medium border-b border-[var(--garis-terang)] {{ request()->routeIs('catalog', 'products.*') ? 'text-emas font-semibold' : 'text-teks-terang' }}">Katalog Produk</a>
@@ -193,16 +180,16 @@
     @endif
 
     @if(session('success'))
-        <div class="max-w-7xl mx-auto px-4 sm:px-8 mt-4 w-full {{ $isHome ? 'fixed top-24 inset-x-0 z-40' : '' }}">
-            <div class="he-alert-sukses rounded-[12px] px-4 py-3 text-sm font-medium" role="status">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 mt-4 w-full {{ $isHome ? 'fixed top-24 inset-x-0 z-40 pointer-events-none' : '' }}">
+            <div class="he-alert-sukses he-toast-enter pointer-events-auto rounded-[12px] px-4 py-3 text-sm font-medium" role="status">
                 {{ session('success') }}
             </div>
         </div>
     @endif
 
     @if(session('error'))
-        <div class="max-w-7xl mx-auto px-4 sm:px-8 mt-4 w-full {{ $isHome ? 'fixed top-24 inset-x-0 z-40' : '' }}">
-            <div class="he-alert-gagal rounded-[12px] px-4 py-3 text-sm font-medium" role="alert">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 mt-4 w-full {{ $isHome ? 'fixed top-24 inset-x-0 z-40 pointer-events-none' : '' }}">
+            <div class="he-alert-gagal he-toast-enter pointer-events-auto rounded-[12px] px-4 py-3 text-sm font-medium" role="alert">
                 {{ session('error') }}
             </div>
         </div>

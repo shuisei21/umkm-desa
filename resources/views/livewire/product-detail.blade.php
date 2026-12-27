@@ -17,8 +17,8 @@
             @if($product->images->count() > 1)
                 <div class="grid grid-cols-4 gap-2.5">
                     @foreach($product->images as $img)
-                        <button type="button" wire:click="$set('selectedImage', '{{ $img->url }}')"
-                            class="aspect-square rounded-[10px] overflow-hidden border-2 transition-colors {{ $selectedImage === $img->url ? 'border-hijau' : 'border-[var(--garis)]' }}">
+                        <button type="button" wire:key="thumb-{{ $img->id }}" wire:click="$set('selectedImage', '{{ $img->url }}')"
+                            class="he-pressable aspect-square rounded-[10px] overflow-hidden border-2 cursor-pointer {{ $selectedImage === $img->url ? 'border-hijau' : 'border-[var(--garis)] hover:border-[var(--garis-kuat)]' }}">
                             <img src="{{ $img->url }}" alt="{{ $product->name }}" loading="lazy" class="w-full h-full object-cover">
                         </button>
                     @endforeach
@@ -70,16 +70,21 @@
                 <div class="flex items-center gap-3">
                     <span class="text-sm font-medium text-teks">Jumlah:</span>
                     <div class="inline-flex items-center rounded-[10px] border border-[var(--garis-kuat)] bg-permukaan">
-                        <button type="button" wire:click="decrementQty" class="min-w-[44px] min-h-[44px] font-medium text-lg text-teks hover:bg-krem rounded-l-[10px] cursor-pointer">−</button>
+                        <button type="button" wire:click="decrementQty" wire:loading.attr="disabled" wire:target="decrementQty,incrementQty" aria-label="Kurangi jumlah" class="he-pressable min-w-[44px] min-h-[44px] font-medium text-lg text-teks hover:bg-krem rounded-l-[10px] cursor-pointer">−</button>
                         <span class="px-4 py-2 font-semibold text-sm text-teks he-tabular">{{ $quantity }}</span>
-                        <button type="button" wire:click="incrementQty" class="min-w-[44px] min-h-[44px] font-medium text-lg text-teks hover:bg-krem rounded-r-[10px] cursor-pointer">+</button>
+                        <button type="button" wire:click="incrementQty" wire:loading.attr="disabled" wire:target="decrementQty,incrementQty" aria-label="Tambah jumlah" class="he-pressable min-w-[44px] min-h-[44px] font-medium text-lg text-teks hover:bg-krem rounded-r-[10px] cursor-pointer">+</button>
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <button type="button" wire:click="addToCart" @disabled($product->stock < 1)
+                    <button type="button" wire:click="addToCart" wire:loading.attr="disabled" wire:target="addToCart" @disabled($product->stock < 1)
                         class="he-btn he-btn-primary w-full">
-                        {{ $product->stock > 0 ? 'Tambah ke keranjang' : 'Stok habis' }}
+                        @if($product->stock > 0)
+                            <span wire:loading.remove wire:target="addToCart">Tambah ke keranjang</span>
+                            <span wire:loading.inline wire:target="addToCart">Menambahkan…</span>
+                        @else
+                            Stok habis
+                        @endif
                     </button>
 
                     <a href="{{ $product->whatsapp_order_url }}" target="_blank" rel="noopener noreferrer"
@@ -127,7 +132,7 @@
             <h2 class="font-display text-2xl sm:text-3xl font-medium text-teks">Produk serupa</h2>
             <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5">
                 @foreach($relatedProducts as $rel)
-                    <x-product-card :product="$rel" />
+                    <x-product-card wire:key="related-product-{{ $rel->id }}" :product="$rel" />
                 @endforeach
             </div>
         </section>

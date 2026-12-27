@@ -3,14 +3,14 @@
     'quickAdd' => false,
 ])
 
-<article data-product-card class="he-card group overflow-hidden flex flex-col min-w-0">
+<article data-product-card {{ $attributes->merge(['class' => 'he-card he-card-interactive group overflow-hidden flex flex-col min-w-0']) }}>
     <a href="{{ route('products.show', $product->slug) }}" class="relative block aspect-[4/5] bg-krem overflow-hidden">
         <img
             src="{{ $product->primary_image_url }}"
             alt="{{ $product->name }}"
             loading="lazy"
             decoding="async"
-            class="w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:scale-[1.03]"
+            class="w-full h-full object-cover he-media-zoom"
         >
 
         <div class="absolute top-2.5 left-2.5 pointer-events-none">
@@ -50,9 +50,12 @@
                 <button
                     type="button"
                     wire:click="addToCart({{ $product->id }})"
+                    wire:loading.attr="disabled"
+                    wire:target="addToCart({{ $product->id }})"
                     class="he-btn he-btn-primary w-full text-sm"
                 >
-                    Tambah ke keranjang
+                    <span wire:loading.remove wire:target="addToCart({{ $product->id }})">Tambah ke keranjang</span>
+                    <span wire:loading.inline wire:target="addToCart({{ $product->id }})">Menambahkan…</span>
                 </button>
             @else
                 <a
