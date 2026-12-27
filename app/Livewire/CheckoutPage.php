@@ -38,6 +38,8 @@ class CheckoutPage extends Component
 
     public function mount(Shop $shop, CartService $cartService): void
     {
+        abort_unless($shop->is_active && $shop->is_verified, 404);
+
         $this->shop = $shop->load([
             'deliveryMethods' => fn ($q) => $q->where('is_enabled', true),
             'deliveryZones' => fn ($q) => $q->where('is_active', true),
@@ -106,12 +108,13 @@ class CheckoutPage extends Component
             'delivery_type' => ['required', 'in:pickup,village_courier,expedition'],
             'payment_method' => ['required', 'in:cash,qris_static,qris_dynamic'],
             'shipping_address' => ['required_unless:delivery_type,pickup', 'nullable', 'string', 'max:500'],
-            'pickup_date' => ['required_if:delivery_type,pickup', 'nullable', 'date'],
+            'pickup_date' => ['required_if:delivery_type,pickup', 'nullable', 'date', 'after_or_equal:today'],
         ], [
             'recipient_name.required' => 'Nama penerima wajib diisi.',
             'recipient_phone.required' => 'Nomor telepon / WhatsApp wajib diisi.',
             'shipping_address.required_unless' => 'Alamat pengantaran wajib diisi.',
             'pickup_date.required_if' => 'Tanggal ambil di tempat wajib dipilih.',
+            'pickup_date.after_or_equal' => 'Tanggal ambil di tempat tidak boleh di masa lalu.',
         ]);
 
         $items = $cartService->getItemsGroupedByShop()->get($this->shop->id, collect());

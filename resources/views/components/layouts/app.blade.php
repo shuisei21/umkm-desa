@@ -17,13 +17,18 @@
 @php
     $isHome = request()->routeIs('home');
     $cartCount = 0;
+    $unreadNotifCount = 0;
     try {
         $cartQuery = auth()->check()
             ? \App\Models\Cart::where('user_id', auth()->id())->first()
             : \App\Models\Cart::where('session_id', session()->getId())->first();
         $cartCount = $cartQuery ? (int) $cartQuery->items()->sum('quantity') : 0;
+        if (auth()->check()) {
+            $unreadNotifCount = (int) auth()->user()->unreadNotifications()->count();
+        }
     } catch (\Throwable $e) {
         $cartCount = 0;
+        $unreadNotifCount = 0;
     }
 @endphp
 <body class="bg-krem text-teks font-sans antialiased min-h-screen flex flex-col overflow-x-clip">
@@ -107,9 +112,9 @@
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0"/>
                             </svg>
-                            @if(auth()->user()->unreadNotifications()->count() > 0)
+                            @if($unreadNotifCount > 0)
                                 <span class="he-tabular absolute top-1 right-1 min-w-[16px] h-4 px-1 rounded-full bg-terakota text-teks-terang text-[11px] font-bold flex items-center justify-center">
-                                    {{ auth()->user()->unreadNotifications()->count() }}
+                                    {{ $unreadNotifCount }}
                                 </span>
                             @endif
                         </a>
@@ -158,9 +163,9 @@
                 <a href="{{ route('account.settings') }}" class="flex items-center min-h-[44px] text-sm font-medium border-b border-[var(--garis-terang)] {{ request()->routeIs('account.settings') ? 'text-emas font-semibold' : 'text-teks-terang' }}">Akun &amp; Alamat Saya</a>
                 <a href="{{ route('notifications.index') }}" class="flex items-center justify-between min-h-[44px] text-sm font-medium border-b border-[var(--garis-terang)] {{ request()->routeIs('notifications.*') ? 'text-emas font-semibold' : 'text-teks-terang' }}">
                     <span>Notifikasi</span>
-                    @if(auth()->user()->unreadNotifications()->count() > 0)
+                    @if($unreadNotifCount > 0)
                         <span class="he-tabular min-w-[20px] h-5 px-1.5 rounded-full bg-terakota text-teks-terang text-xs font-bold inline-flex items-center justify-center">
-                            {{ auth()->user()->unreadNotifications()->count() }}
+                            {{ $unreadNotifCount }}
                         </span>
                     @endif
                 </a>

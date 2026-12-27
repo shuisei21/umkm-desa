@@ -116,11 +116,25 @@ class ShopSettings extends Page
             return;
         }
 
+        $this->validate([
+            'name' => ['required', 'string', 'max:160'],
+            'village_name' => ['required', 'string', 'max:120'],
+            'whatsapp_number' => ['required', 'string', 'max:30'],
+            'story' => ['nullable', 'string', 'max:2000'],
+            'address' => ['nullable', 'string', 'max:500'],
+            'pickup_address' => ['nullable', 'string', 'max:500'],
+            'opening_hours' => ['nullable', 'string', 'max:160'],
+        ], [
+            'name.required' => 'Nama toko wajib diisi.',
+            'village_name.required' => 'Nama desa wajib diisi.',
+            'whatsapp_number.required' => 'Nomor WhatsApp wajib diisi.',
+        ]);
+
         $this->shop->update([
-            'name' => $this->name,
-            'village_name' => $this->village_name,
+            'name' => trim($this->name),
+            'village_name' => trim($this->village_name),
             'story' => $this->story,
-            'whatsapp_number' => $this->whatsapp_number,
+            'whatsapp_number' => trim($this->whatsapp_number),
             'address' => $this->address,
             'pickup_address' => $this->pickup_address,
             'opening_hours' => $this->opening_hours,
@@ -132,6 +146,47 @@ class ShopSettings extends Page
     public function saveDeliveryAndPayment(ImageCompressionService $compressor): void
     {
         if (! $this->shop) {
+            return;
+        }
+
+        $this->validate([
+            'expedition_flat_rate' => ['required', 'integer', 'min:0'],
+            'qris_account_label' => ['nullable', 'string', 'max:120'],
+            'qris_upload' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+        ], [
+            'expedition_flat_rate.min' => 'Tarif ekspedisi tidak boleh negatif.',
+            'qris_upload.image' => 'Berkas QRIS harus berupa gambar.',
+            'qris_upload.mimes' => 'Format gambar QRIS harus JPG, PNG, atau WebP.',
+            'qris_upload.max' => 'Ukuran gambar QRIS maksimal 2 MB.',
+        ]);
+
+        if (! $this->enable_pickup && ! $this->enable_village_courier && ! $this->enable_expedition) {
+            Notification::make()->title('Aktifkan minimal satu metode pengantaran.')->danger()->send();
+
+            return;
+        }
+
+        if (! $this->enable_cash && ! $this->enable_qris_static && ! $this->enable_qris_dynamic) {
+            Notification::make()->title('Aktifkan minimal satu metode pembayaran.')->danger()->send();
+
+            return;
+        }
+
+        $onlyExpedition = $this->enable_expedition && ! $this->enable_pickup && ! $this->enable_village_courier;
+        $onlyCash = $this->enable_cash && ! $this->enable_qris_static && ! $this->enable_qris_dynamic;
+        if ($onlyExpedition && $onlyCash) {
+            Notification::make()->title('Pembayaran tunai tidak dapat dipakai untuk ekspedisi saja. Aktifkan QRIS atau tambahkan metode pengantaran lain.')->danger()->send();
+
+            return;
+        }
+
+        $existingQrisPath = ShopPaymentMethod::where('shop_id', $this->shop->id)
+            ->where('method', PaymentMethodType::QrisStatic->value)
+            ->value('qris_image_path');
+
+        if ($this->enable_qris_static && ! $this->qris_upload && blank($existingQrisPath)) {
+            Notification::make()->title('Unggah gambar QRIS statis terlebih dahulu sebelum mengaktifkannya.')->danger()->send();
+
             return;
         }
 
@@ -179,9 +234,18 @@ class ShopSettings extends Page
 
     public function addZone(): void
     {
-        if (! $this->shop || trim($this->new_zone_name) === '') {
+        if (! $this->shop) {
             return;
         }
+
+        $this->validate([
+            'new_zone_name' => ['required', 'string', 'max:120'],
+            'new_zone_fee' => ['required', 'integer', 'min:0'],
+            'new_zone_eta' => ['nullable', 'string', 'max:80'],
+        ], [
+            'new_zone_name.required' => 'Nama dusun atau zona wajib diisi.',
+            'new_zone_fee.min' => 'Tarif zona tidak boleh negatif.',
+        ]);
 
         $this->shop->deliveryZones()->create([
             'zone_name' => trim($this->new_zone_name),
@@ -201,9 +265,20 @@ class ShopSettings extends Page
 
     public function addSlot(): void
     {
-        if (! $this->shop || trim($this->new_slot_day) === '') {
+        if (! $this->shop) {
             return;
         }
+
+        $this->validate([
+            'new_slot_day' => ['required', 'string', 'max:80'],
+            'new_slot_start' => ['required', 'date_format:H:i'],
+            'new_slot_end' => ['required', 'date_format:H:i', 'after:new_slot_start'],
+        ], [
+            'new_slot_day.required' => 'Label hari pengambilan wajib diisi.',
+            'new_slot_start.date_format' => 'Format jam mulai harus HH:MM.',
+            'new_slot_end.date_format' => 'Format jam selesai harus HH:MM.',
+            'new_slot_end.after' => 'Jam selesai harus lebih akhir daripada jam mulai.',
+        ]);
 
         $this->shop->pickupSlots()->create([
             'day_label' => trim($this->new_slot_day),

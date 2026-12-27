@@ -8,13 +8,16 @@ use App\Enums\DeliveryType;
 use App\Enums\OrderStatus;
 use App\Enums\PaymentMethodType;
 use App\Enums\PaymentStatus;
+use App\Models\DeliveryMethod;
 use App\Models\DeliveryZone;
 use App\Models\Order;
 use App\Models\Payment;
 use App\Models\PickupSlot;
 use App\Models\Product;
 use App\Models\Shop;
+use App\Models\ShopPaymentMethod;
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -38,6 +41,12 @@ class CreateOrderAction
             throw ValidationException::withMessages(['items' => 'Keranjang belanja untuk toko ini kosong.']);
         }
 
+        if (! $shop->is_active || ! $shop->is_verified) {
+            throw ValidationException::withMessages([
+                'shop' => 'Toko ini sedang tidak aktif atau belum terverifikasi.',
+            ]);
+        }
+
         $deliveryType = DeliveryType::from((string) ($options['delivery_type'] ?? 'pickup'));
         $paymentMethod = PaymentMethodType::from((string) ($options['payment_method'] ?? 'cash'));
 
@@ -46,6 +55,48 @@ class CreateOrderAction
             throw ValidationException::withMessages([
                 'payment_method' => 'Pembayaran tunai hanya tersedia untuk Ambil di Tempat atau Antar Kurir Desa.',
             ]);
+        }
+
+        if ($shop->deliveryMethods()->exists()) {
+            $deliveryEnabled = DeliveryMethod::where('shop_id', $shop->id)
+                ->where('type', $deliveryType->value)
+                ->where('is_enabled', true)
+                ->exists();
+
+            if (! $deliveryEnabled) {
+                throw ValidationException::withMessages([
+                    'delivery_type' => 'Metode pengantaran yang dipilih tidak tersedia di toko ini.',
+                ]);
+            }
+        }
+
+        if ($shop->paymentMethods()->exists()) {
+            $paymentEnabled = ShopPaymentMethod::where('shop_id', $shop->id)
+                ->where('method', $paymentMethod->value)
+                ->where('is_enabled', true)
+                ->exists();
+
+            if (! $paymentEnabled) {
+                throw ValidationException::withMessages([
+                    'payment_method' => 'Metode pembayaran yang dipilih tidak tersedia di toko ini.',
+                ]);
+            }
+        }
+
+        if ($deliveryType === DeliveryType::Pickup && ! empty($options['pickup_date'])) {
+            try {
+                $parsedDate = Carbon::parse((string) $options['pickup_date'])->startOfDay();
+            } catch (\Throwable) {
+                throw ValidationException::withMessages([
+                    'pickup_date' => 'Format tanggal ambil di tempat tidak valid.',
+                ]);
+            }
+
+            if ($parsedDate->lt(now()->startOfDay())) {
+                throw ValidationException::withMessages([
+                    'pickup_date' => 'Tanggal ambil di tempat tidak boleh di masa lalu.',
+                ]);
+            }
         }
 
         $order = DB::transaction(function () use ($buyer, $shop, $lineItems, $options, $deliveryType, $paymentMethod) {
@@ -134,9 +185,18 @@ class CreateOrderAction
                 );
             } else {
                 // Pickup (Ambil di Tempat)
-                $pickupSlotId = ! empty($options['pickup_slot_id'])
-                    ? PickupSlot::where('shop_id', $shop->id)->where('id', $options['pickup_slot_id'])->value('id')
-                    : null;
+                if (! empty($options['pickup_slot_id'])) {
+                    $pickupSlotId = PickupSlot::where('shop_id', $shop->id)
+                        ->where('id', $options['pickup_slot_id'])
+                        ->where('is_active', true)
+                        ->value('id');
+
+                    if (! $pickupSlotId) {
+                        throw ValidationException::withMessages([
+                            'pickup_slot_id' => 'Jadwal pengambilan yang dipilih tidak tersedia.',
+                        ]);
+                    }
+                }
                 $pickupDate = $options['pickup_date'] ?? now()->addDay()->toDateString();
                 $pickupCode = $this->generateUniquePickupCode();
                 $shippingCost = 0;

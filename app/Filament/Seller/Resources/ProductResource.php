@@ -41,7 +41,7 @@ class ProductResource extends Resource
     public static function getEloquentQuery(): Builder
     {
         $user = Auth::user();
-        $query = parent::getEloquentQuery()->with('images');
+        $query = parent::getEloquentQuery()->with(['images', 'category']);
 
         if ($user && ! $user->hasRole('admin')) {
             $query->where('shop_id', $user->shop?->id ?? 0);

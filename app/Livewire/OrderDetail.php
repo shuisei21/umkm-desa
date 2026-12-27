@@ -6,9 +6,12 @@ use App\Enums\OrderStatus;
 use App\Enums\PaymentMethodType;
 use App\Enums\PaymentStatus;
 use App\Models\Order;
+use App\Models\Payment;
 use App\Models\Review;
 use App\Services\ImageCompressionService;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 
@@ -48,33 +51,93 @@ class OrderDetail extends Component
     public function uploadPaymentProof(ImageCompressionService $compressor): void
     {
         $this->validate([
-            'proofFile' => ['required', 'image', 'max:5120'],
+            'proofFile' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
         ], [
             'proofFile.required' => 'Silakan pilih foto bukti pembayaran.',
             'proofFile.image' => 'File harus berupa gambar.',
+            'proofFile.mimes' => 'Format gambar harus JPG, PNG, atau WebP.',
             'proofFile.max' => 'Ukuran foto maksimal 5 MB.',
         ]);
 
+        $this->order->refresh()->load('payment');
         $payment = $this->order->payment;
+
         if (! $payment || $payment->method !== PaymentMethodType::QrisStatic) {
+            $message = 'Pesanan ini tidak menggunakan pembayaran QRIS statis.';
+            $this->addError('order', $message);
+            session()->flash('error', $message);
+
+            return;
+        }
+
+        if (
+            $this->order->status !== OrderStatus::MenungguPembayaran
+            || ! in_array($payment->status, [PaymentStatus::Menunggu, PaymentStatus::MenungguKonfirmasi], true)
+        ) {
+            $message = 'Bukti pembayaran tidak dapat diunggah untuk status pesanan saat ini.';
+            $this->addError('order', $message);
+            session()->flash('error', $message);
+
             return;
         }
 
         $path = $compressor->compressAndStore($this->proofFile, 'payment-proofs', maxWidth: 1000, quality: 80);
 
-        $payment->update([
-            'proof_image_path' => $path,
-            'status' => PaymentStatus::MenungguKonfirmasi,
-        ]);
+        $updated = DB::transaction(function () use ($payment, $path): bool {
+            // Urutan lock konsisten: Payment dulu, baru Order
+            $lockedPayment = Payment::whereKey($payment->id)->lockForUpdate()->first();
+            $lockedOrder = Order::whereKey($this->order->id)->lockForUpdate()->first();
+
+            if (
+                ! $lockedPayment
+                || ! $lockedOrder
+                || $lockedPayment->method !== PaymentMethodType::QrisStatic
+                || $lockedOrder->status !== OrderStatus::MenungguPembayaran
+                || ! in_array($lockedPayment->status, [PaymentStatus::Menunggu, PaymentStatus::MenungguKonfirmasi], true)
+            ) {
+                return false;
+            }
+
+            $lockedPayment->update([
+                'proof_image_path' => $path,
+                'status' => PaymentStatus::MenungguKonfirmasi,
+            ]);
+
+            return true;
+        });
 
         $this->proofFile = null;
         $this->order->refresh()->load('payment');
+
+        if (! $updated) {
+            Storage::disk('public')->delete($path);
+            $message = 'Bukti pembayaran tidak dapat disimpan karena status pesanan sudah berubah.';
+            $this->addError('order', $message);
+            session()->flash('error', $message);
+
+            return;
+        }
+
         session()->flash('success', 'Bukti pembayaran berhasil diunggah. Menunggu konfirmasi penjual.');
     }
 
     public function confirmReceived(): void
     {
+        $this->order->refresh()->load('payment');
+
         if (! in_array($this->order->status, [OrderStatus::Dikirim, OrderStatus::DalamPengantaran, OrderStatus::SiapDiambil], true)) {
+            $message = 'Pesanan belum berada pada tahap pengantaran atau siap diambil.';
+            $this->addError('order', $message);
+            session()->flash('error', $message);
+
+            return;
+        }
+
+        if ($this->order->payment?->status !== PaymentStatus::Lunas) {
+            $message = 'Pesanan belum dapat diselesaikan karena pembayaran belum tercatat lunas oleh penjual.';
+            $this->addError('order', $message);
+            session()->flash('error', $message);
+
             return;
         }
 

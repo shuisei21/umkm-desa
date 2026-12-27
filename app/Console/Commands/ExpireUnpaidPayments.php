@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Enums\OrderStatus;
 use App\Enums\PaymentStatus;
+use App\Models\Order;
 use App\Models\Payment;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
@@ -26,14 +27,19 @@ class ExpireUnpaidPayments extends Command
 
         foreach ($expiredIds as $paymentId) {
             DB::transaction(function () use ($paymentId, &$count) {
-                $payment = Payment::with('order.items.product')->whereKey($paymentId)->lockForUpdate()->first();
+                // Urutan lock konsisten: Payment dulu, baru Order
+                $payment = Payment::whereKey($paymentId)->lockForUpdate()->first();
                 if (! $payment || $payment->status !== PaymentStatus::Menunggu) {
                     return;
                 }
 
+                $order = Order::whereKey($payment->order_id)
+                    ->with('items.product')
+                    ->lockForUpdate()
+                    ->first();
+
                 $payment->update(['status' => PaymentStatus::Kedaluwarsa]);
 
-                $order = $payment->order;
                 if ($order && $order->status === OrderStatus::MenungguPembayaran) {
                     $order->update(['status' => OrderStatus::Dibatalkan]);
                     foreach ($order->items as $item) {

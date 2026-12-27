@@ -57,20 +57,29 @@ class PaymentWebhookController extends Controller
                 webhookPayload: $payload,
             );
         } elseif (in_array($newStatus, [PaymentStatus::Gagal, PaymentStatus::Kedaluwarsa], true)) {
-            DB::transaction(function () use ($payment, $order, $newStatus, $payload) {
+            DB::transaction(function () use ($payment, $newStatus, $payload) {
+                // Urutan lock konsisten: Payment dulu, baru Order
                 $lockedPayment = Payment::whereKey($payment->id)->lockForUpdate()->first();
-                if (! $lockedPayment || $lockedPayment->status === PaymentStatus::Lunas || $lockedPayment->status === $newStatus) {
+                if (
+                    ! $lockedPayment
+                    || in_array($lockedPayment->status, [PaymentStatus::Lunas, PaymentStatus::Gagal, PaymentStatus::Kedaluwarsa], true)
+                ) {
                     return;
                 }
+
+                $lockedOrder = Order::whereKey($lockedPayment->order_id)
+                    ->with('items.product')
+                    ->lockForUpdate()
+                    ->first();
 
                 $lockedPayment->update([
                     'status' => $newStatus,
                     'raw_webhook_payload' => $payload,
                 ]);
 
-                if ($order->status === OrderStatus::MenungguPembayaran) {
-                    $order->update(['status' => OrderStatus::Dibatalkan]);
-                    foreach ($order->items as $item) {
+                if ($lockedOrder && $lockedOrder->status === OrderStatus::MenungguPembayaran) {
+                    $lockedOrder->update(['status' => OrderStatus::Dibatalkan]);
+                    foreach ($lockedOrder->items as $item) {
                         $item->product?->increment('stock', $item->quantity);
                     }
                 }

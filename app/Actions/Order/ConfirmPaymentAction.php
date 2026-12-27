@@ -22,6 +22,17 @@ class ConfirmPaymentAction
                 return $lockedPayment;
             }
 
+            /** @var Order $order */
+            $order = $lockedPayment->order()->lockForUpdate()->firstOrFail();
+
+            // Guard status terminal: jangan melunasi pembayaran kedaluwarsa/gagal atau pesanan dibatalkan
+            if (
+                in_array($lockedPayment->status, [PaymentStatus::Kedaluwarsa, PaymentStatus::Gagal], true)
+                || $order->status === OrderStatus::Dibatalkan
+            ) {
+                return $lockedPayment;
+            }
+
             $lockedPayment->update([
                 'status' => PaymentStatus::Lunas,
                 'paid_amount' => $paidAmount ?? $lockedPayment->amount,
@@ -29,9 +40,6 @@ class ConfirmPaymentAction
                 'confirmed_by' => $actor?->id,
                 'raw_webhook_payload' => $webhookPayload ?? $lockedPayment->raw_webhook_payload,
             ]);
-
-            /** @var Order $order */
-            $order = $lockedPayment->order()->lockForUpdate()->firstOrFail();
 
             if ($order->status === OrderStatus::MenungguPembayaran) {
                 $nextStatus = $order->has_mto_items ? OrderStatus::Produksi : OrderStatus::Diproses;

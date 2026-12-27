@@ -36,10 +36,31 @@ class SeasonalSubmissions extends Page
             return;
         }
 
-        $product = Product::where('shop_id', $shop->id)->find($this->selectedProductId);
-        $collection = SeasonalCollection::where('is_global', true)->find($this->selectedCollectionId);
+        $product = Product::where('shop_id', $shop->id)
+            ->where('is_active', true)
+            ->find($this->selectedProductId);
+
+        $collection = SeasonalCollection::where('is_global', true)
+            ->where('status', '!=', SeasonalStatus::Archived->value)
+            ->where('ends_at', '>=', now())
+            ->find($this->selectedCollectionId);
 
         if (! $product || ! $collection) {
+            Notification::make()->title('Produk tidak aktif atau etalase musiman sudah berakhir.')->danger()->send();
+
+            return;
+        }
+
+        $existing = SeasonalCollectionProduct::where('seasonal_collection_id', $collection->id)
+            ->where('product_id', $product->id)
+            ->first();
+
+        if ($existing && $existing->approval_status === 'approved') {
+            Notification::make()
+                ->title('Produk ini sudah disetujui dan tampil pada etalase musiman tersebut.')
+                ->info()
+                ->send();
+
             return;
         }
 
